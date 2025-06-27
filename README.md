@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sistema de Barbería - Frontend
 
-## Getting Started
+Un sistema moderno de gestión para barberías desarrollado con [Next.js](https://nextjs.org) y [Tailwind CSS](https://tailwindcss.com).
 
-First, run the development server:
+## Características
+
+- 🎨 Interfaz moderna y responsiva con Tailwind CSS
+- ⚡ Rendimiento optimizado con Next.js 15
+- 🔧 TypeScript para un desarrollo robusto
+- 📱 Diseño responsive para todos los dispositivos
+
+## Requisitos Previos
+
+- Node.js 18+ 
+- npm, yarn, pnpm o bun
+
+## Instalación
+
+1. Clona el repositorio
+2. Instala las dependencias:
+
+```bash
+npm install
+```
+
+## Desarrollo
+
+Para ejecutar el servidor de desarrollo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver la aplicación.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts Disponibles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - Inicia el servidor de desarrollo
+- `npm run build` - Construye la aplicación para producción
+- `npm run start` - Inicia el servidor de producción
+- `npm run lint` - Ejecuta el linter de código
 
-## Learn More
+## Tecnologías Utilizadas
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend Framework:** Next.js 15.3.4
+- **React:** 19.0.0
+- **Styling:** Tailwind CSS 4
+- **Language:** TypeScript 5
+- **Node Types:** @types/node, @types/react, @types/react-dom
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estructura del Proyecto
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+frontend-barber/
+├── src/
+│   └── app/
+│       ├── globals.css
+│       ├── layout.tsx
+│       └── page.tsx
+├── public/
+├── package.json
+├── next.config.ts
+├── tsconfig.json
+└── README.md
+```
 
-## Deploy on Vercel
+## Próximas Funcionalidades
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- 📅 Sistema de citas y reservas
+- 👥 Gestión de clientes
+- ✂️ Catálogo de servicios
+- 💰 Sistema de facturación
+- 📊 Dashboard de administración
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contribución
+
+1. Fork el proyecto
+2. Crea una rama para tu funcionalidad (`git checkout -b feature/nueva-funcionalidad`)
+3. Commit tus cambios (`git commit -m 'Añadir nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Abre un Pull Request
+
+## Licencia
+
+Este proyecto es privado y está desarrollado para uso interno del sistema de barbería.
