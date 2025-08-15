@@ -3,7 +3,6 @@
     // Extension identifier format: ${publisher}.${name}. Example: vscode.csharp
     // List of extensions which should be recommended for users of this workspace.
     "recommendations": [
-        "WallabyJs.console-ninja",
         "usernamehw.errorlens",
         "YoavBls.pretty-ts-errors",
         "ms-vscode.vscode-typescript-next",
@@ -14,7 +13,6 @@
         "gruntfuggly.todo-tree",
         "vivaxy.vscode-conventional-commits",
         "ms-azuretools.vscode-docker",
-        "prisma.prisma",
         "editorconfig.editorconfig",
         "pflannery.vscode-versionlens",
         "bradlc.vscode-tailwindcss",
