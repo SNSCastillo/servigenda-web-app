@@ -1,36 +1,41 @@
-// ✅ Type de TypeScript para Tailwind
 import type { Config } from "tailwindcss";
-import { colors as customColors } from "./src/constant/colors";
 
-export default {
-    // ✅ NECESARIO: Le dice a Tailwind dónde buscar las clases CSS que usas
+const config: Config = {
+    darkMode: "class",
     content: [
-        "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",    // Para páginas (si usas Pages Router)
-        "./src/components/**/*.{js,ts,jsx,tsx,mdx}", // Para componentes reutilizables
-        "./src/app/**/*.{js,ts,jsx,tsx,mdx}",     // Para App Router (tu caso actual)
+        "./src/**/*.{js,ts,jsx,tsx,mdx}"
     ],
-
     theme: {
-        // ✅ RECOMENDADO: 'extend' mantiene los colores por defecto de Tailwind + agrega los tuyos
         extend: {
             colors: {
-                // ✅ PERFECTO: Ahora puedes usar bg-primary, text-primary, border-primary, etc.
-                barber: customColors.primary,     // #4F46E5
-                secondary: customColors.secondary, // #6366F1
-                accent: customColors.accent,       // #818CF8
-                neutral: customColors.neutral,     // #F3F4F6
-                "base-100": customColors["base-100"], // #FFFFFF (comillas por el guión)
-                info: customColors.info,           // #3B82F6
-                success: customColors.success,     // #10B981
-                warning: customColors.warning,     // #F59E0B
-                error: customColors.error,         // #EF4444
+                // Colores claros
+                'primary': '#1e293b', // azul oscuro
+                'secondary': '#64748b',
+                'accent': '#f59e42ff',
+                'neutral': '#f3f4f6',
+                'base-100': '#fff',
+                'success': '#22c55e',
+                'warning': '#facc15',
+                'error': '#ef4444',
+                'info': '#38bdf8',
+                // Colores para dark mode
+                'dark-primary': '#0f172a',
+                'dark-secondary': '#334155',
+                'dark-accent': '#ea580c',
+                'dark-neutral': '#18181b',
+                'dark-base-100': '#18181b',
+                'dark-success': '#16a34a',
+                'dark-warning': '#ca8a04',
+                'dark-error': '#b91c1c',
+                'dark-info': '#0ea5e9',
             },
-        },
-
-        // ❌ ALTERNATIVA NO RECOMENDADA: Si usaras 'colors' en lugar de 'extend.colors'
-        // colors: { ... } // Esto REEMPLAZARÍA todos los colores de Tailwind (perderías red-500, blue-300, etc.)
+            fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+                serif: ['Merriweather', 'serif'],
+            }
+        }
     },
-
-    // ✅ OPCIONAL: Aquí puedes agregar plugins de Tailwind (como @tailwindcss/forms, etc.)
     plugins: [],
-} satisfies Config;
+};
+
+export default config;
