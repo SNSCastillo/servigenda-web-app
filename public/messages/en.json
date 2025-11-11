@@ -1,0 +1,10 @@
+{
+    "welcome": "Welcome",
+    "Descriptión": "Description",
+    "button": {
+        "accept": "Accept",
+        "cancel": "Cancel",
+        "save": "Save",
+        "savinng": "Saving..."
+    }
+}

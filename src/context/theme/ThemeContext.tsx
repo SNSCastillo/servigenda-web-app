@@ -1,4 +1,4 @@
-"use client"; // Importante poner esto cuando usamos useState o useEffect
+"use client"; // Importante poner esto cuando usamos useState o useEffect, etc
 import { useEffect, useMemo, useState } from "react";
 import { ThemeContext } from ".";
 
