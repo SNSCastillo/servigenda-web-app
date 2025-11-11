@@ -6,11 +6,10 @@ import { HeadingLight } from "@/components/ui/HeadingLight";
 import { TextDark } from "@/components/ui/TextDark";
 import { TextLight } from "@/components/ui/TextLight";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { buttonVariants } from "@/components/ui/const/buttonVariants.style";
-import { useRouter } from "next/navigation";
+import { useTranslations } from 'next-intl';
 
 export default function Home() {
-  const router = useRouter();
+  const t = useTranslations('server-component');
 
   return (
     <div className="min-h-screen transition-colors duration-300 dark:bg-gray-900 dark:text-gray-100">
@@ -28,7 +27,8 @@ export default function Home() {
       <main className="p-8 space-y-8">
         <section className="text-center space-y-4">
           <HeadingDark level={2}>
-            Bienvenido a la Mejor Barbería
+            {/*Esto es un ejemplo de cómo se debe usar el traductor*/}
+            {t('welcome')}
           </HeadingDark>
           <TextDark size="large">
             El mejor lugar para tu corte de cabello y cuidado personal.
@@ -100,7 +100,6 @@ export default function Home() {
             <TextDark className="mb-6">
               Aprovecha nuestras promociones y descuentos exclusivos.
             </TextDark>
-
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 variant="success"
@@ -119,16 +118,6 @@ export default function Home() {
               </Button>
             </div>
           </Card>
-        </section>
-
-        {/* Botón de ejemplo con variante directa */}
-        <section className="text-center">
-          <button
-            className={buttonVariants.success}
-            onClick={() => router.push("/about")}
-          >
-            Botón con Variante Directa que nos lleva al about
-          </button>
         </section>
       </main>
     </div>
