@@ -4,9 +4,9 @@
 
 <div align="center">
 
-[![Next.js](https://img.shields.io/badge/nextjs-16-blue)](https://nextjs.org/)
-
-[![Tailwind CSS](https://img.shields.io/badge/tailwind-4-blue)](https://tailwindcss-es.com/)
+[![Next.js](https://img.shields.io/badge/Nextjs-v16.0.1-blue)](https://nextjs.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-^4-blue)](https://tailwindcss-es.com/)
+[![Nodejs](https://img.shields.io/badge/Nodejs-v22.21.0-green)](https://nextjs.org/)
 
 **Sistema moderno de gestión y administración de citas en una barbería**
 
