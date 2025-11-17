@@ -1,7 +1,15 @@
-# Sistema de Barbería - Frontend
+<div align="center">
+  <h1>🚀 Sistema de Barbería - Frontend</h1>
+</div>
 
-Un sistema moderno de gestión para barberías desarrollado con [Next.js](https://nextjs.org/) y [Tailwind CSS](https://tailwindcss-es.com/).
+<div align="center">
+[![Next.js](https://img.shields.io/badge/nextjs-16-blue)](https://nextjs.org/)
 
+ [![Tailwind CSS](https://img.shields.io/badge/tailwind-4-blue)](https://tailwindcss-es.com/)
+
+**Sistema moderno de gestión y administración de citas en una barbería**
+
+</div>
 ## Características
 
 - 🎨 Interfaz moderna y responsiva con Tailwind CSS
