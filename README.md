@@ -11,6 +11,7 @@
 **Sistema moderno de gestión y administración de citas en una barbería**
 
 </div>
+
 ## Características
 
 - 🎨 Interfaz moderna y responsiva con Tailwind CSS
