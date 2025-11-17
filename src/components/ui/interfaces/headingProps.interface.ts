@@ -1,7 +1,7 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export interface HeadingProps {
-    level: 1 | 2 | 3 | 4;
-    children: ReactNode;
-    className?: string;
+	level: 1 | 2 | 3 | 4;
+	children: ReactNode;
+	className?: string;
 }
