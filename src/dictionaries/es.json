@@ -1,9 +1,9 @@
 {
-  "server-component": {
-    "welcome": "Bienvenido"
-  },
-  "counter": {
-    "increment": "Incremento",
-    "decrement": "Decremento"
-  }
+	"server-component": {
+		"welcome": "Bienvenido"
+	},
+	"counter": {
+		"increment": "Incremento",
+		"decrement": "Decremento"
+	}
 }

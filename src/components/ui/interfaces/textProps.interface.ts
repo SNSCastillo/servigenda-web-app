@@ -1,7 +1,7 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export interface TextProps {
-    size?: "large" | "medium" | "small";
-    children: ReactNode;
-    className?: string;
+	size?: "large" | "medium" | "small";
+	children: ReactNode;
+	className?: string;
 }
