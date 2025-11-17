@@ -3,9 +3,10 @@
 </div>
 
 <div align="center">
+
 [![Next.js](https://img.shields.io/badge/nextjs-16-blue)](https://nextjs.org/)
 
- [![Tailwind CSS](https://img.shields.io/badge/tailwind-4-blue)](https://tailwindcss-es.com/)
+[![Tailwind CSS](https://img.shields.io/badge/tailwind-4-blue)](https://tailwindcss-es.com/)
 
 **Sistema moderno de gestión y administración de citas en una barbería**
 
