@@ -16,6 +16,7 @@
         "editorconfig.editorconfig",
         "pflannery.vscode-versionlens",
         "bradlc.vscode-tailwindcss",
+        "biomejs.biome"
     ],
     // List of extensions recommended by VS Code that should not be recommended for users of this workspace.
     "unwantedRecommendations": [
@@ -25,6 +26,8 @@
         "ms-vscode.powershell",
         "christian-kohler.npm-intellisense",
         "ms-mssql.mssql",
-        "donjayamanne.githistory"
+        "donjayamanne.githistory",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
     ]
 }
