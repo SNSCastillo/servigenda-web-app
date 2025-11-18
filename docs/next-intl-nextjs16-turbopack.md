@@ -310,13 +310,13 @@ Con diccionarios optimizados (solo los usados):
 ```typescript
 // ✅ checklist.md
 
-// [ ] next.config.ts con createNextIntlPlugin()
+// [x] next.config.ts con createNextIntlPlugin()
 // [ ] Todos los layouts son async (app/[locale]/layout.tsx)
 // [ ] Parámetros son siempre Promise: params: Promise<...>
 // [ ] await params antes de usarlos
 // [ ] generateStaticParams() implementado para SSG
-// [ ] Diccionarios se cargan en Server Component
-// [ ] NextIntlClientProvider solo en layout raíz
+// [x] Diccionarios se cargan en Server Component
+// [x] NextIntlClientProvider solo en layout raíz
 // [ ] useTranslations() solo en Client Components ('use client')
 // [ ] await getTranslations() en Server Components
 // [ ] Suspense para componentes que cargan lentamente

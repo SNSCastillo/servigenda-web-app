@@ -1,0 +1,11 @@
+# CODEOWNERS del proyectos BarberApp
+
+## Este archivo define las personas que son propietarios del código
+
+### Pueden
+#### Asignación automárica de recisión de PRs (dependabot)
+#### Proteccion de ramas con revsión obligartoria de propietarios
+#### Notificicón automatico de cambios en el código
+
+#### Propietario para todo el código
+* @SNSCastillo
