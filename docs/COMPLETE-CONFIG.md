@@ -490,14 +490,14 @@ http://localhost:3000/en    → Página en inglés
 - [x] src/i18n/routing.ts - Creado
 - [x] src/i18n/navigation.ts - Creado
 - [x] src/i18n/request.ts - Creado
-- [ ] src/dictionaries/es.json - Creado
-- [ ] src/dictionaries/en.json - Creado
-- [ ] app/[locale]/layout.tsx - Creado
-- [ ] app/[locale]/page.tsx - Creado
+- [x] src/dictionaries/es.json - Creado
+- [x] src/dictionaries/en.json - Creado
+- [x] app/[locale]/layout.tsx - Creado
+- [x] app/[locale]/page.tsx - Creado
 - [ ] components/LanguageSwitcher.tsx - Creado
-- [ ] pnpm dev - Funciona sin errores
-- [ ] /es - Muestra contenido en español
-- [ ] /en - Muestra contenido en inglés
+- [x] pnpm dev - Funciona sin errores
+- [x] /es - Muestra contenido en español
+- [x] /en - Muestra contenido en inglés
 - [ ] Cambio de idioma funciona
 
 ---
