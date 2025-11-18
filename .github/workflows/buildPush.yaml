@@ -35,6 +35,27 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Prepare image name and tag
+        id: vars
+        shell: bash
+        run: |
+          BRANCH="${GITHUB_REF#refs/heads/}"
+          BRANCH="${BRANCH//\//-}"
+          BRANCH="${BRANCH,,}"
+          OWNER="${GITHUB_REPOSITORY%/*}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          OWNER="${OWNER,,}"
+          REPO="${REPO,,}"
+          IMAGE="ghcr.io/${OWNER}/${REPO}"
+          SHORT_SHA="${GITHUB_SHA::8}"
+          TAG="${BRANCH}-sha-${SHORT_SHA}"
+          echo "image=${IMAGE}" >> $GITHUB_OUTPUT
+          echo "tag=${TAG}" >> $GITHUB_OUTPUT
+
+      - name: Debug image/tag
+        if: always()
+        run: echo "IMAGE=${{ steps.vars.outputs.image }} TAG=${{ steps.vars.outputs.tag }}"
+
       - name: Build and push (dev Dockerfile)
         uses: docker/build-push-action@v4
         with:
@@ -42,9 +63,7 @@ jobs:
           file: docker/dockerfiles/dev.Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: |
-            ghcr.io/${{ github.repository_owner }}/${{ github.repository }}:${{ github.ref_name }}-sha-${{ github.sha }}
-            ghcr.io/${{ github.repository_owner }}/${{ github.repository }}:latest-${{ github.ref_name }}
+          tags: ${{ steps.vars.outputs.image }}:${{ steps.vars.outputs.tag }},${{ steps.vars.outputs.image }}:latest
 
   build-and-push-prod:
     name: Build & Push (prod)
@@ -67,6 +86,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Prepare prod image name
+        id: prod-vars
+        shell: bash
+        run: |
+          OWNER="${GITHUB_REPOSITORY%/*}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          OWNER="${OWNER,,}"
+          REPO="${REPO,,}"
+          IMAGE="ghcr.io/${OWNER}/${REPO}"
+          echo "image=${IMAGE}" >> $GITHUB_OUTPUT
+
       - name: Build and push (prod Dockerfile)
         uses: docker/build-push-action@v4
         with:
@@ -75,5 +105,5 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/${{ github.repository }}:prod-${{ github.sha }}
-            ghcr.io/${{ github.repository_owner }}/${{ github.repository }}:prod
+            ${{ steps.prod-vars.outputs.image }}:prod-${{ github.sha }}
+            ${{ steps.prod-vars.outputs.image }}:prod
