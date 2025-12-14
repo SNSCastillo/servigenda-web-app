@@ -176,6 +176,13 @@ import clsx from "clsx";
 import { Button } from "../components/Button";
 ```
 
+**Biome ordena las importaciones siguiendo estas reglas:**
+
+1. Importaciones de módulos nativos de Node.js
+2. Importaciones de paquetes externos (node_modules)
+3. Importaciones internas del proyecto
+4. Importaciones relativas
+
 ## Comandos Disponibles
 
 ### Scripts en package.json
