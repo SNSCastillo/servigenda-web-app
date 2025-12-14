@@ -1,9 +1,49 @@
 {
-	"server-component": {
-		"welcome": "Bienvenido"
+	"common": {
+		"appName": "Barbería App",
+		"language": "Idioma",
+		"save": "Guardar",
+		"cancel": "Cancelar",
+		"delete": "Eliminar",
+		"loading": "Cargando..."
 	},
-	"counter": {
-		"increment": "Incremento",
-		"decrement": "Decremento"
+	"navigation": {
+		"home": "Inicio",
+		"about": "Acerca De",
+		"services": "Servicios",
+		"contact": "Contacto"
+	},
+	"home": {
+		"title": "Bienvenido a Barbería App",
+		"subtitle": "El mejor lugar para tu corte de cabello",
+		"description": "Descubre nuestros servicios profesionales en un ambiente moderno y relajante",
+		"bookButton": "Reservar Ahora"
+	},
+	"loginForm": {
+		"title": "Iniciar Sesión",
+		"email": "Correo Electrónico",
+		"password": "Contraseña",
+		"rememberMe": "Recuérdame",
+		"forgotPassword": "¿Olvidaste tu contraseña?",
+		"loginButton": "Iniciar Sesión",
+		"noAccount": "¿No tienes una cuenta?",
+		"signUp": "Regístrate"
+	},
+	"services": {
+		"haircut": {
+			"title": "Cortes Modernos",
+			"description": "Estilos actuales y tendencias que se adaptan a tu personalidad",
+			"button": "Reservar Corte"
+		},
+		"shaving": {
+			"title": "Afeitado Tradicional",
+			"description": "Experiencia clásica con navaja y técnicas tradicionales",
+			"button": "Agendar Afeitado"
+		},
+		"beard": {
+			"title": "Cuidado de Barba",
+			"description": "Arreglo, perfilado y mantenimiento profesional de tu barba",
+			"button": "Cuidar Barba"
+		}
 	}
 }
