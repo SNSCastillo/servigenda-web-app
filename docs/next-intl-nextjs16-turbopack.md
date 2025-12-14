@@ -320,11 +320,11 @@ Con diccionarios optimizados (solo los usados):
 // [ ] useTranslations() solo en Client Components ('use client')
 // [ ] await getTranslations() en Server Components
 // [ ] Suspense para componentes que cargan lentamente
-// [ ] Link de @/i18n/navigation para cambio de idioma
+// [x] Link de @/i18n/navigation para cambio de idioma
 // [ ] hasLocale() para validación en layout
-// [ ] Alias @dictionaries en tsconfig.json
+// [x] Alias @dictionaries en tsconfig.json
 // [ ] Cache-Control headers configurados
-// [ ] TypeScript strict: true
+// [x] TypeScript strict: true
 ```
 
 ---
