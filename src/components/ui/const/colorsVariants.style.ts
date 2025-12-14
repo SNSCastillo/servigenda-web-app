@@ -44,4 +44,4 @@ export const colorVariants = {
 	},
 } as const;
 
-export type ColorVariant = keyof typeof colorVariants.backgrounds;
+export type ColorVariant = keyof typeof colorVariants;
