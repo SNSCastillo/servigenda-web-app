@@ -1,9 +1,48 @@
 {
-	"server-component": {
-		"welcome": "Welcome"
+	"common": {
+		"appName": "Barber Shop App",
+		"language": "Language",
+		"save": "Save",
+		"cancel": "Cancel",
+		"delete": "Delete"
 	},
-	"counter": {
-		"increment": "Increment",
-		"decrement": "Decrement"
+	"navigation": {
+		"home": "Home",
+		"about": "About",
+		"services": "Services",
+		"contact": "Contact"
+	},
+	"home": {
+		"title": "Welcome to Barber Shop App",
+		"subtitle": "The best place for your haircut",
+		"description": "Discover our professional services in a modern and relaxing environment",
+		"bookButton": "Book Now"
+	},
+	"loginForm": {
+		"title": "Sign In",
+		"email": "Email Address",
+		"password": "Password",
+		"rememberMe": "Remember me",
+		"forgotPassword": "Forgot your password?",
+		"loginButton": "Sign In",
+		"noAccount": "Don't have an account?",
+		"signUp": "Sign Up"
+	},
+	"services": {
+		"haircut": {
+			"title": "Modern Haircuts",
+			"description": "Current styles and trends that adapt to your personality",
+			"button": "Book Haircut"
+		},
+		"shaving": {
+			"title": "Traditional Shaving",
+			"description": "Classic experience with razor and traditional techniques",
+			"button": "Schedule Shaving"
+		},
+		"beard": {
+			"title": "Beard Care",
+			"description": "Professional trimming, shaping and maintenance of your beard",
+			"button": "Take Care of Beard"
+		}
 	}
 }

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import { notFound } from "next/navigation";
-
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import ThemeContextProvider from "@/context/theme/ThemeContext";
+import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
+import "./globals.css";
+import ThemeContextProvider from "@/context/theme/provider";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -17,36 +17,63 @@ const geistMono = Geist_Mono({
 	subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-	title: "Barbería App",
-	description: "Agenda tu cita en la barbería de la ciudad",
-};
-
 type Props = {
-	children: React.ReactNode;
+	children: ReactNode;
 	params: Promise<{ locale: string }>;
 };
 
-export default async function LocaleLayout({ children, params }: Props) {
-	// Ensure that the incoming `locale` is valid
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale } = await params;
+
+	const titles: Record<string, string> = {
+		es: "Barbería App - El Mejor Lugar para tu Corte",
+		en: "Barber App - Best Place for Your Haircut",
+	};
+
+	const descriptions: Record<string, string> = {
+		es: "Agenda tu cita en la barbería de la ciudad",
+		en: "Book your appointment at the best barber shop in town",
+	};
+
+	return {
+		title: titles[locale] || titles.es,
+		description: descriptions[locale] || descriptions.es,
+	};
+}
+
+export function generateStaticParams() {
+	return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({ children, params }: Props) {
+	const { locale } = await params;
+
+	// Validar locale
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
 
+	// Cargar diccionarios
+	let messages = {};
+	try {
+		messages = (await import(`@dictionaries/${locale}.json`)).default;
+	} catch (error) {
+		console.error(`Error loading dictionary for ${locale}:`, error);
+		messages = (await import("@dictionaries/es.json")).default;
+	}
+
 	return (
-		<html lang="es">
+		<html lang={locale} suppressHydrationWarning>
+			<head>
+				<meta charSet="utf-8" />
+				<meta name="viewport" content="width=device-width, initial-scale=1" />
+			</head>
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased text-success`}
+				className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100`}
 			>
-				<ThemeContextProvider>
-					<NextIntlClientProvider
-						locale={locale}
-						messages={(await import(`@dictionaries/${locale}.json`)).default}
-					>
-						{children}
-					</NextIntlClientProvider>
-				</ThemeContextProvider>
+				<NextIntlClientProvider locale={locale} messages={messages}>
+					<ThemeContextProvider>{children}</ThemeContextProvider>
+				</NextIntlClientProvider>
 			</body>
 		</html>
 	);

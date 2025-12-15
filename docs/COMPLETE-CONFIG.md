@@ -490,18 +490,18 @@ http://localhost:3000/en    → Página en inglés
 - [x] src/i18n/routing.ts - Creado
 - [x] src/i18n/navigation.ts - Creado
 - [x] src/i18n/request.ts - Creado
-- [ ] src/dictionaries/es.json - Creado
-- [ ] src/dictionaries/en.json - Creado
-- [ ] app/[locale]/layout.tsx - Creado
-- [ ] app/[locale]/page.tsx - Creado
-- [ ] components/LanguageSwitcher.tsx - Creado
-- [ ] pnpm dev - Funciona sin errores
-- [ ] /es - Muestra contenido en español
-- [ ] /en - Muestra contenido en inglés
-- [ ] Cambio de idioma funciona
+- [x] src/dictionaries/es.json - Creado
+- [x] src/dictionaries/en.json - Creado
+- [x] app/[locale]/layout.tsx - Creado
+- [x] app/[locale]/page.tsx - Creado
+- [x] components/LanguageSwitcher.tsx - Creado
+- [x] pnpm dev - Funciona sin errores
+- [x] /es - Muestra contenido en español
+- [x] /en - Muestra contenido en inglés
+- [x] Cambio de idioma funciona
 
 ---
 
-**Última actualización:** 11 de Noviembre, 2025
+**Última actualización:** 12 de Diciembre, 2025
 **Next.js:** 16.0.1
 **next-intl:** 4.4.0+

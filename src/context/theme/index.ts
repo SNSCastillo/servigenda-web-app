@@ -8,7 +8,9 @@ type ThemeContextValue = {
 
 export const ThemeContext = createContext<ThemeContextValue>({
 	theme: "light",
-	setTheme: () => {},
+	setTheme: () => {
+		throw new Error("ThemeContext used outside provider");
+	},
 });
 
 export function useThemeContext() {
