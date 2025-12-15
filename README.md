@@ -121,14 +121,6 @@ frontend-barber/
 - ✂️ Catálogo de servicios
 - 💰 Sistema de facturación
 
-## Contribución
-
-1. Fork el proyecto
-2. Crea una rama para tu funcionalidad (`git checkout -b feat/nueva-funcionalidad`)
-3. Commit tus cambios (`git commit -m 'Añadir nueva funcionalidad'`)
-4. Push a la rama (`git push origin feat/nueva-funcionalidad`)
-5. Abre un Pull Request
-
 ## Licencia
 
 Este proyecto es privado y está desarrollado para uso interno del sistema de barbería.

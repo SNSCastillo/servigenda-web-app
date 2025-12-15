@@ -494,7 +494,7 @@ http://localhost:3000/en    → Página en inglés
 - [x] src/dictionaries/en.json - Creado
 - [x] app/[locale]/layout.tsx - Creado
 - [x] app/[locale]/page.tsx - Creado
-- [ ] components/LanguageSwitcher.tsx - Creado
+- [x] components/LanguageSwitcher.tsx - Creado
 - [x] pnpm dev - Funciona sin errores
 - [x] /es - Muestra contenido en español
 - [x] /en - Muestra contenido en inglés
