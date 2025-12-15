@@ -9,10 +9,11 @@ type Props = {
 };
 
 export default function DashboardLayout({ children }: Props) {
+	// Con esto protegemos todas las rutas dentro de /dashboard
 	const { isAuth, loading } = useAuth();
 
 	if (loading) {
-		return <div>Loading; ...</div>;
+		return <div>Loading...</div>;
 	}
 
 	if (!isAuth) {
