@@ -69,7 +69,7 @@ export default async function RootLayout({ children, params }: Props) {
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 			</head>
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+				className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100`}
 			>
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<ThemeContextProvider>{children}</ThemeContextProvider>
