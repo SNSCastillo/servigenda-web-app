@@ -1,5 +1,6 @@
 import axios from "axios";
 import Cookies from "js-cookie";
+import type { LoginResponse } from "@/constant";
 
 export async function loginUser({
 	email,
@@ -7,7 +8,7 @@ export async function loginUser({
 }: {
 	email: string;
 	password: string;
-}) {
+}): Promise<LoginResponse> {
 	try {
 		const response = await axios.post(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/login`,
@@ -31,13 +32,25 @@ export async function loginUser({
 		localStorage.setItem("access_token", access_token);
 		localStorage.setItem("refresh_token", refresh_token);
 
-		return response;
+		return {
+			status: 200,
+			request: response.request,
+			data: { access_token, refresh_token },
+		};
 	} catch (error) {
 		if (axios.isAxiosError(error) && error.response) {
-			console.error("Backend error:", error.response.data);
-			throw new Error(error.response.data.message || "Login failed");
+			return {
+				status: error.response.status,
+				request: error.response.request,
+				data: error.response.data,
+			};
 		}
-		throw error;
+		console.error("Login error:", error);
+		return {
+			status: 500,
+			request: null,
+			data: { message: "Internal client error" },
+		};
 	}
 }
 

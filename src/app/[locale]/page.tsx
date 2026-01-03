@@ -2,20 +2,23 @@
 
 import { redirect } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaEnvelope, FaLock } from "react-icons/fa";
+import Dismissing from "@/components/ui/alerts/Dismissing";
 import { Button } from "@/components/ui/Button";
-import { LanguageSwitcher } from "@/components/ui/LanguajeSwitcher";
 import { Text } from "@/components/ui/Text";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { ALERT_TYPES } from "@/constant/constant";
+import type { AlertType } from "@/constant/types";
 import { useAuth } from "@/hooks/useAuth";
-import request from "@/i18n/request";
 import { loginUser } from "@/lib/auth";
 
 export default function Home() {
-	const tHome = useTranslations("home");
 	const tLogin = useTranslations("loginForm");
 	const tCommon = useTranslations("common");
+	const tLoginPage = useTranslations("login");
+
+	const [alertMessage, setAlertMessage] = useState<string | null>(null);
+	const [alertType, setAlertType] = useState<AlertType>(ALERT_TYPES.SUCCESS);
 
 	const { isAuth } = useAuth();
 
@@ -32,87 +35,122 @@ export default function Home() {
 		const password = formData.get("password");
 		try {
 			if (typeof email !== "string" || typeof password !== "string") {
-				throw new Error("Invalid form data");
+				setAlertMessage("Invalid form data");
+				setAlertType(ALERT_TYPES.ERROR);
+				return false;
 			}
 			setLoading(true);
 			console.log("Submitting login for:", email, password);
 			const body = { email, password };
 			const response = await loginUser(body);
-			if (!response) {
-				throw new Error("Login failed");
+			if (response.status !== 200) {
+				setAlertMessage("Login failed. Please check your credentials.");
+				setAlertType(ALERT_TYPES.ERROR);
+				return false;
 			}
 
-			// Redirigimos
-			response.request = request;
-			window.location.href = "/dashboard";
+			setAlertMessage("Login successful!");
+			setAlertType(ALERT_TYPES.SUCCESS);
+			setTimeout(() => {
+				window.location.href = "/dashboard";
+			}, 1000);
 			return true;
 		} catch (error) {
-			console.error("Error submitting form:", error);
+			console.error("An error occurred during login:", error);
+			setAlertMessage("An error occurred. Please try again.");
+			setAlertType(ALERT_TYPES.ERROR);
 			return false;
 		} finally {
 			setLoading(false);
 		}
 	};
 
-	return (
-		<div className="min-h-screen">
-			{/* Header */}
-			<header className="flex justify-between items-center p-6 border-b">
-				<Text>{tHome("title")}</Text>
-				<div className="flex flex-row gap-2">
-					<ThemeToggle />
-					<LanguageSwitcher />
-				</div>
-				{}
-			</header>
+	useEffect(() => {
+		if (!alertMessage) return;
+		const timer = setTimeout(() => setAlertMessage(null), 5000);
+		return () => clearTimeout(timer);
+	}, [alertMessage]);
 
+	return (
+		<div
+			className="min-h-screen flex justify-center items-center border-8 "
+			style={{
+				minHeight: "100vh",
+				background: "linear-gradient(135deg, #020617 50%, #fff 50%)",
+			}}
+		>
 			{/* Main Content */}
-			<main className="p-8 space-y-8 flex flex-col max-w-4xl mx-auto">
+			<main className="p-4 flex flex-row items-center">
+				{alertMessage && <Dismissing text={alertMessage} type={alertType} />}
+
+				{/* Texto descriptivo */}
+				<section className="flex flex-col space-y-8 w-1/2 pe-48">
+					<div className="space-y-4">
+						<Text
+							textVariant={"heading.h1"}
+							className="text-center text-gray-100"
+						>
+							{tLoginPage("welcomeBack")}
+						</Text>
+					</div>
+					<div className="space-y-4">
+						<Text
+							textVariant={"body.medium"}
+							className="text-center text-gray-100"
+						>
+							{tLoginPage("description")}
+						</Text>
+						<Text
+							textVariant={"body.medium"}
+							className="text-blue-700 text-center"
+						>
+							{tLoginPage("footerText")}
+						</Text>
+					</div>
+				</section>
+
 				{/* Formualario de incio de sesión */}
-				<section className="flex flex-col gap-6">
-					<div className="md:col-span-2 p-6 border rounded-lg space-y-4">
-						<Text size="large">{tLogin("title")}</Text>
-						<form onSubmit={submitLoginForm} className="space-y-4">
-							<div>
-								<label htmlFor="email" className="block mb-1">
-									{tLogin("email")}
-								</label>
+				<section className="flex flex-col gap-6 w-1/2 ps-48 justify-center items-center">
+					<Text textVariant={"heading.h3"}>{tLogin("title")}</Text>
+					<div className="md:col-span-2 p-6 space-y-4">
+						<form
+							onSubmit={submitLoginForm}
+							className="space-y-4 flex flex-col justify-center items-center"
+						>
+							<div className="flex flex-row gap-4 w-full">
 								<div className="relative">
-									<FaEnvelope className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-700 dark:text-gray-200" />
+									<FaEnvelope className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-900 dark:text-gray-200" />
 									<input
 										id="email"
 										name="email"
 										type="email"
-										className="w-full p-2 pl-10 border rounded"
+										className="w-full p-2 pl-10 border-0 border-b-2 border-b-slate-900 focus:border-b-4 focus:border-b-slate-950 outline-none transition-all"
 										required
+										placeholder={tLogin("emailPlaceholder")}
+									/>
+								</div>
+								<div className="relative">
+									<FaLock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-900 dark:text-gray-200" />
+									<input
+										id="password"
+										name="password"
+										type="password"
+										className="w-full p-2 pl-10 border-0 border-b-2 border-b-slate-900 focus:border-b-4 focus:border-b-slate-950 outline-none transition-all"
+										required
+										placeholder={tLogin("passwordPlaceholder")}
 									/>
 								</div>
 							</div>
-							<div>
-								<label htmlFor="password" className="block mb-1">
-									{tLogin("password")}
-									<div className="relative">
-										<FaLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-700 dark:text-gray-200" />
-										<input
-											id="password"
-											name="password"
-											type="password"
-											className="w-full p-2 pl-10 border rounded"
-											required
-										/>
-									</div>
-								</label>
+							<div className="pt-4">
+								<Button type="submit" variant="outline" disabled={loading}>
+									{loading ? (
+										<p>{tCommon("loading")}</p>
+									) : (
+										tLogin("loginButton")
+									)}
+								</Button>
 							</div>
-							<Button type="submit" variant="primary" disabled={loading}>
-								{tLogin("loginButton")}
-							</Button>
-							{}
-							{loading && <p>{tCommon("loading")}</p>}
 						</form>
-					</div>
-					<div className="p-6 border rounded-lg">
-						<Text size="large">{tLogin("noAccount")}</Text>
-						<Text className="text-blue-700">{tLogin("signUp")}</Text>
 					</div>
 				</section>
 			</main>
