@@ -12,6 +12,7 @@
 		"editor.defaultFormatter": "biomejs.biome"
 	},
 	"material-icon-theme.activeIconPack": "react",
+	"material-icon-theme.folders.color": "#0994E8",
 	"cSpell.words": [
 		"aaron",
 		"actionlint",
