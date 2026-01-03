@@ -1,20 +1,10 @@
-import type { ReactNode } from "react";
-import {
-	type ButtonVariant,
-	buttonVariants,
-} from "@/components/ui/const/buttonVariants.style";
-
-export interface ButtonProps {
-	variant?: ButtonVariant;
-	children: ReactNode;
-	onClick?: () => void;
-	disabled?: boolean;
-	className?: string; // Para clases adicionales si necesitas
-	type?: "button" | "submit" | "reset";
-}
+import { buttonVariants } from "@/components/ui/const/buttonVariants.style";
+import type { ButtonProps } from "./interfaces";
 
 export function Button({
 	variant = "primary",
+	icon_close = false,
+	typeColorIcon,
 	children,
 	onClick,
 	disabled = false,
@@ -23,10 +13,17 @@ export function Button({
 }: ButtonProps) {
 	return (
 		<button
-			className={`${buttonVariants[variant]} ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`}
+			className={`${icon_close ? buttonVariants.icon_close : buttonVariants[variant] + (typeColorIcon ? ` text-${typeColorIcon}-800` : "")} ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className}`}
 			onClick={onClick}
 			disabled={disabled}
 			type={type}
+			aria-label={
+				type === "submit"
+					? "Submit button"
+					: type === "button"
+						? "Button"
+						: "Close"
+			}
 		>
 			{children}
 		</button>

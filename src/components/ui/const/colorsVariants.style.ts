@@ -31,7 +31,7 @@ export const colorVariants = {
 
 	// Bordes
 	borders: {
-		primary: "border-blue-900 dark:border-blue-800",
+		primary: "border-slate-900 dark:border-slate-800",
 		secondary: "border-gray-600 dark:border-gray-400",
 		accent: "border-orange-700 dark:border-orange-500",
 		//neutral: "border-white dark:border-dark",

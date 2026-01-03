@@ -1,7 +1,11 @@
 "use client";
 
 import Cookies from "js-cookie";
+import { useTranslations } from "next-intl";
 import { Fragment } from "react";
+import { LanguageSwitcher } from "@/components/ui/LanguajeSwitcher";
+import { Text } from "@/components/ui/Text";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { logout } from "@/lib/auth";
 
 async function cerrar() {
@@ -18,9 +22,19 @@ async function cerrar() {
 }
 
 export default function Dashboard() {
+	const tHome = useTranslations("home");
+
 	return (
 		<Fragment>
-			<h1>Dashboard Page</h1>
+			<header className="flex justify-between items-center p-6 border-b">
+				<Text>{tHome("title")}</Text>
+				<div className="flex flex-row gap-2">
+					<ThemeToggle />
+					<LanguageSwitcher />
+				</div>
+				{}
+			</header>
+
 			<button type="button" onClick={cerrar}>
 				Cerrar sesión
 			</button>

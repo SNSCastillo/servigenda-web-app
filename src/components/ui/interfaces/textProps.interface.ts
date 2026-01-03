@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import type { FlatTextVariant } from "@/constant";
 
 export interface TextProps {
-	size?: "large" | "medium" | "small";
+	textVariant: FlatTextVariant;
 	children: ReactNode;
 	className?: string;
 }
