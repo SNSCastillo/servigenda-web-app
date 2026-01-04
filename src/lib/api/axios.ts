@@ -1,4 +1,3 @@
-// Instanciamos axios para hacer peticiones HTTP
 import axios from "axios";
 
 // Configuramos la URL base de la API Lo sacamos en variable de entorno

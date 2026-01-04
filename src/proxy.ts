@@ -27,6 +27,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
 	matcher: [
+		"/(secure)/:path*",
 		"/dashboard/:path*",
 		"/((?!api|_next|_vercel|.*\\..*).*)",
 		"/([\\w-]+)?/users/(.+)",

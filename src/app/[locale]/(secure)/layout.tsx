@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
+import PermissionContextProvider from "@/context/app/provider";
 import { useAuth } from "@/hooks/useAuth";
 
 type Props = {
@@ -9,7 +10,6 @@ type Props = {
 };
 
 export default function DashboardLayout({ children }: Props) {
-	// Con esto protegemos todas las rutas dentro de /dashboard
 	const { isAuth, loading } = useAuth();
 
 	if (loading) {
@@ -20,5 +20,5 @@ export default function DashboardLayout({ children }: Props) {
 		redirect("/");
 	}
 
-	return <>{children}</>;
+	return <PermissionContextProvider>{children};</PermissionContextProvider>;
 }
