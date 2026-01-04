@@ -1,6 +1,5 @@
 export type LoginSuccess = {
 	status: 200;
-	request: unknown;
 	data: {
 		access_token: string;
 		refresh_token: string;

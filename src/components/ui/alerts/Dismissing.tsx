@@ -1,4 +1,6 @@
-import { useState } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import type { AlertType } from "@/constant";
 import { Button } from "../Button";
 
@@ -23,6 +25,12 @@ const bgColors: Record<AlertType, string> = {
 
 const Dismissing = ({ text, type = "success" }: DismissingProps) => {
 	const [visible, setVisible] = useState(true);
+
+	useEffect(() => {
+		if (!visible) return;
+		const timer = setTimeout(() => setVisible(false), 5000);
+		return () => clearTimeout(timer);
+	}, [visible]);
 
 	if (!visible) return null;
 

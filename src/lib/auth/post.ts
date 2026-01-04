@@ -23,18 +23,18 @@ export async function loginUser({
 			},
 		);
 
-		const { access_token, refresh_token } = response.data;
+		const { access_token, refresh_token, user } = response.data;
 
 		// js-cookie
 		Cookies.set("access_token", access_token, { expires: 7 });
 		Cookies.set("refresh_token", refresh_token, { expires: 30 });
+		Cookies.set("user", JSON.stringify(user), { expires: 30 });
 
 		localStorage.setItem("access_token", access_token);
 		localStorage.setItem("refresh_token", refresh_token);
 
 		return {
 			status: 200,
-			request: response.request,
 			data: { access_token, refresh_token },
 		};
 	} catch (error) {
@@ -68,11 +68,14 @@ export async function logout() {
 				},
 			);
 		}
+		return { success: true };
 	} catch (error) {
 		console.error("Logout error:", error);
+		return { success: false };
 	} finally {
 		Cookies.remove("access_token");
 		Cookies.remove("refresh_token");
+		Cookies.remove("user");
 		localStorage.removeItem("access_token");
 		localStorage.removeItem("refresh_token");
 	}

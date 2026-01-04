@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import Dismissing from "@/components/ui/alerts/Dismissing";
 import { Button } from "@/components/ui/Button";
@@ -20,7 +20,7 @@ export default function Home() {
 	const [alertMessage, setAlertMessage] = useState<string | null>(null);
 	const [alertType, setAlertType] = useState<AlertType>(ALERT_TYPES.SUCCESS);
 
-	const { isAuth } = useAuth();
+	const { isAuth, loading: authLoading } = useAuth();
 
 	if (isAuth) {
 		redirect("/dashboard");
@@ -43,6 +43,7 @@ export default function Home() {
 			console.log("Submitting login for:", email, password);
 			const body = { email, password };
 			const response = await loginUser(body);
+
 			if (response.status !== 200) {
 				setAlertMessage("Login failed. Please check your credentials.");
 				setAlertType(ALERT_TYPES.ERROR);
@@ -51,9 +52,7 @@ export default function Home() {
 
 			setAlertMessage("Login successful!");
 			setAlertType(ALERT_TYPES.SUCCESS);
-			setTimeout(() => {
-				window.location.href = "/dashboard";
-			}, 1000);
+			window.location.href = "/dashboard";
 			return true;
 		} catch (error) {
 			console.error("An error occurred during login:", error);
@@ -65,11 +64,9 @@ export default function Home() {
 		}
 	};
 
-	useEffect(() => {
-		if (!alertMessage) return;
-		const timer = setTimeout(() => setAlertMessage(null), 5000);
-		return () => clearTimeout(timer);
-	}, [alertMessage]);
+	if (authLoading) {
+		return <div>Loading...</div>;
+	}
 
 	return (
 		<div
