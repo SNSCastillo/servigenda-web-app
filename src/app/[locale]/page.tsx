@@ -85,7 +85,7 @@ export default function Home() {
 					<div className="space-y-4">
 						<Text
 							textVariant={"heading.h1"}
-							className="text-center text-gray-100"
+							className="text-center text-secondary"
 						>
 							{tLoginPage("welcomeBack")}
 						</Text>
@@ -93,7 +93,7 @@ export default function Home() {
 					<div className="space-y-4">
 						<Text
 							textVariant={"body.medium"}
-							className="text-center text-gray-100"
+							className="text-center text-background"
 						>
 							{tLoginPage("description")}
 						</Text>
@@ -107,7 +107,7 @@ export default function Home() {
 				</section>
 
 				{/* Formualario de incio de sesión */}
-				<section className="flex flex-col gap-6 w-1/2 ps-48 justify-center items-center">
+				<section className="flex flex-col gap-6 w-1/2 ps-48 justify-center items-center text-background">
 					<Text textVariant={"heading.h3"}>{tLogin("title")}</Text>
 					<div className="md:col-span-2 p-6 space-y-4">
 						<form

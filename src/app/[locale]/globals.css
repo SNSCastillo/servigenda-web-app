@@ -1,2 +1,10 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-display:
+		"Oswald", sans-serif; /*Asi podemos personalizar los tipos de letras y luego usarlas asi: font-display*/
+	--color-primary: #020617; /* Asi puedes poner colores perzonalizados luego usarlos en la clases asi: bg-primary*/
+	--color-secondary: #f97316;
+	--color-background: #243c5a; /* COLOR QUE APAREC EN FIGMA */
+}
