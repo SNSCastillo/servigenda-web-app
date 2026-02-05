@@ -8,7 +8,8 @@ export interface ButtonProps {
 	children: ReactNode;
 	onClick?: () => void;
 	disabled?: boolean;
-	className?: string; // Para clases adicionales si necesitas
+	className?: string;
 	type?: TypeButton;
 	typeColorIcon?: typeColorIcon;
+	ariaLabel?: string; // Para accesibilidad - aria-label personalizado
 }

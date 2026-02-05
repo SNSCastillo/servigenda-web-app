@@ -1,1 +1,14 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Ejecutando Biome check (lint + format)..."
 pnpm run check
+
+if [ $? -ne 0 ]; then
+  echo "❌ Biome check falló. Commit cancelado."
+  echo "💡 Ejecuta 'pnpm check' para ver los errores."
+  exit 1
+fi
+
+echo "✅ Biome check pasó correctamente."
+
