@@ -6,10 +6,14 @@
 export const colorVariants = {
 	// Fondos - Usando custom properties de globals.css
 	backgrounds: {
-		primary: "bg-primary hover:bg-primary-hover dark:bg-slate-800 dark:hover:bg-slate-700",
-		secondary: "bg-secondary hover:bg-secondary-hover dark:bg-amber-700 dark:hover:bg-amber-600",
-		accent: "bg-accent hover:bg-accent-hover dark:bg-orange-700 dark:hover:bg-orange-600",
-		neutral: "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700",
+		primary:
+			"bg-primary hover:bg-primary-hover dark:bg-slate-800 dark:hover:bg-slate-700",
+		secondary:
+			"bg-secondary hover:bg-secondary-hover dark:bg-amber-700 dark:hover:bg-amber-600",
+		accent:
+			"bg-accent hover:bg-accent-hover dark:bg-orange-700 dark:hover:bg-orange-600",
+		neutral:
+			"bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700",
 		white: "bg-white dark:bg-slate-900",
 		success: "bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500",
 		warning: "bg-amber-600 hover:bg-amber-700 dark:bg-amber-500",

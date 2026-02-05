@@ -1,6 +1,6 @@
+import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 

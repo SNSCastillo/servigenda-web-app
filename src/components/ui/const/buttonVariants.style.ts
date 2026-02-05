@@ -10,7 +10,8 @@ import { colorVariants } from "./colorsVariants.style";
  */
 
 // Base común para todos los botones
-const baseButton = "px-6 py-3 rounded-lg font-medium transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]";
+const baseButton =
+	"px-6 py-3 rounded-lg font-medium transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px]";
 
 export const buttonVariants = {
 	// Botón principal - High contrast, acción primaria

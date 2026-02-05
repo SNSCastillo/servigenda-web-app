@@ -8,38 +8,38 @@
 
 	/* Paleta de colores - Barbería Profesional */
 	/* Primary: Negro profundo (profesional, masculino) */
-	--color-primary: #0F172A; /* slate-900 */
-	--color-primary-hover: #1E293B; /* slate-800 */
+	--color-primary: #0f172a; /* slate-900 */
+	--color-primary-hover: #1e293b; /* slate-800 */
 
 	/* Secondary: Dorado premium (elegancia, calidad) */
-	--color-secondary: #D97706; /* amber-600 */
-	--color-secondary-hover: #B45309; /* amber-700 */
+	--color-secondary: #d97706; /* amber-600 */
+	--color-secondary-hover: #b45309; /* amber-700 */
 
 	/* Accent: Naranja quemado (energía, modernidad) */
-	--color-accent: #F97316; /* orange-600 */
-	--color-accent-hover: #EA580C; /* orange-700 */
+	--color-accent: #f97316; /* orange-600 */
+	--color-accent-hover: #ea580c; /* orange-700 */
 
 	/* Backgrounds */
-	--color-background: #FFFFFF;
-	--color-background-secondary: #F8FAFC; /* slate-50 */
-	--color-background-dark: #0F172A;
-	--color-background-dark-secondary: #1E293B;
+	--color-background: #ffffff;
+	--color-background-secondary: #f8fafc; /* slate-50 */
+	--color-background-dark: #0f172a;
+	--color-background-dark-secondary: #1e293b;
 
 	/* Text colors with proper contrast (4.5:1 minimum) */
-	--color-text-primary: #0F172A; /* slate-900 */
+	--color-text-primary: #0f172a; /* slate-900 */
 	--color-text-secondary: #475569; /* slate-600 */
-	--color-text-muted: #64748B; /* slate-500 */
-	--color-text-on-dark: #F8FAFC; /* slate-50 */
+	--color-text-muted: #64748b; /* slate-500 */
+	--color-text-on-dark: #f8fafc; /* slate-50 */
 
 	/* Borders */
-	--color-border: #E2E8F0; /* slate-200 */
+	--color-border: #e2e8f0; /* slate-200 */
 	--color-border-dark: #334155; /* slate-700 */
 
 	/* States */
 	--color-success: #059669; /* emerald-600 */
-	--color-error: #DC2626; /* red-600 */
-	--color-warning: #D97706; /* amber-600 */
-	--color-info: #0284C7; /* sky-600 */
+	--color-error: #dc2626; /* red-600 */
+	--color-warning: #d97706; /* amber-600 */
+	--color-info: #0284c7; /* sky-600 */
 
 	/* Shadows for depth */
 	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);

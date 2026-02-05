@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { FaBars, FaTimes, FaUser, FaCog } from "react-icons/fa";
-import { Button } from "@/components/ui/Button";
+import { FaBars, FaCog, FaTimes, FaUser } from "react-icons/fa";
 import { FaScissors } from "react-icons/fa6";
+import { Button } from "@/components/ui/Button";
 
 /**
  * Header profesional para BarberApp
@@ -128,4 +128,3 @@ export default function Header() {
 		</header>
 	);
 }
-

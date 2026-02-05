@@ -97,8 +97,18 @@ export default function DashboardPage() {
 						// Skeleton mientras carga
 						[1, 2, 3].map((i) => (
 							<Card key={i} variant="elevated" className="p-6">
-								<Skeleton variant="text" width="60%" height="24px" className="mb-4" />
-								<Skeleton variant="text" width="40%" height="36px" className="mb-2" />
+								<Skeleton
+									variant="text"
+									width="60%"
+									height="24px"
+									className="mb-4"
+								/>
+								<Skeleton
+									variant="text"
+									width="40%"
+									height="36px"
+									className="mb-2"
+								/>
 								<Skeleton variant="text" width="80%" height="16px" />
 							</Card>
 						))
@@ -106,37 +116,64 @@ export default function DashboardPage() {
 						// Datos reales
 						<>
 							<Card variant="primary" className="p-6">
-								<Text textVariant="body.small" className="text-slate-600 dark:text-slate-400 mb-2">
+								<Text
+									textVariant="body.small"
+									className="text-slate-600 dark:text-slate-400 mb-2"
+								>
 									Citas de Hoy
 								</Text>
-								<Text textVariant="heading.h2" className="text-primary dark:text-secondary text-4xl font-bold mb-1">
+								<Text
+									textVariant="heading.h2"
+									className="text-primary dark:text-secondary text-4xl font-bold mb-1"
+								>
 									{stats.appointments}
 								</Text>
-								<Text textVariant="body.small" className="text-slate-500 dark:text-slate-400">
+								<Text
+									textVariant="body.small"
+									className="text-slate-500 dark:text-slate-400"
+								>
 									+3 desde ayer
 								</Text>
 							</Card>
 
 							<Card variant="primary" className="p-6">
-								<Text textVariant="body.small" className="text-slate-600 dark:text-slate-400 mb-2">
+								<Text
+									textVariant="body.small"
+									className="text-slate-600 dark:text-slate-400 mb-2"
+								>
 									Ingresos
 								</Text>
-								<Text textVariant="heading.h2" className="text-secondary dark:text-secondary text-4xl font-bold mb-1">
+								<Text
+									textVariant="heading.h2"
+									className="text-secondary dark:text-secondary text-4xl font-bold mb-1"
+								>
 									{stats.revenue}
 								</Text>
-								<Text textVariant="body.small" className="text-slate-500 dark:text-slate-400">
+								<Text
+									textVariant="body.small"
+									className="text-slate-500 dark:text-slate-400"
+								>
 									Hoy
 								</Text>
 							</Card>
 
 							<Card variant="primary" className="p-6">
-								<Text textVariant="body.small" className="text-slate-600 dark:text-slate-400 mb-2">
+								<Text
+									textVariant="body.small"
+									className="text-slate-600 dark:text-slate-400 mb-2"
+								>
 									Clientes Atendidos
 								</Text>
-								<Text textVariant="heading.h2" className="text-accent dark:text-accent text-4xl font-bold mb-1">
+								<Text
+									textVariant="heading.h2"
+									className="text-accent dark:text-accent text-4xl font-bold mb-1"
+								>
 									{stats.clients}
 								</Text>
-								<Text textVariant="body.small" className="text-slate-500 dark:text-slate-400">
+								<Text
+									textVariant="body.small"
+									className="text-slate-500 dark:text-slate-400"
+								>
 									Nuevos: 2
 								</Text>
 							</Card>

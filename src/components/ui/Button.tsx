@@ -22,10 +22,10 @@ export function Button({
 	const defaultAriaLabel = icon_close
 		? "Close"
 		: type === "submit"
-		? "Submit form"
-		: typeof children === "string"
-		? children
-		: "Button";
+			? "Submit form"
+			: typeof children === "string"
+				? children
+				: "Button";
 
 	return (
 		<button

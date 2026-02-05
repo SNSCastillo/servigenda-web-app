@@ -29,7 +29,9 @@ export default function Home() {
 			const result = await loginAction(formData);
 
 			if (!result.success) {
-				setAlertMessage(result.error || "Login failed. Please check your credentials.");
+				setAlertMessage(
+					result.error || "Login failed. Please check your credentials.",
+				);
 				setAlertType(ALERT_TYPES.ERROR);
 				setLoading(false);
 				return;
@@ -91,7 +93,10 @@ export default function Home() {
 							<div className="space-y-6">
 								{/* Form Header */}
 								<div className="text-center space-y-2">
-									<Text textVariant="heading.h3" className="text-slate-900 dark:text-white text-2xl font-bold">
+									<Text
+										textVariant="heading.h3"
+										className="text-slate-900 dark:text-white text-2xl font-bold"
+									>
 										{tLogin("title")}
 									</Text>
 									<div className="w-16 h-1 bg-secondary mx-auto" />
@@ -154,11 +159,13 @@ export default function Home() {
 											variant="secondary"
 											disabled={loading}
 											className="w-full"
-											ariaLabel={loading ? "Logging in..." : "Log in to your account"}
+											ariaLabel={
+												loading ? "Logging in..." : "Log in to your account"
+											}
 										>
 											{loading ? (
 												<span className="flex items-center justify-center gap-3">
-												<Loading size="sm" variant="white" />
+													<Loading size="sm" variant="white" />
 													<span>{tCommon("loading")}</span>
 												</span>
 											) : (

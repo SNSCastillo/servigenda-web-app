@@ -41,7 +41,9 @@ export function Loading({
 	const spinnerClasses = `${sizes[size]} ${variants[variant]} rounded-full animate-spin`;
 
 	const content = (
-		<div className={`flex flex-col items-center justify-center gap-4 ${className}`}>
+		<div
+			className={`flex flex-col items-center justify-center gap-4 ${className}`}
+		>
 			<div className={spinnerClasses} aria-hidden="true" />
 			{text && (
 				<Text
@@ -71,11 +73,7 @@ export function Loading({
 		);
 	}
 
-	return (
-		<output aria-live="polite">
-			{content}
-		</output>
-	);
+	return <output aria-live="polite">{content}</output>;
 }
 
 // Skeleton loader para contenido

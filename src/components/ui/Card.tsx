@@ -43,7 +43,7 @@ export function Card({
 								e.preventDefault();
 								onClick?.();
 							}
-					  }
+						}
 					: undefined
 			}
 			aria-label={ariaLabel}
