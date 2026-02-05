@@ -69,15 +69,43 @@ pnpm run check
 3. **Verifica antes**: Ejecuta `pnpm run check` antes de `git add`
 4. **Revisa los cambios**: Usa `git diff` para revisar qué estás commiteando
 
-## Ejecutar Tests Antes del Commit
+## ✅ Hooks Configurados
 
-### Configuración Actual
+### Pre-commit Hook
 
-Actualmente, el proyecto tiene un script de test placeholder:
+**Ubicación:** `.husky/pre-commit`
+
+**Se ejecuta:** Antes de cada commit
+
+**Acciones:**
+- 🔍 Ejecuta `pnpm check` (Biome lint + format)
+- ❌ Cancela el commit si hay errores
+
+### Pre-push Hook  
+
+**Ubicación:** `.husky/pre-push`
+
+**Se ejecuta:** Antes de cada push
+
+**Acciones:**
+- 🧪 Ejecuta `pnpm test` (todos los tests con Vitest)
+- ❌ Cancela el push si los tests fallan
+
+### Configuración Actual de Tests
+
+El proyecto tiene **Vitest** configurado con tests funcionando:
 
 ```json
-"test": "echo \"No hay test todavía\" && exit 0"
+"test": "vitest run",
+"test:watch": "vitest",
+"test:ui": "vitest --ui"
 ```
+
+**Tests actuales:**
+- ✅ Button.test.tsx - 9 tests pasando
+- ✅ Covertura de accesibilidad
+- ✅ Validación de variantes
+- ✅ Estados disabled y aria-labels
 
 ### Agregar Tests al Pre-commit
 

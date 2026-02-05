@@ -3,16 +3,10 @@
 - Usar siempre la última versión estable de Next.js (App Router).
 - pnpm para todo: pnpm install, pnpm add, pnpm dlx, pnpm dev, pnpm build.
 - TypeScript obligatorio y en modo estricto (`strict: true` en tsconfig).
-- Tailwind CSS como única solución de estilos.
+- Tailwind CSS como solución de estilos.
 - Iconos de react-icons, importación explícita (no barrels).
 - ESM y sintaxis moderna del navegador.
 - No añadir dependencias hasta que sean necesarias.
-
-## Creación de proyectos
-- Si hay que crear un proyecto nuevo, usar:
-  pnpm create next-app@latest <project_name> --ts --tailwind --eslint --app
-- Configurar TypeScript en modo estricto desde el inicio.
-- Mantener la estructura recomendada por Next.js (src/app, src/components, src/lib, etc).
 
 ## Organización
 - Componentes pequeños, con una sola responsabilidad.

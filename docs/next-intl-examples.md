@@ -710,19 +710,4 @@ const messages = await import(`@dictionaries/${locale}.json`);
 </NextIntlClientProvider>
 ```
 
----
-
-### ✅ Checklist de Configuración
-
-- [x] `next-intl` instalado: `pnpm add next-intl`
-- [x] Plugin agregado en `next.config.ts`
-- [x] Carpeta `src/i18n/` con `routing.ts`, `request.ts`, `navigation.ts`
-- [x] Carpeta `src/dictionaries/` con `es.json`, `en.json`
-- [x] `app/[locale]/` estructura creada
-- [x] `NextIntlClientProvider` en layout raíz
-- [x] Alias `@dictionaries` en `tsconfig.json`
-- [x] `hasLocale` validación en layout
-
----
-
 **Última actualización:** 11 de Noviembre, 2025

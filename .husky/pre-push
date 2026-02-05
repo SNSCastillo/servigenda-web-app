@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🧪 Ejecutando tests antes de push..."
+pnpm test
+
+if [ $? -ne 0 ]; then
+  echo "❌ Tests fallaron. Push cancelado."
+  exit 1
+fi
+
+echo "✅ Tests pasaron correctamente."
