@@ -62,6 +62,9 @@ export default async function RootLayout({ children, params }: Props) {
 		messages = (await import("@dictionaries/es.json")).default;
 	}
 
+	// Solo estamos compartiendo el layout, no hay lógica adicional aquí
+	// Esto quiere decir que en todas las páginas bajo /[locale] se aplicará este layout, incluyendo la provisión de contexto para internacionalización y tema.
+
 	return (
 		<html lang={locale} suppressHydrationWarning>
 			<head>
@@ -69,7 +72,7 @@ export default async function RootLayout({ children, params }: Props) {
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 			</head>
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100`}
+				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<ThemeContextProvider>{children}</ThemeContextProvider>

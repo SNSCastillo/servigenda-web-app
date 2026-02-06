@@ -19,10 +19,18 @@
 		"description": "Descubre nuestros servicios profesionales en un ambiente moderno y relajante",
 		"bookButton": "Reservar Ahora"
 	},
+	"login": {
+		"welcomeBack": "¡Bienvenido de Nuevo a BarberShop!",
+		"title": "Iniciar Sesión en tu Cuenta",
+		"description": "Ingresa tus credenciales para acceder a tu cuenta y gestionar tus reservas",
+		"footerText": "¿Aún no tienes una cuenta?"
+	},
 	"loginForm": {
 		"title": "Iniciar Sesión",
 		"email": "Correo Electrónico",
+		"emailPlaceholder": "Correo Electrónico",
 		"password": "Contraseña",
+		"passwordPlaceholder": "Contraseña",
 		"rememberMe": "Recuérdame",
 		"forgotPassword": "¿Olvidaste tu contraseña?",
 		"loginButton": "Iniciar Sesión",

@@ -1,8 +1,10 @@
-import { textVariants } from "@/components/ui/const/textVariants.style";
+import { flatTextVariants } from "@/constant";
 import type { TextProps } from "./interfaces/textProps.interface";
 
-export function Text({ children, className = "" }: TextProps) {
+export function Text({ children, textVariant, className = "" }: TextProps) {
 	return (
-		<p className={`${textVariants.body.large} ${className}`}>{children}</p>
+		<p className={`${flatTextVariants[textVariant]} ${className}`}>
+			{children}
+		</p>
 	);
 }

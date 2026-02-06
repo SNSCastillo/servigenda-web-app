@@ -303,32 +303,6 @@ Con diccionarios optimizados (solo los usados):
 - Turbopack: 50KB ⚡ (37.5% menor)
 ```
 
----
-
-## 🎯 Checklist de Optimización para Next.js 16
-
-```typescript
-// ✅ checklist.md
-
-// [x] next.config.ts con createNextIntlPlugin()
-// [ ] Todos los layouts son async (app/[locale]/layout.tsx)
-// [ ] Parámetros son siempre Promise: params: Promise<...>
-// [ ] await params antes de usarlos
-// [ ] generateStaticParams() implementado para SSG
-// [x] Diccionarios se cargan en Server Component
-// [x] NextIntlClientProvider solo en layout raíz
-// [ ] useTranslations() solo en Client Components ('use client')
-// [ ] await getTranslations() en Server Components
-// [ ] Suspense para componentes que cargan lentamente
-// [x] Link de @/i18n/navigation para cambio de idioma
-// [ ] hasLocale() para validación en layout
-// [x] Alias @dictionaries en tsconfig.json
-// [ ] Cache-Control headers configurados
-// [x] TypeScript strict: true
-```
-
----
-
 ## 🔍 Debug en Next.js 16
 
 ### Ver Información de Compilation

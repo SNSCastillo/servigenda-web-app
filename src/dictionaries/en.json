@@ -18,10 +18,18 @@
 		"description": "Discover our professional services in a modern and relaxing environment",
 		"bookButton": "Book Now"
 	},
+	"login": {
+		"welcomeBack": "Welcome Back to BarberShop!",
+		"title": "Sign In to Your Account",
+		"description": "Enter your credentials to access your account and manage your bookings",
+		"footerText": "Don't have an account yet?"
+	},
 	"loginForm": {
 		"title": "Sign In",
 		"email": "Email Address",
+		"emailPlaceholder": "Email Address",
 		"password": "Password",
+		"passwordPlaceholder": "Password",
 		"rememberMe": "Remember me",
 		"forgotPassword": "Forgot your password?",
 		"loginButton": "Sign In",
