@@ -1,10 +1,10 @@
 "use client";
 
-import Cookies from "js-cookie";
 import { useEffect, useState } from "react";
+import { getAuthStatus } from "@/lib/auth";
 import { PermissionContext, type Role } from ".";
 
-interface Profile {
+interface User {
 	id: string;
 	name: string;
 	email: string;
@@ -17,31 +17,42 @@ export default function PermissionContextProvider({
 }: {
 	children: React.ReactNode;
 }) {
-	const [user, setUser] = useState<Profile | null>(null);
+	const [user, setUser] = useState<User | null>(null);
 	const [roles, setRoles] = useState<Role[]>([]);
 	const [messageNotification, setMessageNotification] = useState<string>("");
+	const [isLoading, setIsLoading] = useState(true);
 
 	useEffect(() => {
-		const storedUser = Cookies.get("user");
-		if (storedUser) {
+		async function loadUserData() {
 			try {
-				const data = JSON.parse(storedUser);
-				setUser({
-					id: data.id,
-					name: data.name || data.username,
-					email: data.email,
-					avatarUrl: data.avatar,
-				});
-				setRoles(Array.isArray(data.roles) ? data.roles : []);
-			} catch (e) {
-				console.error("Error parsing stored user:", e);
+				console.debug("Fetching user authentication status...");
+				const authStatus = await getAuthStatus();
+
+				if (authStatus.isAuth && authStatus.user) {
+					const userData = authStatus.user;
+
+					setUser({
+						id: userData.id,
+						name: userData?.name || userData.username,
+						email: userData.email,
+						avatarUrl: userData.avatar || "",
+					});
+					setRoles(Array.isArray(userData.roles) ? userData.roles : []);
+				} else {
+					console.debug("No authenticated user found");
+					setUser(null);
+					setRoles([]);
+				}
+			} catch (error) {
+				console.error("Error loading user data:", error);
 				setUser(null);
 				setRoles([]);
+			} finally {
+				setIsLoading(false);
 			}
-		} else {
-			setUser(null);
-			setRoles([]);
 		}
+
+		loadUserData();
 	}, []);
 
 	const value = {
@@ -49,8 +60,9 @@ export default function PermissionContextProvider({
 		setUser,
 		roles,
 		setRoles,
-		messageNotification, // Solo para casos generales para que no choque con los específicos
+		messageNotification,
 		setMessageNotification,
+		isLoading,
 	};
 
 	return (
