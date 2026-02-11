@@ -11,7 +11,7 @@ import { Text } from "@/components/ui/Text";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ALERT_TYPES, type AlertType } from "@/constant";
 import { usePermissionContext } from "@/context/app";
-import { logoutAction } from "@/lib/auth";
+import { getCodesFromToken, logoutAction } from "@/lib/auth";
 
 async function cerrar() {
 	try {
@@ -27,14 +27,13 @@ async function cerrar() {
 }
 
 export default function DashboardPage() {
-	const { user, roles, messageNotification } = usePermissionContext();
-	console.log("User:", user);
-	console.log("Roles:", roles);
-	console.log("Message Notification:", messageNotification);
+	const { user, roles, isLoading: isLoadingUser } = usePermissionContext();
 
 	const tHome = useTranslations("home");
 	const [message, setMessage] = useState<string | null>(null);
 	const [alertType, setAlertType] = useState<AlertType>(ALERT_TYPES.SUCCESS);
+	const [codes, setCodes] = useState<string[]>([]);
+	const [isLoadingCodes, setIsLoadingCodes] = useState(false);
 
 	// Simulación de carga de datos para demostrar uso de Skeleton
 	const [isLoadingStats, setIsLoadingStats] = useState(true);
@@ -60,7 +59,7 @@ export default function DashboardPage() {
 
 	const cerrarSesion = async () => {
 		const response = await cerrar();
-		console.log("Response from cerrar():", response);
+		console.debug("Response from cerrar():", response);
 		if (!response || !response.success) {
 			console.error("Error al cerrar la sesión");
 			setMessage("Error al cerrar la sesión");
@@ -68,14 +67,37 @@ export default function DashboardPage() {
 			return;
 		}
 		setMessage("Sesión cerrada exitosamente");
-		console.log("Sesión cerrada exitosamente");
+		console.debug("Sesión cerrada exitosamente");
 		setAlertType(ALERT_TYPES.SUCCESS);
+	};
+
+	const mostrarCodes = async () => {
+		setIsLoadingCodes(true);
+		try {
+			const result = await getCodesFromToken();
+
+			if (result.success && result.codes) {
+				setCodes(result.codes);
+				setMessage(`Códigos cargados: ${result.codes.length} encontrados`);
+				setAlertType(ALERT_TYPES.SUCCESS);
+			} else {
+				setMessage(result.error || "No se encontraron códigos");
+				setAlertType(ALERT_TYPES.WARNING);
+				setCodes([]);
+			}
+		} catch (error) {
+			console.error("Error al obtener códigos:", error);
+			setMessage("Error al obtener los códigos");
+			setAlertType(ALERT_TYPES.ERROR);
+		} finally {
+			setIsLoadingCodes(false);
+		}
 	};
 
 	return (
 		<Fragment>
 			<header className="flex justify-between items-center p-6 border-b">
-				<Text textVariant={"heading.h1"} className="text-center text-gray-100">
+				<Text textVariant={"heading.h1"} className="text-center">
 					{tHome("title")}
 				</Text>
 				<div className="flex flex-row gap-2">
@@ -85,6 +107,68 @@ export default function DashboardPage() {
 				{}
 			</header>
 			{message && <Dismissing text={message} type={alertType} />}
+
+			{/* Usuario y roles */}
+			<div className="p-6 border-b">
+				{isLoadingUser ? (
+					<div className="space-y-2">
+						<Skeleton variant="text" width="200px" height="24px" />
+						<Skeleton variant="text" width="150px" height="20px" />
+					</div>
+				) : user ? (
+					<div>
+						<Text textVariant="body.large" className="text-gray-100">
+							Bienvenido, {user.name}
+						</Text>
+						<Text textVariant="body.small" className="text-gray-400">
+							{user.email}
+						</Text>
+						{roles.length > 0 && (
+							<Text textVariant="body.small" className="text-gray-400">
+								Roles: {roles.map((r) => r.name).join(", ")}
+							</Text>
+						)}
+					</div>
+				) : (
+					<Text textVariant="body.medium" className="text-gray-400">
+						No hay usuario autenticado
+					</Text>
+				)}
+			</div>
+
+			{/* Sección de Códigos/Permisos */}
+			<div className="p-6 border-b">
+				<div className="flex items-center justify-between mb-4">
+					<Text textVariant="heading.h3" className="text-gray-100">
+						Códigos de Permisos
+					</Text>
+					<button
+						type="button"
+						onClick={mostrarCodes}
+						disabled={isLoadingCodes || !user}
+						className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+					>
+						{isLoadingCodes ? "Cargando..." : "Obtener Códigos"}
+					</button>
+				</div>
+
+				{codes.length > 0 ? (
+					<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+						{codes.map((code) => (
+							<div
+								key={code}
+								className="px-3 py-2 bg-slate-700 rounded text-sm text-gray-100"
+							>
+								{code}
+							</div>
+						))}
+					</div>
+				) : (
+					<Text textVariant="body.small" className="text-gray-400">
+						Haz clic en "Obtener Códigos" para ver tus permisos
+					</Text>
+				)}
+			</div>
 
 			{/* Estadísticas del Dashboard - Demostración de Loading y Skeleton */}
 			<main className="p-6">

@@ -11,12 +11,9 @@ interface Profile {
 
 export interface Role {
 	id: string;
-	name: string;
-	description?: string;
-	defaultMenuPermissions: string[];
-	allowedMenuPermissions: string[];
-	forbiddenMenuPermissions: string[];
 	level: number;
+	name: string;
+	isActive?: boolean;
 }
 
 interface PermissionContextValue {
@@ -26,6 +23,7 @@ interface PermissionContextValue {
 	setRoles: (roles: Role[]) => void;
 	messageNotification: string;
 	setMessageNotification: (msg: string) => void;
+	isLoading: boolean;
 }
 
 export const PermissionContext = createContext<PermissionContextValue>({
@@ -35,6 +33,7 @@ export const PermissionContext = createContext<PermissionContextValue>({
 	setRoles: () => {},
 	messageNotification: "",
 	setMessageNotification: () => {},
+	isLoading: true,
 });
 
 export function usePermissionContext() {
