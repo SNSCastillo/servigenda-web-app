@@ -1,7 +1,5 @@
 #!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
 
-echo "🧪 Ejecutando tests antes de push..."
 pnpm test
 
 if [ $? -ne 0 ]; then
