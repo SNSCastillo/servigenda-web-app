@@ -48,13 +48,11 @@
 - Usar imágenes optimizadas y lazy loading (`next/image`).
 
 ## Commits y Pull Requests
-- Título del PR: [<project_name>] Descripción clara y concisa.
-- PRs pequeños y enfocados.
-- Antes de commitear:
   pnpm lint
   pnpm test
-- Explicar qué ha cambiado, por qué y cómo se ha verificado.
-- Si se introduce una nueva restricción ("nunca X", "siempre Y"), documentarla en este archivo.
+## Excepciones documentadas
+
+- Se permite el uso de !important en [src/app/[locale]/globals.css](src/app/[locale]/globals.css) para mantener el comportamiento actual, aunque Biome lo marque como mala práctica. Revisar esta excepción si se refactorizan los estilos globales.
 
 ## Comportamiento del agente
 - Si una petición no está clara, hacer preguntas concretas antes de ejecutar.
