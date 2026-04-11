@@ -28,7 +28,7 @@ describe("Button", () => {
 	});
 
 	it("usa aria-label personalizado cuando se proporciona", () => {
-		render(<Button ariaLabel="Enviar formulario">Enviar</Button>);
+		render(<Button aria-label="Enviar formulario">Enviar</Button>);
 		const button = screen.getByRole("button");
 		expect(button).toHaveAttribute("aria-label", "Enviar formulario");
 	});

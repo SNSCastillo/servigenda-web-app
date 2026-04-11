@@ -17,7 +17,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 
 	return (
 		<Button
-			variant="outline"
+			variant="transparent"
 			onClick={toggleTheme}
 			className={`relative w-12 h-12 p-0 overflow-hidden transition-colors duration-300 ${className} cursor-pointer`}
 			aria-label={`Cambiar a modo ${theme === "light" ? "oscuro" : "claro"}`}

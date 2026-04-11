@@ -9,8 +9,8 @@ type LanguageSwitcherProps = {
 };
 
 const languages = [
-	{ code: "es", label: "Español", flag: "🇪🇸" },
-	{ code: "en", label: "English", flag: "🇺🇸" },
+	{ code: "es", flag: "🇪🇸" },
+	{ code: "en", flag: "🇺🇸" },
 ] as const;
 
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
@@ -18,7 +18,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
 
 	return (
 		<div className={clsx("flex gap-2", className)}>
-			{languages.map(({ code, label, flag }) => (
+			{languages.map(({ code, flag }) => (
 				<Link
 					key={code}
 					locale={code}
@@ -30,9 +30,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
 							: "bg-gray-200 text-gray-800 hover:bg-gray-300",
 					)}
 				>
-					<span>
-						{flag} {label}
-					</span>
+					<span>{flag}</span>
 				</Link>
 			))}
 		</div>

@@ -7,6 +7,6 @@ export const routing = defineRouting({
 	// Idioma por defecto
 	defaultLocale: "es",
 
-	// Siempre mostrar el prefijo del idioma en la URL
-	localePrefix: "always",
+	// Nunca mostrar el prefijo del idioma en la URL
+	localePrefix: "never",
 });

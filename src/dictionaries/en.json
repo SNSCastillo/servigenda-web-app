@@ -12,6 +12,15 @@
 		"services": "Services",
 		"contact": "Contact"
 	},
+	"dashboardNavigation": {
+		"home": "Home",
+		"sales": "Sales",
+		"appointments": "Appointments",
+		"clients": "Clients",
+		"inventory": "Inventory",
+		"users": "Users",
+		"settings": "Settings"
+	},
 	"home": {
 		"title": "Welcome to Barber Shop App",
 		"subtitle": "The best place for your haircut",
