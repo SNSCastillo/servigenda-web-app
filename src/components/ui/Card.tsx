@@ -10,7 +10,7 @@ export interface CardProps {
 	className?: string;
 	onClick?: () => void;
 	as?: "div" | "article" | "section";
-	ariaLabel?: string;
+	"aria-label"?: string;
 }
 
 /**
@@ -26,7 +26,7 @@ export function Card({
 	className = "",
 	onClick,
 	as: Component = "div",
-	ariaLabel,
+	"aria-label": ariaLabel,
 }: CardProps) {
 	const isInteractive = !!onClick || variant === "interactive";
 

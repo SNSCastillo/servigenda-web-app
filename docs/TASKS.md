@@ -23,7 +23,7 @@
 - [ ] Implementar Dark mode toggle UI persistente en localStorage
 
 ### Optimización de Componentes
-- [ ] Considerar Server Components para dashboard data fetching
+- [ ] Considerar Server Components para home data fetching
 - [ ] Separar componentes interactivos pequeños en páginas grandes
 - [ ] Crear más Server Actions para API calls privadas
 - [ ] Implementar composition patterns para mezclar Server/Client

@@ -40,8 +40,8 @@ export default function Home() {
 			setAlertMessage("Login successful!");
 			setAlertType(ALERT_TYPES.SUCCESS);
 
-			// Redirigir al dashboard
-			window.location.href = "/dashboard";
+			// Redirigir al home
+			window.location.href = "/home";
 		} catch (error) {
 			console.error("An error occurred during login:", error);
 			setAlertMessage("An error occurred. Please try again.");
@@ -159,7 +159,7 @@ export default function Home() {
 											variant="secondary"
 											disabled={loading}
 											className="w-full"
-											ariaLabel={
+											aria-label={
 												loading ? "Logging in..." : "Log in to your account"
 											}
 										>

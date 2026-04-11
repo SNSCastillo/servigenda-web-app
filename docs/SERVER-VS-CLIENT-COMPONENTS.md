@@ -132,7 +132,7 @@ src/lib/auth/actions.ts                        ✅ Server Actions
 
 ```
 src/app/[locale]/page.tsx                      🔴 Client (useState, useAuth)
-src/app/[locale]/(secure)/dashboard/page.tsx   🔴 Client (useState, useEffect)
+src/app/[locale]/(secure)/home/page.tsx   🔴 Client (useState, useEffect)
 src/components/ui/ThemeToggle.tsx              🔴 Client (useState, localStorage)
 src/components/ui/LanguajeSwitcher.tsx         🔴 Client (routing, eventos)
 src/components/ui/alerts/Dismissing.tsx        🔴 Client (useState, timer)
