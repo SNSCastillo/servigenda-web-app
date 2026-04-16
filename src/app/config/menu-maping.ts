@@ -7,6 +7,7 @@ import {
 	HiUserGroup,
 	HiUsers,
 } from "react-icons/hi2";
+import { IoIosCut } from "react-icons/io";
 import { IoHome } from "react-icons/io5";
 
 export type MenuItemConfig = {
@@ -66,6 +67,14 @@ const menuMapping: MenuItemConfig[] = [
 		icon: HiUsers,
 		resource: "users",
 		requiredPermissions: ["users:read"],
+	},
+	{
+		name: "Services",
+		labelKey: "services",
+		url: "/services",
+		icon: IoIosCut,
+		resource: "services",
+		requiredPermissions: ["services:read"],
 	},
 	{
 		name: "Settings",

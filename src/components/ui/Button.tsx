@@ -18,10 +18,6 @@ const buttonVariants = cva(
 				destructive:
 					"bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
 				link: "text-primary underline-offset-4 hover:underline",
-				transparent:
-					"bg-transparent hover:bg-transparent hover:text-foreground aria-expanded:bg-transparent aria-expanded:text-foreground",
-				"transparent-destructive cursor-pointer":
-					"bg-transparent text-destructive hover:bg-transparent hover:text-destructive/80 aria-expanded:bg-transparent aria-expanded:text-destructive/80",
 			},
 			size: {
 				default:
@@ -42,44 +38,21 @@ const buttonVariants = cva(
 	},
 );
 
-type ButtonProps = ButtonPrimitive.Props &
-	VariantProps<typeof buttonVariants> & {
-		icon_close?: boolean;
-	};
-
 function Button({
 	className,
 	variant = "default",
 	size = "default",
-	icon_close = false,
-	children,
-	disabled,
-	type,
-	"aria-label": ariaLabel,
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	icon_close: _icon_close,
 	...props
-}: ButtonProps) {
-	const resolvedAriaLabel =
-		ariaLabel ??
-		(type === "submit"
-			? "Submit form"
-			: icon_close
-				? "Close"
-				: typeof children === "string" || typeof children === "number"
-					? String(children)
-					: undefined);
-
+}: ButtonPrimitive.Props &
+	VariantProps<typeof buttonVariants> & { icon_close?: boolean }) {
 	return (
 		<ButtonPrimitive
 			data-slot="button"
 			className={cn(buttonVariants({ variant, size, className }))}
-			aria-label={resolvedAriaLabel}
-			aria-disabled={disabled || undefined}
-			disabled={disabled}
-			type={type}
 			{...props}
-		>
-			{children}
-		</ButtonPrimitive>
+		/>
 	);
 }
 
