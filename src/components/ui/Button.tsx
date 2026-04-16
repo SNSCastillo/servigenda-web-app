@@ -42,17 +42,37 @@ function Button({
 	className,
 	variant = "default",
 	size = "default",
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	icon_close: _icon_close,
+	icon_close,
+	disabled,
+	type,
+	"aria-label": ariaLabel,
+	children,
 	...props
 }: ButtonPrimitive.Props &
 	VariantProps<typeof buttonVariants> & { icon_close?: boolean }) {
+	let computedAriaLabel = ariaLabel;
+	if (!computedAriaLabel) {
+		if (icon_close) {
+			computedAriaLabel = "Close";
+		} else if (type === "submit") {
+			computedAriaLabel = "Submit form";
+		} else if (typeof children === "string") {
+			computedAriaLabel = children;
+		}
+	}
+
 	return (
 		<ButtonPrimitive
 			data-slot="button"
 			className={cn(buttonVariants({ variant, size, className }))}
+			disabled={disabled}
+			type={type}
+			aria-label={computedAriaLabel}
+			aria-disabled={disabled ? true : undefined}
 			{...props}
-		/>
+		>
+			{children}
+		</ButtonPrimitive>
 	);
 }
 
