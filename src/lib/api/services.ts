@@ -1,6 +1,9 @@
 import api from "./axios";
+import type { Order } from "./types";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
+
+export type ServiceOrderBy = "createdAt" | "name" | "description" | "price";
 
 export interface Service {
 	id: string;
@@ -11,7 +14,7 @@ export interface Service {
 	deletedAt: string | null;
 	name: string;
 	description?: string;
-	price?: string;
+	price?: number;
 }
 
 export interface PaginatedServices {
@@ -23,9 +26,22 @@ export interface PaginatedServices {
 
 export interface ServicesQuery {
 	search?: string;
+	name?: string;
+	description?: string;
+	price?: number;
+	orderBy?: ServiceOrderBy;
+	order?: Order;
 	page?: number;
 	limit?: number;
 }
+
+export interface CreateServicePayload {
+	name: string;
+	description?: string;
+	price?: number;
+}
+
+export type UpdateServicePayload = Partial<CreateServicePayload>;
 
 // ─── API calls ────────────────────────────────────────────────────────────────
 
@@ -37,6 +53,27 @@ export async function getServices(
 }
 
 export async function getAllServices(): Promise<Service[]> {
-	const { data } = await api.get<Service[]>("/services");
+	const { data } = await api.get<Service[]>("/services/list");
 	return data;
+}
+
+export async function getService(id: string): Promise<Service | null> {
+	const { data } = await api.get<PaginatedServices>("/services", {
+		params: { id },
+	});
+	return data.data[0] ?? null;
+}
+
+export async function createService(service: CreateServicePayload) {
+	const { data } = await api.post<Service>("/services", service);
+	return data;
+}
+
+export async function updateService(id: string, updates: UpdateServicePayload) {
+	const { data } = await api.put<Service>(`/services/${id}`, updates);
+	return data;
+}
+
+export async function deleteService(id: string) {
+	await api.delete(`/services/${id}`);
 }

@@ -56,9 +56,11 @@ export default function AppointmentForm({
 			? toDatetimeLocal(defaultValues.appointmentDate)
 			: "",
 	);
+
 	const [status, setStatus] = useState<AppointmentStatus>(
 		defaultValues?.status ?? "pending",
 	);
+
 	const [selectedServiceIds, setSelectedServiceIds] = useState<Set<string>>(
 		() => new Set(defaultValues?.services?.map((s) => s.id) ?? []),
 	);
@@ -89,7 +91,6 @@ export default function AppointmentForm({
 					appointmentDate: isoDate,
 					status,
 					services,
-					group: null,
 				},
 				{
 					onSuccess: () => router.push("/appointments"),

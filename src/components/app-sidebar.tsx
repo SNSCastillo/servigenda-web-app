@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { RiLogoutBoxLine, RiUser2Fill } from "react-icons/ri";
 import menuMapping from "@/app/config/menu-maping";
 import {
@@ -15,7 +14,6 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { ALERT_TYPES, type AlertType } from "@/constant";
 import { usePermissionContext } from "@/context/app";
 import { logoutAction } from "@/lib/auth";
 
@@ -37,9 +35,6 @@ async function cerrar() {
 }
 
 export function AppSidebar({ visibleUrls }: AppSidebarProps) {
-	const [message, setMessage] = useState<string | null>(null);
-	const [alertType, setAlertType] = useState<AlertType>(ALERT_TYPES.SUCCESS);
-
 	const tNavigation = useTranslations("dashboardNavigation");
 	const items = visibleUrls?.length
 		? menuMapping.filter((item) => visibleUrls.includes(item.url))
@@ -51,13 +46,9 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 		console.debug("Response from cerrar():", response);
 		if (!response || !response.success) {
 			console.error("Error al cerrar la sesión");
-			setMessage("Error al cerrar la sesión");
-			setAlertType(ALERT_TYPES.ERROR);
 			return;
 		}
-		setMessage("Sesión cerrada exitosamente");
 		console.debug("Sesión cerrada exitosamente");
-		setAlertType(ALERT_TYPES.SUCCESS);
 	};
 
 	return (

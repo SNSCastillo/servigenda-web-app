@@ -2,8 +2,8 @@ import { create } from "zustand";
 import type {
 	AppointmentOrderBy,
 	AppointmentsQuery,
-	Order,
 } from "../api/appointments";
+import type { Order } from "../api/types";
 
 // ─── State shape (UI only) ────────────────────────────────────────────────────
 
