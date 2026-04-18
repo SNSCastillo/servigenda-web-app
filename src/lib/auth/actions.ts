@@ -1,5 +1,6 @@
 "use server";
 
+import axios from "axios";
 import { cookies } from "next/headers";
 
 /**
@@ -52,28 +53,28 @@ export async function loginAction(formData: FormData) {
 	}
 
 	try {
-		const response = await fetch(
+		const response = await axios.post(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/login`,
 			{
-				method: "POST",
+				userName: email,
+				password,
+			},
+			{
 				headers: {
 					"Content-Type": "application/json",
 				},
-				body: JSON.stringify({
-					userName: email,
-					password,
-				}),
 			},
 		);
 
-		if (!response.ok) {
+		if (response.status !== 201) {
 			return {
 				success: false,
 				error: "Invalid credentials",
 			};
 		}
 
-		const data = await response.json();
+		const data = response.data;
+		console.log("Login successful, response data:", data);
 		const { access_token, refresh_token, user } = data;
 
 		// Guardar tokens en cookies httpOnly (más seguro)
@@ -119,12 +120,8 @@ export async function logoutAction() {
 
 		if (refresh_token) {
 			// Informar al backend sobre el logout
-			await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({ refresh_token }),
+			await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
+				refresh_token,
 			});
 		}
 
@@ -174,22 +171,23 @@ export async function refreshTokenAction() {
 			throw new Error("No refresh token available");
 		}
 
-		const response = await fetch(
+		const response = await axios.post(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/refresh`,
 			{
-				method: "POST",
+				refresh_token,
+			},
+			{
 				headers: {
 					"Content-Type": "application/json",
 				},
-				body: JSON.stringify({ refresh_token }),
 			},
 		);
 
-		if (!response.ok) {
+		if (response.status !== 201) {
 			throw new Error("Failed to refresh token");
 		}
 
-		const data = await response.json();
+		const data = response.data;
 		const { access_token } = data;
 
 		cookieStore.set("access_token", access_token, {

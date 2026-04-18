@@ -18,6 +18,10 @@ export function useAppointments(query: AppointmentsQuery) {
 		queryFn: () => getAppointments(query),
 	});
 
+	if (error) {
+		console.error("useAppointments error:", error);
+	}
+
 	return {
 		data: data?.data ?? [],
 		total: data?.total ?? 0,

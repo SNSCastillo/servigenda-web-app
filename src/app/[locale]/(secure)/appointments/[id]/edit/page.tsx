@@ -25,7 +25,6 @@ export default function EditAppointmentPage({
 			</div>
 		);
 	}
-	console.log("EditAppointmentPage: appointment =", appointment); // Debug log
 
 	return (
 		<div className="flex flex-col gap-6 p-4">

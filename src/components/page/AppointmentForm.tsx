@@ -89,7 +89,6 @@ export default function AppointmentForm({
 					appointmentDate: isoDate,
 					status,
 					services,
-					group: null,
 				},
 				{
 					onSuccess: () => router.push("/appointments"),
