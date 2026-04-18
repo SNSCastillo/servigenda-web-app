@@ -39,8 +39,6 @@ async function cerrar() {
 export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 	const [message, setMessage] = useState<string | null>(null);
 	const [alertType, setAlertType] = useState<AlertType>(ALERT_TYPES.SUCCESS);
-	const [codes, setCodes] = useState<string[]>([]);
-	const [isLoadingCodes, setIsLoadingCodes] = useState(false);
 
 	const tNavigation = useTranslations("dashboardNavigation");
 	const items = visibleUrls?.length

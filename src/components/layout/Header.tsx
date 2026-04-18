@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { FaBars, FaCog, FaTimes, FaUser } from "react-icons/fa";
-import { FaScissors } from "react-icons/fa6";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
@@ -18,7 +17,7 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 
 	return (
 		<header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 shadow-sm w-full">
-			<nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				<div className="flex items-center justify-between h-16">
 					{children}
 					{/* Logo */}

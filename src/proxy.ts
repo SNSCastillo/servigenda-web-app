@@ -23,6 +23,7 @@ const protectedRoutes = [
 	"/services",
 	"/settings",
 ];
+
 const publicRoutes = ["/"];
 
 function extractPermissionsFromToken(token: string): string[] {
@@ -51,7 +52,7 @@ function extractPermissionsFromToken(token: string): string[] {
 }
 
 export async function proxy(request: NextRequest) {
-	const pathname = request.nextUrl.pathname;
+	const pathname = request.nextUrl.pathname; // Ejemplo: "/appointments"
 
 	// 2. Verificar si la ruta actual es protegida
 	const isProtectedRoute = protectedRoutes.some((route) =>
