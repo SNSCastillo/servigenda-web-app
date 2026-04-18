@@ -1,7 +1,6 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 
 /**
  * Server Actions para autenticación
@@ -9,6 +8,37 @@ import { redirect } from "next/navigation";
  * - Más seguras que client-side
  * - No exponen API keys en el cliente
  */
+
+/**
+ * Extrae y decodifica SOLO el payload (segunda parte) de un JWT sin verificar la firma
+ * Nota: Un JWT tiene 3 partes (header.payload.signature), esta función solo decodifica el payload
+ * @param token - JWT token completo
+ * @returns Objeto con el payload decodificado, o null si falla
+ */
+function extractJWTSecondPart(token: string): Record<string, unknown> | null {
+	try {
+		const parts = token.split(".");
+		if (parts.length !== 3) {
+			console.error("Invalid JWT format");
+			return null;
+		}
+
+		// Decodificar el payload (segunda parte) usando base64url
+		let payload = parts[1];
+		// Convertir base64url a base64 estándar
+		payload = payload.replace(/-/g, "+").replace(/_/g, "/");
+		// Agregar padding si es necesario
+		while (payload.length % 4 !== 0) {
+			payload += "=";
+		}
+
+		const decodedPayload = Buffer.from(payload, "base64").toString("utf-8");
+		return JSON.parse(decodedPayload);
+	} catch (error) {
+		console.error("Error decoding JWT:", error);
+		return null;
+	}
+}
 
 export async function loginAction(formData: FormData) {
 	const email = formData.get("email") as string;
@@ -178,6 +208,58 @@ export async function refreshTokenAction() {
 		return {
 			success: false,
 			error: "Failed to refresh token",
+		};
+	}
+}
+
+/**
+ * Extrae los códigos (permisos) almacenados en el access_token
+ * @returns Objeto con success, codes (array de strings) o error
+ */
+export async function getCodesFromToken(): Promise<{
+	success: boolean;
+	codes?: string[];
+	error?: string;
+}> {
+	try {
+		const cookieStore = await cookies();
+		const access_token = cookieStore.get("access_token")?.value;
+
+		if (!access_token) {
+			return {
+				success: false,
+				error: "No access token found",
+			};
+		}
+
+		const payload = extractJWTSecondPart(access_token);
+
+		if (!payload) {
+			return {
+				success: false,
+				error: "Invalid token format",
+			};
+		}
+
+		// Extraer los códigos del payload
+		const codes = payload.permissions as string[] | undefined;
+
+		if (!codes || !Array.isArray(codes)) {
+			return {
+				success: true,
+				codes: [],
+			};
+		}
+
+		return {
+			success: true,
+			codes,
+		};
+	} catch (error) {
+		console.error("Error extracting codes from token:", error);
+		return {
+			success: false,
+			error: "Failed to extract codes from token",
 		};
 	}
 }

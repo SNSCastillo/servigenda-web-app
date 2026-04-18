@@ -11,5 +11,5 @@ export interface ButtonProps {
 	className?: string;
 	type?: TypeButton;
 	typeColorIcon?: typeColorIcon;
-	ariaLabel?: string; // Para accesibilidad - aria-label personalizado
+	"aria-label"?: string; // Para accesibilidad - aria-label personalizado
 }

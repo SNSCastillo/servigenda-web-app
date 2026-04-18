@@ -3,10 +3,5 @@ export default async function SecureLayout({
 }: {
 	children: React.ReactNode;
 }) {
-	return (
-		<div>
-			<nav>Barra segura</nav>
-			<main>{children}</main>
-		</div>
-	);
+	return <section className="flex w-full flex-1 flex-col">{children}</section>;
 }

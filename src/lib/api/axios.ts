@@ -8,7 +8,7 @@ export default api;
 
 // Agregamos un interceptor para incluir el token de autenticación en cada solicitud
 api.interceptors.request.use((config) => {
-	const token = localStorage.getItem("authToken");
+	const token = localStorage.getItem("authToken"); // Aun no se ha implementado auth, pero esto es lo que se haría para incluir el token en cada solicitud
 	if (token) {
 		config.headers.Authorization = `Bearer ${token}`;
 	}

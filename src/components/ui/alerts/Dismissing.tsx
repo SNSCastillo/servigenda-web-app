@@ -9,12 +9,12 @@ interface DismissingProps {
 	type?: AlertType;
 }
 
-const iconColors: Record<AlertType, "green" | "red" | "blue" | "yellow"> = {
-	success: "green",
-	error: "red",
-	info: "blue",
-	warning: "yellow",
-};
+//const iconColors: Record<AlertType, "green" | "red" | "blue" | "yellow"> = {
+//	success: "green",
+//	error: "red",
+//	info: "blue",
+//	warning: "yellow",
+//};
 
 const bgColors: Record<AlertType, string> = {
 	success: "bg-green-100 text-green-800",
@@ -62,7 +62,6 @@ const Dismissing = ({ text, type = "success" }: DismissingProps) => {
 			</div>
 			<Button
 				icon_close={true}
-				typeColorIcon={iconColors[type]}
 				className="ms-auto -mx-1.5 -my-1.5 rounded-md p-1.5 cursor-pointer hover:bg-opacity-30 inline-flex items-center justify-center h-8 w-8"
 				onClick={() => setVisible(false)}
 			>

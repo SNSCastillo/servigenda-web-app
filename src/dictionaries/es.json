@@ -13,6 +13,16 @@
 		"services": "Servicios",
 		"contact": "Contacto"
 	},
+	"dashboardNavigation": {
+		"home": "Inicio",
+		"sales": "Ventas",
+		"appointments": "Citas",
+		"clients": "Clientes",
+		"inventory": "Inventario",
+		"users": "Usuarios",
+		"services": "Servicios",
+		"settings": "Configuración"
+	},
 	"home": {
 		"title": "Bienvenido a Barbería App",
 		"subtitle": "El mejor lugar para tu corte de cabello",

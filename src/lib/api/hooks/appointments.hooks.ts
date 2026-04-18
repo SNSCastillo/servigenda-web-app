@@ -1,0 +1,84 @@
+"use client";
+
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+	type AppointmentsQuery,
+	createAppointment,
+	deleteAppointment,
+	getAppointment,
+	getAppointments,
+	updateAppointment,
+} from "../appointments";
+
+// ─── useAppointments ─────────────────────────────────────────────────────────
+
+export function useAppointments(query: AppointmentsQuery) {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["appointments", query],
+		queryFn: () => getAppointments(query),
+	});
+
+	return {
+		data: data?.data ?? [],
+		total: data?.total ?? 0,
+		isLoading,
+		error: error ? "Error al cargar las citas" : null,
+	};
+}
+
+// ─── useAppointment ──────────────────────────────────────────────────────────
+
+export function useAppointment(id: string) {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["appointment", id],
+		queryFn: () => getAppointment(id),
+		enabled: !!id,
+	});
+
+	return {
+		appointment: data,
+		isLoading,
+		error: error ? "Error al cargar la cita" : null,
+	};
+}
+
+// ─── useCreateAppointment ────────────────────────────────────────────────────
+
+export function useCreateAppointment() {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: createAppointment,
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ["appointments"] });
+		},
+	});
+}
+
+// ─── useUpdateAppointment ────────────────────────────────────────────────────
+
+export function useUpdateAppointment(id: string) {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: (updates: Parameters<typeof updateAppointment>[1]) =>
+			updateAppointment(id, updates),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ["appointments"] });
+			queryClient.invalidateQueries({ queryKey: ["appointment", id] });
+		},
+	});
+}
+
+// ─── useDeleteAppointment ────────────────────────────────────────────────────
+
+export function useDeleteAppointment() {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: deleteAppointment,
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ["appointments"] });
+		},
+	});
+}
