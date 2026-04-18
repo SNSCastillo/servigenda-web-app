@@ -1,4 +1,5 @@
 import api from "./axios";
+import type { Order } from "./types";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -9,7 +10,6 @@ export type AppointmentStatus =
 	| "cancelled";
 
 export type AppointmentOrderBy = "appointmentDate" | "createdAt" | "status";
-export type Order = "ASC" | "DESC";
 
 export interface AppointmentService {
 	id: string;

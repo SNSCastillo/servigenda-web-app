@@ -10,6 +10,19 @@ import {
 	updateAppointment,
 } from "../appointments";
 
+// ─── useCreateAppointment ────────────────────────────────────────────────────
+
+export function useCreateAppointment() {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: createAppointment,
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ["appointments"] });
+		},
+	});
+}
+
 // ─── useAppointments ─────────────────────────────────────────────────────────
 
 export function useAppointments(query: AppointmentsQuery) {
@@ -44,19 +57,6 @@ export function useAppointment(id: string) {
 		isLoading,
 		error: error ? "Error al cargar la cita" : null,
 	};
-}
-
-// ─── useCreateAppointment ────────────────────────────────────────────────────
-
-export function useCreateAppointment() {
-	const queryClient = useQueryClient();
-
-	return useMutation({
-		mutationFn: createAppointment,
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ["appointments"] });
-		},
-	});
 }
 
 // ─── useUpdateAppointment ────────────────────────────────────────────────────

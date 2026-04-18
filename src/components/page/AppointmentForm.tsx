@@ -56,9 +56,11 @@ export default function AppointmentForm({
 			? toDatetimeLocal(defaultValues.appointmentDate)
 			: "",
 	);
+
 	const [status, setStatus] = useState<AppointmentStatus>(
 		defaultValues?.status ?? "pending",
 	);
+
 	const [selectedServiceIds, setSelectedServiceIds] = useState<Set<string>>(
 		() => new Set(defaultValues?.services?.map((s) => s.id) ?? []),
 	);
