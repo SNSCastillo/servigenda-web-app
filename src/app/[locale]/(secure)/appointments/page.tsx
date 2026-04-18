@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
+import { AiOutlineDelete } from "react-icons/ai";
 import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +28,10 @@ import type {
 	AppointmentOrderBy,
 	AppointmentStatus,
 } from "@/lib/api/appointments";
+import {
+	useAppointments,
+	useDeleteAppointment,
+} from "@/lib/api/hooks/appointments.hooks";
 import { useAppointmentsStore } from "@/lib/stores/appointments.store";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -51,16 +56,17 @@ const STATUS_VARIANT: Record<
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function AppointmentsPage() {
-	const { data, total, loading, error, query, setQuery, fetch } =
-		useAppointmentsStore();
+	const { query, setQuery } = useAppointmentsStore();
+	const { data, total, isLoading, error } = useAppointments(query);
+	const deleteMutation = useDeleteAppointment();
+
+	function handleDelete(id: string) {
+		if (!window.confirm("¿Seguro que quieres eliminar esta cita?")) return;
+		deleteMutation.mutate(id);
+	}
 
 	const { page, limit, orderBy, order, search } = query;
 	const totalPages = Math.max(1, Math.ceil(total / limit));
-
-	// Initial fetch on mount
-	useEffect(() => {
-		fetch();
-	}, [fetch]);
 
 	function handleSearch(value: string) {
 		setQuery({ search: value || undefined });
@@ -168,7 +174,7 @@ export default function AppointmentsPage() {
 						</TableRow>
 					</TableHeader>
 					<TableBody>
-						{loading ? (
+						{isLoading ? (
 							<TableRow>
 								<TableCell
 									colSpan={5}
@@ -218,6 +224,15 @@ export default function AppointmentsPage() {
 												<FiEdit2 />
 											</Button>
 										</Link>
+										<Button
+											variant="ghost"
+											size="icon-sm"
+											aria-label={`Eliminar cita ${appt.id}`}
+											onClick={() => handleDelete(appt.id)}
+											disabled={deleteMutation.isPending}
+										>
+											<AiOutlineDelete />
+										</Button>
 									</TableCell>
 								</TableRow>
 							))
@@ -229,7 +244,7 @@ export default function AppointmentsPage() {
 			{/* Footer */}
 			<div className="flex items-center justify-between gap-4">
 				<p className="text-muted-foreground text-xs">
-					{loading
+					{isLoading
 						? "Cargando…"
 						: total === 0
 							? "Sin resultados"

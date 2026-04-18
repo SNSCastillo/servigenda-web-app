@@ -13,10 +13,10 @@ export type Order = "ASC" | "DESC";
 
 export interface AppointmentService {
 	id: string;
-	name: string;
+	name?: string;
 	description?: string;
-	price: string;
-	isActive: boolean;
+	price?: string;
+	isActive?: boolean;
 }
 
 export interface Appointment {
@@ -47,6 +47,15 @@ export interface AppointmentsQuery {
 	limit?: number;
 }
 
+export interface CreateAppointmentPayload {
+	appointmentDate: string;
+	status?: AppointmentStatus;
+	services?: string[];
+	group?: null | { id: string };
+}
+
+export type UpdateAppointmentPayload = Partial<CreateAppointmentPayload>;
+
 // ─── API call ─────────────────────────────────────────────────────────────────
 
 export async function getAppointments(
@@ -56,4 +65,26 @@ export async function getAppointments(
 		params,
 	});
 	return data;
+}
+
+export async function getAppointment(id: string): Promise<Appointment> {
+	const { data } = await api.get<Appointment>(`/appointments/${id}`);
+	return data;
+}
+
+export async function createAppointment(appointment: CreateAppointmentPayload) {
+	const { data } = await api.post<Appointment>("/appointments", appointment);
+	return data;
+}
+
+export async function updateAppointment(
+	id: string,
+	updates: UpdateAppointmentPayload,
+) {
+	const { data } = await api.put<Appointment>(`/appointments/${id}`, updates);
+	return data;
+}
+
+export async function deleteAppointment(id: string) {
+	await api.delete(`/appointments/${id}`);
 }

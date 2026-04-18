@@ -1,40 +1,25 @@
 import { create } from "zustand";
-import {
-	type Appointment,
-	type AppointmentOrderBy,
-	type AppointmentsQuery,
-	getAppointments,
-	type Order,
+import type {
+	AppointmentOrderBy,
+	AppointmentsQuery,
+	Order,
 } from "../api/appointments";
 
-// ─── State shape ──────────────────────────────────────────────────────────────
+// ─── State shape (UI only) ────────────────────────────────────────────────────
 
-interface AppointmentsState {
-	// result
-	data: Appointment[];
-	total: number;
-	loading: boolean;
-	error: string | null;
+type AppointmentsQueryState = Required<
+	Pick<AppointmentsQuery, "page" | "limit" | "order" | "orderBy">
+> &
+	Omit<AppointmentsQuery, "page" | "limit" | "order" | "orderBy">;
 
-	// query params
-	query: Required<
-		Pick<AppointmentsQuery, "page" | "limit" | "order" | "orderBy">
-	> &
-		Omit<AppointmentsQuery, "page" | "limit" | "order" | "orderBy">;
-
-	// actions
-	setQuery: (patch: Partial<AppointmentsState["query"]>) => void;
-	fetch: () => Promise<void>;
+interface AppointmentsUIState {
+	query: AppointmentsQueryState;
+	setQuery: (patch: Partial<AppointmentsQueryState>) => void;
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
 
-export const useAppointmentsStore = create<AppointmentsState>((set, get) => ({
-	data: [],
-	total: 0,
-	loading: false,
-	error: null,
-
+export const useAppointmentsStore = create<AppointmentsUIState>((set) => ({
 	query: {
 		page: 1,
 		limit: 10,
@@ -55,17 +40,5 @@ export const useAppointmentsStore = create<AppointmentsState>((set, get) => ({
 				page: isPageChange ? (patch.page ?? 1) : 1,
 			},
 		}));
-		// Auto-fetch with updated query (get() always reads latest state)
-		get().fetch();
-	},
-
-	async fetch() {
-		set({ loading: true, error: null });
-		try {
-			const result = await getAppointments(get().query);
-			set({ data: result.data, total: result.total, loading: false });
-		} catch {
-			set({ error: "Error al cargar las citas", loading: false });
-		}
 	},
 }));

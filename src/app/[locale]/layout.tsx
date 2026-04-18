@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import "./globals.css";
+import QueryProvider from "@/components/providers/QueryProvider";
 import ThemeContextProvider from "@/context/theme/provider";
 
 const geistSans = Geist({
@@ -75,7 +76,9 @@ export default async function RootLayout({ children, params }: Props) {
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
 				<NextIntlClientProvider locale={locale} messages={messages}>
-					<ThemeContextProvider>{children}</ThemeContextProvider>
+					<QueryProvider>
+						<ThemeContextProvider>{children}</ThemeContextProvider>
+					</QueryProvider>
 				</NextIntlClientProvider>
 			</body>
 		</html>
