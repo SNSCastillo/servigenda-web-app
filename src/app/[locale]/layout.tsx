@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import "./globals.css";
 import QueryProvider from "@/components/providers/QueryProvider";
-import ThemeContextProvider from "@/context/theme/provider";
+import ThemeProvider from "@/components/providers/ThemeProvider";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -77,7 +77,7 @@ export default async function RootLayout({ children, params }: Props) {
 			>
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<QueryProvider>
-						<ThemeContextProvider>{children}</ThemeContextProvider>
+						<ThemeProvider>{children}</ThemeProvider>
 					</QueryProvider>
 				</NextIntlClientProvider>
 			</body>
