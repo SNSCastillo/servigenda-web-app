@@ -58,10 +58,8 @@ export async function getAllServices(): Promise<Service[]> {
 }
 
 export async function getService(id: string): Promise<Service | null> {
-	const { data } = await api.get<PaginatedServices>("/services", {
-		params: { id },
-	});
-	return data.data[0] ?? null;
+	const { data } = await api.get<Service>(`/services/${id}`);
+	return data;
 }
 
 export async function createService(service: CreateServicePayload) {

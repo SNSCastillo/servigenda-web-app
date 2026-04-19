@@ -14,8 +14,8 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { usePermissionContext } from "@/context/app";
 import { logoutAction } from "@/lib/auth";
+import { useUserStore } from "@/lib/stores/user.store";
 
 type AppSidebarProps = {
 	visibleUrls?: string[];
@@ -39,7 +39,7 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 	const items = visibleUrls?.length
 		? menuMapping.filter((item) => visibleUrls.includes(item.url))
 		: menuMapping;
-	const { user } = usePermissionContext();
+	const user = useUserStore((s) => s.user);
 
 	const cerrarSesion = async () => {
 		const response = await cerrar();

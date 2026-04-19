@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { useThemeContext } from "@/context/theme";
+import { useThemeStore } from "@/lib/stores/theme.store";
 import { Button } from "./Button";
 
 interface ThemeToggleProps {
@@ -9,7 +9,7 @@ interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
-	const { theme, setTheme } = useThemeContext();
+	const { theme, setTheme } = useThemeStore();
 
 	const toggleTheme = () => {
 		setTheme(theme === "light" ? "dark" : "light");
