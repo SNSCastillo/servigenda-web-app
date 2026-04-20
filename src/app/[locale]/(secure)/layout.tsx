@@ -3,13 +3,13 @@ import { getMenuItemsByPermissions } from "@/app/config/menu-maping";
 import { AppSidebar } from "@/components/app-sidebar";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import AuthProvider from "@/components/providers/AuthProvider";
 import {
 	SidebarInset,
 	SidebarProvider,
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import PermissionContextProvider from "@/context/app/provider";
 import { getCodesFromToken } from "@/lib/auth";
 
 type Props = {
@@ -32,7 +32,7 @@ export default async function SecureLayout({ children }: Props) {
 	);
 
 	return (
-		<PermissionContextProvider>
+		<AuthProvider>
 			<TooltipProvider>
 				<SidebarProvider>
 					<AppSidebar visibleUrls={visibleMenuUrls} />
@@ -51,6 +51,6 @@ export default async function SecureLayout({ children }: Props) {
 					</SidebarInset>
 				</SidebarProvider>
 			</TooltipProvider>
-		</PermissionContextProvider>
+		</AuthProvider>
 	);
 }

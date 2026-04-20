@@ -1,5 +1,6 @@
 "use server";
 
+import axios from "axios";
 import { cookies } from "next/headers";
 
 /**
@@ -51,93 +52,75 @@ export async function loginAction(formData: FormData) {
 		};
 	}
 
-	try {
-		const response = await fetch(
-			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/login`,
-			{
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({
-					userName: email,
-					password,
-				}),
+	const response = await axios.post(
+		`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/login`,
+		{
+			userName: email,
+			password,
+		},
+		{
+			headers: {
+				"Content-Type": "application/json",
 			},
-		);
+		},
+	);
 
-		if (!response.ok) {
-			return {
-				success: false,
-				error: "Invalid credentials",
-			};
-		}
-
-		const data = await response.json();
-		const { access_token, refresh_token, user } = data;
-
-		// Guardar tokens en cookies httpOnly (más seguro)
-		const cookieStore = await cookies();
-		cookieStore.set("access_token", access_token, {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			maxAge: 60 * 60 * 24 * 7, // 7 días
-		});
-
-		cookieStore.set("refresh_token", refresh_token, {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			maxAge: 60 * 60 * 24 * 30, // 30 días
-		});
-
-		cookieStore.set("user", JSON.stringify(user), {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			maxAge: 60 * 60 * 24 * 30, // 30 días
-		});
-
-		return {
-			success: true,
-			data: { user },
-		};
-	} catch (error) {
-		console.error("Login error:", error);
+	if (response.status !== 201) {
 		return {
 			success: false,
-			error: "An error occurred during login",
+			error: "Invalid credentials",
 		};
 	}
+
+	const data = response.data;
+	const { access_token, refresh_token, user } = data;
+
+	// Guardar tokens en cookies httpOnly (más seguro)
+	const cookieStore = await cookies();
+	cookieStore.set("access_token", access_token, {
+		httpOnly: true,
+		secure: process.env.NODE_ENV === "production",
+		sameSite: "lax",
+		maxAge: 60 * 60 * 24 * 7, // 7 días
+	});
+
+	cookieStore.set("refresh_token", refresh_token, {
+		httpOnly: true,
+		secure: process.env.NODE_ENV === "production",
+		sameSite: "lax",
+		maxAge: 60 * 60 * 24 * 30, // 30 días
+	});
+
+	cookieStore.set("user", JSON.stringify(user), {
+		httpOnly: true,
+		secure: process.env.NODE_ENV === "production",
+		sameSite: "lax",
+		maxAge: 60 * 60 * 24 * 30, // 30 días
+	});
+
+	return {
+		success: true,
+		data: { user },
+	};
 }
 
 export async function logoutAction() {
-	try {
-		const cookieStore = await cookies();
-		const refresh_token = cookieStore.get("refresh_token")?.value;
+	const cookieStore = await cookies();
+	const refresh_token = cookieStore.get("refresh_token")?.value;
 
-		if (refresh_token) {
-			// Informar al backend sobre el logout
-			await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({ refresh_token }),
-			});
-		}
-
-		// Eliminar todas las cookies
-		cookieStore.delete("access_token");
-		cookieStore.delete("refresh_token");
-		cookieStore.delete("user");
-
-		return { success: true };
-	} catch (error) {
-		console.error("Logout error:", error);
-		return { success: false };
+	if (refresh_token) {
+		// Informar al backend sobre el logout
+		await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
+			refresh_token,
+		});
 	}
+
+	// Eliminar todas las cookies
+	cookieStore.delete("access_token");
+	cookieStore.delete("refresh_token");
+	cookieStore.delete("user");
+
+	return { success: true };
 }
 
 export async function getAuthStatus() {
@@ -174,22 +157,23 @@ export async function refreshTokenAction() {
 			throw new Error("No refresh token available");
 		}
 
-		const response = await fetch(
+		const response = await axios.post(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/refresh`,
 			{
-				method: "POST",
+				refresh_token,
+			},
+			{
 				headers: {
 					"Content-Type": "application/json",
 				},
-				body: JSON.stringify({ refresh_token }),
 			},
 		);
 
-		if (!response.ok) {
+		if (response.status !== 201) {
 			throw new Error("Failed to refresh token");
 		}
 
-		const data = await response.json();
+		const data = response.data;
 		const { access_token } = data;
 
 		cookieStore.set("access_token", access_token, {
