@@ -75,32 +75,3 @@ export function Loading({
 
 	return <output aria-live="polite">{content}</output>;
 }
-
-// Skeleton loader para contenido
-export interface SkeletonProps {
-	variant?: "text" | "circular" | "rectangular";
-	width?: string;
-	height?: string;
-	className?: string;
-}
-
-export function Skeleton({
-	variant = "rectangular",
-	width = "100%",
-	height = "20px",
-	className = "",
-}: SkeletonProps) {
-	const variants = {
-		text: "rounded",
-		circular: "rounded-full",
-		rectangular: "rounded-lg",
-	};
-
-	return (
-		<div
-			className={`bg-slate-200 dark:bg-slate-700 animate-pulse ${variants[variant]} ${className}`}
-			style={{ width, height }}
-			aria-hidden="true"
-		/>
-	);
-}

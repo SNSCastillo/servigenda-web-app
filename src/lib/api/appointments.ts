@@ -1,4 +1,5 @@
 import api from "./axios";
+import type { Client } from "./clients";
 import type { Order } from "./types";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -27,6 +28,7 @@ export interface Appointment {
 	status: AppointmentStatus;
 	appointmentDate: string;
 	services: AppointmentService[];
+	client: Client | null;
 }
 
 export interface PaginatedAppointments {
@@ -50,6 +52,7 @@ export interface CreateAppointmentPayload {
 	appointmentDate: string;
 	status?: AppointmentStatus;
 	services?: string[];
+	clientId?: string;
 }
 
 export type UpdateAppointmentPayload = Partial<CreateAppointmentPayload>;

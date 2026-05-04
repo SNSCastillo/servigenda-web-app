@@ -28,7 +28,7 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 					<div className="hidden md:flex items-center gap-4">
 						<ThemeToggle />
 						<Button
-							variant="destructive"
+							variant="ghost"
 							icon_close={false}
 							aria-label="User settings"
 							className="!min-h-[40px] !p-2"
@@ -36,7 +36,7 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 							<FaCog className="w-5 h-5" />
 						</Button>
 						<Button
-							variant="destructive"
+							variant="ghost"
 							icon_close={false}
 							aria-label="User profile"
 							className="!min-h-[40px] !p-2"

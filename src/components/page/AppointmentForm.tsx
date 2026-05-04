@@ -7,11 +7,22 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { AppointmentStatus } from "@/lib/api/appointments";
+import type { ClientOptional } from "@/lib/api/clients";
 import {
 	useCreateAppointment,
 	useUpdateAppointment,
 } from "@/lib/api/hooks/appointments.hooks";
+import { useAllClients } from "@/lib/api/hooks/clients.hootks";
 import { useAllServices } from "@/lib/api/hooks/services.hooks";
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectTrigger,
+	SelectValue,
+} from "../ui/select";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -22,6 +33,7 @@ interface AppointmentFormProps {
 		appointmentDate?: string;
 		status?: AppointmentStatus;
 		services?: { id: string }[];
+		client?: ClientOptional;
 	};
 }
 
@@ -56,6 +68,7 @@ export default function AppointmentForm({
 			? toDatetimeLocal(defaultValues.appointmentDate)
 			: "",
 	);
+	const [clientId, setClientId] = useState(defaultValues?.client?.id ?? "");
 
 	const [status, setStatus] = useState<AppointmentStatus>(
 		defaultValues?.status ?? "pending",
@@ -68,6 +81,7 @@ export default function AppointmentForm({
 
 	const { data: availableServices, isLoading: servicesLoading } =
 		useAllServices();
+	const { data: allClients, isLoading: clientsLoading } = useAllClients();
 	const createMutation = useCreateAppointment();
 	const updateMutation = useUpdateAppointment(appointmentId ?? "");
 	const isPending = createMutation.isPending || updateMutation.isPending;
@@ -91,6 +105,7 @@ export default function AppointmentForm({
 					appointmentDate: isoDate,
 					status,
 					services,
+					clientId: clientId || undefined,
 				},
 				{
 					onSuccess: () => router.push("/appointments"),
@@ -104,6 +119,7 @@ export default function AppointmentForm({
 					appointmentDate: isoDate,
 					status,
 					services,
+					clientId: clientId || undefined,
 				},
 				{
 					onSuccess: () => router.push("/appointments"),
@@ -140,25 +156,78 @@ export default function AppointmentForm({
 				<label htmlFor="status" className="text-sm font-medium">
 					Estado
 				</label>
-				<select
-					id="status"
+				<Select
 					value={status}
-					onChange={(e) => setStatus(e.target.value as AppointmentStatus)}
+					onValueChange={(v) => setStatus(v as AppointmentStatus)}
 					disabled={isPending}
-					className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
 				>
-					{STATUS_OPTIONS.map((opt) => (
-						<option key={opt.value} value={opt.value}>
-							{opt.label}
-						</option>
-					))}
-				</select>
+					<SelectTrigger className="w-full">
+						<SelectValue>
+							{STATUS_OPTIONS.find((o) => o.value === status)?.label ??
+								"Seleccionar estado"}
+						</SelectValue>
+					</SelectTrigger>
+					<SelectContent>
+						<SelectGroup>
+							<SelectLabel>Estado</SelectLabel>
+							{STATUS_OPTIONS.map((opt) => (
+								<SelectItem key={opt.value} value={opt.value}>
+									{opt.label}
+								</SelectItem>
+							))}
+						</SelectGroup>
+					</SelectContent>
+				</Select>
+			</div>
+
+			{/*Cliente*/}
+			<div className="flex flex-col gap-1.5">
+				<label htmlFor="clientId" className="text-sm font-medium">
+					Cliente
+				</label>
+				<Select
+					value={clientId}
+					onValueChange={(v) => setClientId(v ?? "")}
+					disabled={isPending || clientsLoading}
+				>
+					<SelectTrigger className="w-full">
+						<SelectValue placeholder="Seleccionar cliente">
+							{clientId
+								? (allClients.find((c) => c.id === clientId)?.name ??
+									"Seleccionar cliente")
+								: "Seleccionar cliente"}
+						</SelectValue>
+					</SelectTrigger>
+					<SelectContent>
+						<SelectGroup>
+							<SelectLabel>Clientes</SelectLabel>
+							{clientsLoading ? (
+								<SelectItem value="loading" disabled>
+									Cargando clientes…
+								</SelectItem>
+							) : allClients.length === 0 ? (
+								<SelectItem value="empty" disabled>
+									Sin clientes
+								</SelectItem>
+							) : (
+								allClients.map((c) => (
+									<SelectItem key={c.id} value={c.id}>
+										{c.name}
+									</SelectItem>
+								))
+							)}
+						</SelectGroup>
+					</SelectContent>
+				</Select>
+				<Link className="text-blue-600 text-sm" href="/clients/create">
+					Agregar
+				</Link>
 			</div>
 
 			{/* Servicios */}
 			<div className="flex flex-col gap-1.5">
 				<span className="text-sm font-medium">Servicios</span>
-				{servicesLoading ? (
+				{servicesLoading || clientsLoading ? (
 					<p className="text-sm text-muted-foreground">Cargando servicios…</p>
 				) : availableServices.length === 0 ? (
 					<p className="text-sm text-muted-foreground">
@@ -196,6 +265,9 @@ export default function AppointmentForm({
 						))}
 					</ul>
 				)}
+				<Link className="text-blue-600 text-sm" href="/services/create">
+					Agregar
+				</Link>
 			</div>
 			{/* Error */}
 			{formError && (

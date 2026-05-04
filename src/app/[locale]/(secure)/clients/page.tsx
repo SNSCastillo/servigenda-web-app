@@ -15,6 +15,7 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Text } from "@/components/ui/Text";
 import {
 	Table,
 	TableBody,
@@ -77,20 +78,25 @@ export default function ClientsPage() {
 	return (
 		<div className="flex flex-col gap-4 p-4">
 			{/* Toolbar */}
-			<div className="flex items-center justify-between gap-3">
-				<div className="relative w-full max-w-xs">
-					<FiSearch
-						className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
-						size={14}
-					/>
-					<Input
-						type="search"
-						placeholder="Buscar clientes …"
-						value={search ?? ""}
-						onChange={(e) => handleSearch(e.target.value)}
-						className="pl-7"
-						aria-label="Buscar clientes por nombre"
-					/>
+			<div className="flex items-end justify-between gap-3">
+				<div className="flex gap-2">
+					<Text textVariant="heading.h3" className="items-center">
+						Clientes
+					</Text>
+					<div className="relative w-full max-w-xs">
+						<FiSearch
+							className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
+							size={14}
+						/>
+						<Input
+							type="search"
+							placeholder="Buscar clientes …"
+							value={search ?? ""}
+							onChange={(e) => handleSearch(e.target.value)}
+							className="pl-7"
+							aria-label="Buscar clientes por nombre"
+						/>
+					</div>
 				</div>
 				<Link href="/clients/create">
 					<Button size="sm">
@@ -112,16 +118,6 @@ export default function ClientsPage() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className="w-65">
-								<button
-									type="button"
-									onClick={() => handleSort("createdAt")}
-									className="flex items-center font-medium hover:text-foreground"
-								>
-									Creado el
-									{getSortIcon("createdAt")}
-								</button>
-							</TableHead>
 							<TableHead>
 								<button
 									type="button"
@@ -152,6 +148,17 @@ export default function ClientsPage() {
 									{getSortIcon("telephone")}
 								</button>
 							</TableHead>
+							<TableHead className="w-65">
+								<button
+									type="button"
+									onClick={() => handleSort("createdAt")}
+									className="flex items-center font-medium hover:text-foreground"
+								>
+									Creado el
+									{getSortIcon("createdAt")}
+								</button>
+							</TableHead>
+
 							<TableHead className="text-right">Acciones</TableHead>
 						</TableRow>
 					</TableHeader>
@@ -177,18 +184,15 @@ export default function ClientsPage() {
 						) : (
 							data.map((client) => (
 								<TableRow key={client.id}>
+									<TableCell>{client.name}</TableCell>
+									<TableCell>{client.email || "—"}</TableCell>
+									<TableCell>{client.telephone || "—"}</TableCell>
 									<TableCell>
 										{new Date(client.createdAt).toLocaleString("es-ES", {
 											dateStyle: "medium",
 											timeStyle: "short",
 										})}
 									</TableCell>
-									<TableCell>{client.name}</TableCell>
-									<TableCell>{client.email || "—"}</TableCell>
-									<TableCell className="text-right">
-										{client.telephone || "—"}
-									</TableCell>
-
 									<TableCell className="text-right">
 										<Link href={`/clients/${client.id}/edit`}>
 											<Button
