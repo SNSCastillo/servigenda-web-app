@@ -5,6 +5,7 @@ import {
 	type ClientsQuery,
 	createClient,
 	deleteClient,
+	getAllClients,
 	getClient,
 	getClients,
 	updateClient,
@@ -35,6 +36,21 @@ export function useClients(query?: ClientsQuery) {
 		total: data?.total ?? 0,
 		isLoading,
 		error: error ? "Error al cargar los clientes" : null,
+	};
+}
+
+// ─── useAllClients ──────────────────────────────────────────────────────────
+
+export function useAllClients() {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["clients", "all"],
+		queryFn: getAllClients,
+	});
+
+	return {
+		data: data ?? [],
+		isLoading,
+		error: error ? "Error al cargar los servicios" : null,
 	};
 }
 

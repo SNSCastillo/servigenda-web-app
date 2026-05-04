@@ -15,6 +15,7 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Text } from "@/components/ui/Text";
 import {
 	Table,
 	TableBody,
@@ -104,20 +105,25 @@ export default function AppointmentsPage() {
 	return (
 		<div className="flex flex-col gap-4 p-4">
 			{/* Toolbar */}
-			<div className="flex items-center justify-between gap-3">
-				<div className="relative w-full max-w-xs">
-					<FiSearch
-						className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
-						size={14}
-					/>
-					<Input
-						type="search"
-						placeholder="Buscar por servicio…"
-						value={search ?? ""}
-						onChange={(e) => handleSearch(e.target.value)}
-						className="pl-7"
-						aria-label="Buscar citas"
-					/>
+			<div className="flex items-end justify-between gap-3">
+				<div className="flex gap-2">
+					<Text textVariant="heading.h3" className="items-center">
+						Citas
+					</Text>
+					<div className="relative w-full max-w-xs">
+						<FiSearch
+							className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
+							size={14}
+						/>
+						<Input
+							type="search"
+							placeholder="Buscar por servicio…"
+							value={search ?? ""}
+							onChange={(e) => handleSearch(e.target.value)}
+							className="pl-8"
+							aria-label="Buscar citas"
+						/>
+					</div>
 				</div>
 				<Link href="/appointments/create">
 					<Button size="sm">
@@ -139,6 +145,8 @@ export default function AppointmentsPage() {
 				<Table>
 					<TableHeader>
 						<TableRow>
+							<TableHead>Servicios</TableHead>
+							<TableHead>Cliente</TableHead>
 							<TableHead className="w-65">
 								<button
 									type="button"
@@ -152,22 +160,21 @@ export default function AppointmentsPage() {
 							<TableHead>
 								<button
 									type="button"
+									onClick={() => handleSort("createdAt")}
+									className="flex items-center font-medium hover:text-foreground"
+								>
+									Creado el
+									{getSortIcon("createdAt")}
+								</button>
+							</TableHead>
+							<TableHead>
+								<button
+									type="button"
 									onClick={() => handleSort("status")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Estado
 									{getSortIcon("status")}
-								</button>
-							</TableHead>
-							<TableHead>Servicios</TableHead>
-							<TableHead>
-								<button
-									type="button"
-									onClick={() => handleSort("createdAt")}
-									className="flex items-center font-medium hover:text-foreground"
-								>
-									Creada el
-									{getSortIcon("createdAt")}
 								</button>
 							</TableHead>
 							<TableHead className="text-right">Acciones</TableHead>
@@ -195,24 +202,36 @@ export default function AppointmentsPage() {
 						) : (
 							data.map((appt) => (
 								<TableRow key={appt.id}>
+									<TableCell className="text-muted-foreground text-sm">
+										{appt.services.map((s) => s.name).join(", ") || "-"}
+									</TableCell>
+									<TableCell className="text-muted-foreground text-sm">
+										{appt?.client?.id ? (
+											<Link
+												className="text-blue-950"
+												href={`/clients/${appt?.client?.id}/edit`}
+											>
+												{appt?.client?.name || "-"}
+											</Link>
+										) : (
+											"-"
+										)}
+									</TableCell>
 									<TableCell>
 										{new Date(appt.appointmentDate).toLocaleString("es-ES", {
 											dateStyle: "medium",
 											timeStyle: "short",
 										})}
 									</TableCell>
-									<TableCell>
-										<Badge variant={STATUS_VARIANT[appt.status]}>
-											{STATUS_LABEL[appt.status]}
-										</Badge>
-									</TableCell>
-									<TableCell className="text-muted-foreground text-sm">
-										{appt.services.map((s) => s.name).join(", ") || "—"}
-									</TableCell>
 									<TableCell className="text-muted-foreground">
 										{new Date(appt.createdAt).toLocaleDateString("es-ES", {
 											dateStyle: "medium",
 										})}
+									</TableCell>
+									<TableCell>
+										<Badge variant={STATUS_VARIANT[appt.status]}>
+											{STATUS_LABEL[appt.status]}
+										</Badge>
 									</TableCell>
 									<TableCell className="text-right">
 										<Link href={`/appointments/${appt.id}/edit`}>

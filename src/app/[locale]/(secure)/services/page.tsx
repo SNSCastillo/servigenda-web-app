@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { AiOutlineDelete } from "react-icons/ai";
 import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
+import { Text } from "@/components/ui/Text";
 import { Button } from "../../../../components/ui/Button";
 import { Input } from "../../../../components/ui/input";
 import {
@@ -81,19 +82,24 @@ export default function ServicesPage() {
 		<div className="flex flex-col gap-4 p-4">
 			{/* Toolbar */}
 			<div className="flex items-center justify-between gap-3">
-				<div className="relative w-full max-w-xs">
-					<FiSearch
-						className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
-						size={14}
-					/>
-					<Input
-						type="search"
-						placeholder="Buscar por servicio…"
-						value={search ?? ""}
-						onChange={(e) => handleSearch(e.target.value)}
-						className="pl-7"
-						aria-label="Buscar servicios por nombre"
-					/>
+				<div className="flex gap-2">
+					<Text textVariant="heading.h3" className="items-center">
+						Servicios
+					</Text>
+					<div className="relative w-full max-w-xs">
+						<FiSearch
+							className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
+							size={14}
+						/>
+						<Input
+							type="search"
+							placeholder="Buscar por servicio…"
+							value={search ?? ""}
+							onChange={(e) => handleSearch(e.target.value)}
+							className="pl-7"
+							aria-label="Buscar servicios por nombre"
+						/>
+					</div>
 				</div>
 				<Link href="/services/create">
 					<Button size="sm">
@@ -115,16 +121,6 @@ export default function ServicesPage() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead className="w-65">
-								<button
-									type="button"
-									onClick={() => handleSort("createdAt")}
-									className="flex items-center font-medium hover:text-foreground"
-								>
-									Creada el
-									{getSortIcon("createdAt")}
-								</button>
-							</TableHead>
 							<TableHead>
 								<button
 									type="button"
@@ -145,7 +141,7 @@ export default function ServicesPage() {
 									{getSortIcon("description")}
 								</button>
 							</TableHead>
-							<TableHead className="text-right">
+							<TableHead>
 								<button
 									type="button"
 									onClick={() => handleSort("price")}
@@ -155,6 +151,17 @@ export default function ServicesPage() {
 									{getSortIcon("price")}
 								</button>
 							</TableHead>
+							<TableHead className="w-65">
+								<button
+									type="button"
+									onClick={() => handleSort("createdAt")}
+									className="flex items-center font-medium hover:text-foreground"
+								>
+									Creado el
+									{getSortIcon("createdAt")}
+								</button>
+							</TableHead>
+
 							<TableHead className="text-right">Acciones</TableHead>
 						</TableRow>
 					</TableHeader>
@@ -180,16 +187,14 @@ export default function ServicesPage() {
 						) : (
 							data.map((service) => (
 								<TableRow key={service.id}>
+									<TableCell>{service.name}</TableCell>
+									<TableCell>{service.description || "—"}</TableCell>
+									<TableCell>{service.price || "—"}</TableCell>
 									<TableCell>
 										{new Date(service.createdAt).toLocaleString("es-ES", {
 											dateStyle: "medium",
 											timeStyle: "short",
 										})}
-									</TableCell>
-									<TableCell>{service.name}</TableCell>
-									<TableCell>{service.description || "—"}</TableCell>
-									<TableCell className="text-right">
-										{service.price || "—"}
 									</TableCell>
 
 									<TableCell className="text-right">

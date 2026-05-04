@@ -41,6 +41,7 @@ export interface CreateClientPayload {
 }
 
 export type UpdateClientPayload = Partial<CreateClientPayload>;
+export type ClientOptional = Partial<Client>;
 
 // ─── API calls ────────────────────────────────────────────────────────────────
 
@@ -48,6 +49,11 @@ export async function getClients(
 	params?: ClientsQuery,
 ): Promise<PaginatedClients> {
 	const { data } = await api.get<PaginatedClients>("/clients", { params });
+	return data;
+}
+
+export async function getAllClients(): Promise<Client[]> {
+	const { data } = await api.get<Client[]>("/clients/list");
 	return data;
 }
 

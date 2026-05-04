@@ -41,6 +41,17 @@ export default function EditAppointmentPage({
 					appointmentDate: appointment.appointmentDate,
 					status: appointment.status,
 					services: appointment.services,
+					client: {
+						id: appointment?.client?.id,
+						isActive: appointment?.client?.isActive,
+						isDeleted: appointment.client?.isDeleted,
+						createdAt: appointment.client?.createdAt,
+						updatedAt: appointment.client?.updatedAt,
+						deletedAt: appointment.client?.deletedAt,
+						name: appointment?.client?.name,
+						email: appointment.client?.email,
+						telephone: appointment.client?.telephone,
+					},
 				}}
 			/>
 		</div>
