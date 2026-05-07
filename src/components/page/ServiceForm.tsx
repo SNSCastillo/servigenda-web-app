@@ -8,7 +8,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import {
 	useCreateService,
 	useUpdateService,
-} from "@/lib/api/hooks/services.hooks";
+} from "@/lib/api/hooks/services.hook";
 import { Textarea } from "../ui/textarea";
 
 // ─── Types ────────────────────────────────────────────────────────────────────

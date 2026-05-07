@@ -2,7 +2,7 @@
 
 import { use } from "react";
 import AppointmentForm from "@/components/page/AppointmentForm";
-import { useAppointment } from "@/lib/api/hooks/appointments.hooks";
+import { useAppointment } from "@/lib/api/hooks/appointments.hook";
 
 export default function EditAppointmentPage({
 	params,
