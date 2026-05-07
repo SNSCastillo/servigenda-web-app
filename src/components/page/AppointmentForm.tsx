@@ -11,9 +11,9 @@ import type { ClientOptional } from "@/lib/api/clients";
 import {
 	useCreateAppointment,
 	useUpdateAppointment,
-} from "@/lib/api/hooks/appointments.hooks";
-import { useAllClients } from "@/lib/api/hooks/clients.hootks";
-import { useAllServices } from "@/lib/api/hooks/services.hooks";
+} from "@/lib/api/hooks/appointments.hook";
+import { useAllClients } from "@/lib/api/hooks/clients.hook";
+import { useAllServices } from "@/lib/api/hooks/services.hook";
 import {
 	Select,
 	SelectContent,

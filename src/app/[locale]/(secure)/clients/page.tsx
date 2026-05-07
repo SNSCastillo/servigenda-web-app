@@ -25,7 +25,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import type { ClientsOrderBy } from "@/lib/api/clients";
-import { useClients, useDeleteClient } from "@/lib/api/hooks/clients.hootks";
+import { useClients, useDeleteClient } from "@/lib/api/hooks/clients.hook";
 import { useClientsStore } from "@/lib/stores/clientes.store";
 
 export default function ClientsPage() {

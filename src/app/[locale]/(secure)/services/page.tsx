@@ -27,7 +27,7 @@ import {
 import {
 	useDeleteService,
 	useServices,
-} from "../../../../lib/api/hooks/services.hooks";
+} from "../../../../lib/api/hooks/services.hook";
 import type { ServiceOrderBy } from "../../../../lib/api/services";
 import { useServicesStore } from "../../../../lib/stores/services.store";
 

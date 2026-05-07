@@ -5,10 +5,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
-import {
-	useCreateClient,
-	useUpdateClient,
-} from "@/lib/api/hooks/clients.hootks";
+import { useCreateClient, useUpdateClient } from "@/lib/api/hooks/clients.hook";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
