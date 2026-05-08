@@ -3,7 +3,7 @@
 import { notFound } from "next/navigation";
 import { use } from "react";
 import ServiceForm from "../../../../../../components/page/ServiceForm";
-import { useService } from "../../../../../../lib/api/hooks/services.hooks";
+import { useService } from "../../../../../../lib/api/hooks/services.hook";
 
 export default function EditServicePage({
 	params,

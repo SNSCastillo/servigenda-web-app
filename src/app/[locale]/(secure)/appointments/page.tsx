@@ -32,7 +32,7 @@ import type {
 import {
 	useAppointments,
 	useDeleteAppointment,
-} from "@/lib/api/hooks/appointments.hooks";
+} from "@/lib/api/hooks/appointments.hook";
 import { useAppointmentsStore } from "@/lib/stores/appointments.store";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -145,7 +145,7 @@ export default function AppointmentsPage() {
 				<Table>
 					<TableHeader>
 						<TableRow>
-							<TableHead>Servicios</TableHead>
+							<TableHead>Servicio</TableHead>
 							<TableHead>Cliente</TableHead>
 							<TableHead className="w-65">
 								<button

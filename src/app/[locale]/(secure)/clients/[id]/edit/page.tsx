@@ -3,7 +3,7 @@
 import { notFound } from "next/navigation";
 import { use } from "react";
 import ClientForm from "@/components/page/ClientForm";
-import { useClient } from "@/lib/api/hooks/clients.hootks";
+import { useClient } from "@/lib/api/hooks/clients.hook";
 
 export default function EditClientPage({
 	params,

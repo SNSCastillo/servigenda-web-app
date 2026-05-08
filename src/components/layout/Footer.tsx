@@ -1,4 +1,4 @@
-import { LanguageSwitcher } from "../ui/languajeSwitcher";
+import { LanguageSwitcher } from "@components/ui/languajeSwitcher";
 
 export default function Footer() {
 	return (
