@@ -6,7 +6,7 @@ FROM node:24-alpine
 WORKDIR /app
 
 # Copiamos los archivos de dependencias al contenedor
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # Copiamos el resto de los archivos del proyecto al contenedor
 COPY . .
 
@@ -15,8 +15,6 @@ RUN npm install -g pnpm
 # Instalamos las dependencias del proyecto
 RUN pnpm install --prod
 RUN pnpm approve-builds
-
-RUN pnpm build
 
 # Establecemos las variables de entorno necesarias para la aplicación
 ENV NODE_ENV=production
