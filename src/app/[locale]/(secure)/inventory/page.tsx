@@ -24,7 +24,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { useInventory } from "@/lib/api/hooks/inventory.hook";
+import { useInventories } from "@/lib/api/hooks/inventory.hook";
 import type { InventoryOrderBy, MOVEMENT_TYPE } from "@/lib/api/inventory";
 import { useInventoryStore } from "@/lib/stores/inventory.store";
 
@@ -41,7 +41,7 @@ const MOVEMENT_TYPE_VARIANT: Record<MOVEMENT_TYPE, "green" | "red"> = {
 export default function InventoryPage() {
 	const { query, setQuery } = useInventoryStore();
 
-	const { data, total, isLoading, error } = useInventory(query);
+	const { data, total, isLoading, error } = useInventories(query);
 
 	const { page, limit, orderBy, order, search } = query;
 	const totalPages = Math.max(1, Math.ceil(total / limit));
