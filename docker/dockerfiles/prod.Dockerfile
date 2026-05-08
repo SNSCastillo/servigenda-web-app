@@ -12,8 +12,8 @@ COPY . .
 
 # Instalamos pnpm globalmente
 RUN npm install -g pnpm
-# Instalamos las dependencias del proyecto
-RUN pnpm install --ignore-scripts=false
+# Instalamos solo dependencias de producción (no husky, no dev tools)
+RUN pnpm install --prod --ignore-scripts=false
 
 # Establecemos las variables de entorno necesarias para la aplicación
 ENV NODE_ENV=production
