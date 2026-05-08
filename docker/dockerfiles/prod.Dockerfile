@@ -13,13 +13,17 @@ COPY . .
 # Instalamos pnpm globalmente
 RUN npm install -g pnpm
 # Instalamos las dependencias del proyecto
-RUN pnpm install --prod --ignore-scripts=false --unsafe-perm=true
+RUN pnpm install --prod
+RUN pnpm approve-builds
+
+RUN pnpm build
 
 # Establecemos las variables de entorno necesarias para la aplicación
 ENV NODE_ENV=production
 ENV PORT=3000
 
 RUN pnpm build
+
 # Exponemos el puerto 3000 para que pueda ser accesible desde fuera del contenedor
 EXPOSE 3000
 
