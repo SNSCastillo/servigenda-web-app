@@ -46,7 +46,7 @@ export interface InventoryQuery {
 	receivedAt?: string;
 	purchasePrice?: number;
 	salePrice?: number | null;
-	movementType?: "ENTRY" | "EXIT";
+	movementType?: MOVEMENT_TYPE;
 	orderBy?: InventoryOrderBy;
 	order?: Order;
 	page?: number;
@@ -59,7 +59,7 @@ export interface CreateInventoryPayload {
 	quantity: number;
 	purchasePrice?: number;
 	salePrice?: number | null;
-	movementType: "ENTRY" | "EXIT";
+	movementType: MOVEMENT_TYPE;
 	receivedAt?: string;
 }
 
@@ -70,8 +70,18 @@ export interface PaginatedInventory {
 	limit: number;
 }
 
+export type UpdateInventoryPayload = Partial<CreateInventoryPayload>;
+
 export async function createInventory(inventory: CreateInventoryPayload) {
 	const { data } = await api.post<Inventory>("/inventory", inventory);
+	return data;
+}
+
+export async function updateInventory(
+	id: string,
+	inventory: UpdateInventoryPayload,
+) {
+	const { data } = await api.put<Inventory>(`/inventory/${id}`, inventory);
 	return data;
 }
 
@@ -84,6 +94,11 @@ export async function getInventory(
 
 export async function getAllInventory(): Promise<Inventory[]> {
 	const { data } = await api.get<Inventory[]>("/inventory/list");
+	return data;
+}
+
+export async function getInventoryById(id: string): Promise<Inventory> {
+	const { data } = await api.get<Inventory>(`/inventory/${id}`);
 	return data;
 }
 
