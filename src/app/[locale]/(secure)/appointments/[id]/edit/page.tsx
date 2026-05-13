@@ -2,6 +2,7 @@
 
 import { use } from "react";
 import AppointmentForm from "@/components/page/AppointmentForm";
+import { Loading } from "@/components/ui/loading";
 import { useAppointment } from "@/lib/api/hooks/appointments.hook";
 
 export default function EditAppointmentPage({
@@ -13,9 +14,7 @@ export default function EditAppointmentPage({
 	const { appointment, isLoading, error } = useAppointment(id);
 
 	if (isLoading) {
-		return (
-			<div className="p-4 text-sm text-muted-foreground">Cargando cita…</div>
-		);
+		return <Loading size="lg" variant="primary" text="Cargando citas..." />;
 	}
 
 	if (error || !appointment) {

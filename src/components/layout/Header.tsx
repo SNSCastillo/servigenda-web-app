@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { FaBars, FaCog, FaTimes, FaUser } from "react-icons/fa";
-import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "../ui/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "../ui/theme-toggle";
 
 /**
  * Header profesional para BarberApp

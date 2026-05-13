@@ -22,11 +22,11 @@ export type LoginError = {
 
 export type LoginResponse = LoginSuccess | LoginError;
 
-export type AlertType = "success" | "error" | "info" | "warning";
+export type AlertType = "success" | "error" | "info" | "warning" | "ninguno";
 
 export type TypeButton = "button" | "submit" | "reset";
 
-export type typeColorIcon = "blue" | "red" | "green" | "yellow" | "gray";
+export type TypeColorIcon = "blue" | "red" | "green" | "yellow" | "gray";
 
 export type FlatTextVariant =
 	| "heading.h1"

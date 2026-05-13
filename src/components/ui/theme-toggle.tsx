@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useThemeStore } from "@/lib/stores/theme.store";
-import { Button } from "./Button";
+import { Button } from "./button";
 
 interface ThemeToggleProps {
 	className?: string;

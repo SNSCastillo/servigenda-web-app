@@ -3,25 +3,19 @@
 import { clsx } from "clsx";
 import { useEffect, useState } from "react";
 import type { AlertType } from "@/constant";
-import { Button } from "../Button";
+import { Button } from "../button";
 
 interface DismissingProps {
 	text: string;
 	type?: AlertType;
 }
 
-//const iconColors: Record<AlertType, "green" | "red" | "blue" | "yellow"> = {
-//	success: "green",
-//	error: "red",
-//	info: "blue",
-//	warning: "yellow",
-//};
-
 const bgColors: Record<AlertType, string> = {
 	success: "bg-green-100 text-green-800",
 	error: "bg-red-100 text-red-800",
 	info: "bg-blue-100 text-blue-800",
 	warning: "bg-yellow-100 text-yellow-800",
+	ninguno: "bg-gray-100 text-gray-800",
 };
 
 const Dismissing = ({ text, type = "success" }: DismissingProps) => {
