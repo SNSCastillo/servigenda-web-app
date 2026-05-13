@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
-import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Loading } from "@/components/ui/loading";
 import {
 	Pagination,
 	PaginationContent,
@@ -15,7 +16,6 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Text } from "@/components/ui/Text";
 import {
 	Table,
 	TableBody,
@@ -24,6 +24,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { Text } from "@/components/ui/text";
 import { useInventories } from "@/lib/api/hooks/inventory.hook";
 import type { InventoryOrderBy, MOVEMENT_TYPE } from "@/lib/api/inventory";
 import { useInventoryStore } from "@/lib/stores/inventory.store";
@@ -231,7 +232,11 @@ export default function InventoryPage() {
 									colSpan={5}
 									className="py-10 text-center text-muted-foreground"
 								>
-									Cargando registros…
+									<Loading
+										size="lg"
+										variant="primary"
+										text="Cargando registros..."
+									/>
 								</TableCell>
 							</TableRow>
 						) : data.length === 0 ? (

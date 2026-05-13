@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { AiOutlineDelete } from "react-icons/ai";
 import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Loading } from "@/components/ui/loading";
 import {
 	Pagination,
 	PaginationContent,
@@ -15,7 +16,6 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Text } from "@/components/ui/Text";
 import {
 	Table,
 	TableBody,
@@ -24,6 +24,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { Text } from "@/components/ui/text";
 import type { ClientsOrderBy } from "@/lib/api/clients";
 import { useClients, useDeleteClient } from "@/lib/api/hooks/clients.hook";
 import { useClientsStore } from "@/lib/stores/clientes.store";
@@ -169,7 +170,11 @@ export default function ClientsPage() {
 									colSpan={5}
 									className="py-10 text-center text-muted-foreground"
 								>
-									Cargando clientes…
+									<Loading
+										size="lg"
+										variant="primary"
+										text="Cargando clientes..."
+									/>
 								</TableCell>
 							</TableRow>
 						) : data.length === 0 ? (

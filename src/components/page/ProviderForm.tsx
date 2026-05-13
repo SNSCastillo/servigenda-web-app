@@ -8,7 +8,7 @@ import {
 	useCreateProvider,
 	useUpdateProvider,
 } from "@/lib/api/hooks/providers.hook";
-import { Button } from "../ui/Button";
+import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
 interface ProviderFormProps {

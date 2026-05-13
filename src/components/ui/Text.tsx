@@ -1,5 +1,11 @@
-import { flatTextVariants } from "@/constant";
-import type { TextProps } from "./interfaces/textProps.interface";
+import type { ReactNode } from "react";
+import { type FlatTextVariant, flatTextVariants } from "@/constant";
+
+interface TextProps {
+	textVariant: FlatTextVariant;
+	children: ReactNode;
+	className?: string;
+}
 
 export function Text({ children, textVariant, className = "" }: TextProps) {
 	return (

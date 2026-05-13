@@ -8,7 +8,7 @@ import {
 	useCreateProduct,
 	useUpdateProduct,
 } from "@/lib/api/hooks/product.hook";
-import { Button } from "../ui/Button";
+import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
 interface ProductFormProps {

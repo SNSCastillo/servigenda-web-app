@@ -3,9 +3,10 @@
 import { useMemo } from "react";
 import { AiOutlineDelete } from "react-icons/ai";
 import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
-import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Loading } from "@/components/ui/loading";
 import {
 	Pagination,
 	PaginationContent,
@@ -15,7 +16,6 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Text } from "@/components/ui/Text";
 import {
 	Table,
 	TableBody,
@@ -24,6 +24,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { Text } from "@/components/ui/text";
 import { Link } from "@/i18n/navigation";
 import type {
 	AppointmentOrderBy,
@@ -187,7 +188,11 @@ export default function AppointmentsPage() {
 									colSpan={5}
 									className="py-10 text-center text-muted-foreground"
 								>
-									Cargando citas…
+									<Loading
+										size="lg"
+										variant="primary"
+										text="Cargando citas..."
+									/>
 								</TableCell>
 							</TableRow>
 						) : data.length === 0 ? (

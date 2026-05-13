@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { AiOutlineDelete } from "react-icons/ai";
 import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
-import { Text } from "@/components/ui/Text";
-import { Button } from "../../../../components/ui/Button";
+import { Loading } from "@/components/ui/loading";
+import { Text } from "@/components/ui/text";
+import { Button } from "../../../../components/ui/button";
 import { Input } from "../../../../components/ui/input";
 import {
 	Pagination,
@@ -172,7 +173,11 @@ export default function ServicesPage() {
 									colSpan={5}
 									className="py-10 text-center text-muted-foreground"
 								>
-									Cargando servicios…
+									<Loading
+										size="lg"
+										variant="primary"
+										text="Cargando servicios..."
+									/>
 								</TableCell>
 							</TableRow>
 						) : data.length === 0 ? (
