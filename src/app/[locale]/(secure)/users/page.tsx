@@ -1,3 +1,5 @@
+import UnderConstruction from "@/components/ui/under-construction";
+
 export default function UsersPage() {
-	return <p className="">Users</p>;
+	return <UnderConstruction />;
 }

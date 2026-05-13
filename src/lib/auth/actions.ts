@@ -68,7 +68,7 @@ export async function loginAction(formData: FormData) {
 	if (response.status !== 201) {
 		return {
 			success: false,
-			error: "Invalid credentials",
+			error: response.data?.error || "Invalid credentials",
 		};
 	}
 
