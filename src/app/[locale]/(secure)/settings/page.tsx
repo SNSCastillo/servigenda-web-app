@@ -1,3 +1,5 @@
+import UnderConstruction from "@/components/ui/under-construction";
+
 export default function SettingsPage() {
-	return <p className="">Settings</p>;
+	return <UnderConstruction />;
 }

@@ -29,9 +29,7 @@ export default function Home() {
 			const result = await loginAction(formData);
 
 			if (!result.success) {
-				setAlertMessage(
-					result.error || "Login failed. Please check your credentials.",
-				);
+				setAlertMessage(result?.error);
 				setAlertType(ALERT_TYPES.ERROR);
 				setLoading(false);
 				return;

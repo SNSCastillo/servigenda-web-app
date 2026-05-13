@@ -1,5 +1,6 @@
 "use client";
 
+import { clsx } from "clsx";
 import { useEffect, useState } from "react";
 import type { AlertType } from "@/constant";
 import { Button } from "../Button";
@@ -62,7 +63,10 @@ const Dismissing = ({ text, type = "success" }: DismissingProps) => {
 			</div>
 			<Button
 				icon_close={true}
-				className="ms-auto -mx-1.5 -my-1.5 rounded-md p-1.5 cursor-pointer hover:bg-opacity-30 inline-flex items-center justify-center h-8 w-8"
+				className={clsx(
+					"cursor-pointer hover:bg-opacity-30 inline-flex items-center justify-center h-8 w-8",
+					bgColors[type],
+				)}
 				onClick={() => setVisible(false)}
 			>
 				<span className="sr-only">Close</span>
