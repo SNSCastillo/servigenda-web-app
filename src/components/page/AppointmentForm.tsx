@@ -27,7 +27,7 @@ import {
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface AppointmentFormProps {
-	mode: "create" | "edit";
+	mode: "create" | "edit" | "view";
 	appointmentId?: string;
 	defaultValues?: {
 		appointmentDate?: string;
@@ -85,8 +85,13 @@ export default function AppointmentForm({
 	const createMutation = useCreateAppointment();
 	const updateMutation = useUpdateAppointment(appointmentId ?? "");
 	const isPending = createMutation.isPending || updateMutation.isPending;
+	const isView = mode === "view";
 
 	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+		if (isView) {
+			e.preventDefault();
+			return;
+		}
 		e.preventDefault();
 		setFormError(null);
 
@@ -113,7 +118,7 @@ export default function AppointmentForm({
 						setFormError("Error al crear la cita. Inténtalo de nuevo."),
 				},
 			);
-		} else {
+		} else if (mode === "edit") {
 			updateMutation.mutate(
 				{
 					appointmentDate: isoDate,
@@ -144,10 +149,13 @@ export default function AppointmentForm({
 					id="appointmentDate"
 					type="datetime-local"
 					value={appointmentDate}
-					onChange={(e) => setAppointmentDate(e.target.value)}
+					onChange={
+						isView ? undefined : (e) => setAppointmentDate(e.target.value)
+					}
 					required
-					disabled={isPending}
+					disabled={isPending || isView}
 					aria-required="true"
+					readOnly={isView}
 				/>
 			</div>
 
@@ -156,28 +164,37 @@ export default function AppointmentForm({
 				<label htmlFor="status" className="text-sm font-medium">
 					Estado
 				</label>
-				<Select
-					value={status}
-					onValueChange={(v) => setStatus(v as AppointmentStatus)}
-					disabled={isPending}
-				>
-					<SelectTrigger className="w-full">
-						<SelectValue>
-							{STATUS_OPTIONS.find((o) => o.value === status)?.label ??
-								"Seleccionar estado"}
-						</SelectValue>
-					</SelectTrigger>
-					<SelectContent>
-						<SelectGroup>
-							<SelectLabel>Estado</SelectLabel>
-							{STATUS_OPTIONS.map((opt) => (
-								<SelectItem key={opt.value} value={opt.value}>
-									{opt.label}
-								</SelectItem>
-							))}
-						</SelectGroup>
-					</SelectContent>
-				</Select>
+				{isView ? (
+					<Input
+						id="status"
+						value={STATUS_OPTIONS.find((o) => o.value === status)?.label ?? ""}
+						readOnly
+						disabled
+					/>
+				) : (
+					<Select
+						value={status}
+						onValueChange={(v) => setStatus(v as AppointmentStatus)}
+						disabled={isPending}
+					>
+						<SelectTrigger className="w-full">
+							<SelectValue>
+								{STATUS_OPTIONS.find((o) => o.value === status)?.label ??
+									"Seleccionar estado"}
+							</SelectValue>
+						</SelectTrigger>
+						<SelectContent>
+							<SelectGroup>
+								<SelectLabel>Estado</SelectLabel>
+								{STATUS_OPTIONS.map((opt) => (
+									<SelectItem key={opt.value} value={opt.value}>
+										{opt.label}
+									</SelectItem>
+								))}
+							</SelectGroup>
+						</SelectContent>
+					</Select>
+				)}
 			</div>
 
 			{/*Cliente*/}
@@ -185,49 +202,79 @@ export default function AppointmentForm({
 				<label htmlFor="clientId" className="text-sm font-medium">
 					Cliente
 				</label>
-				<Select
-					value={clientId}
-					onValueChange={(v) => setClientId(v ?? "")}
-					disabled={isPending || clientsLoading}
-				>
-					<SelectTrigger className="w-full">
-						<SelectValue placeholder="Seleccionar cliente">
-							{clientId
-								? (allClients.find((c) => c.id === clientId)?.name ??
-									"Seleccionar cliente")
-								: "Seleccionar cliente"}
-						</SelectValue>
-					</SelectTrigger>
-					<SelectContent>
-						<SelectGroup>
-							<SelectLabel>Clientes</SelectLabel>
-							{clientsLoading ? (
-								<SelectItem value="loading" disabled>
-									Cargando clientes…
-								</SelectItem>
-							) : allClients.length === 0 ? (
-								<SelectItem value="empty" disabled>
-									Sin clientes
-								</SelectItem>
-							) : (
-								allClients.map((c) => (
-									<SelectItem key={c.id} value={c.id}>
-										{c.name}
+				{isView ? (
+					<Input
+						id="clientId"
+						value={
+							clientId
+								? (allClients.find((c) => c.id === clientId)?.name ?? "")
+								: ""
+						}
+						readOnly
+						disabled
+					/>
+				) : (
+					<Select
+						value={clientId}
+						onValueChange={(v) => setClientId(v ?? "")}
+						disabled={isPending || clientsLoading}
+					>
+						<SelectTrigger className="w-full">
+							<SelectValue placeholder="Seleccionar cliente">
+								{clientId
+									? (allClients.find((c) => c.id === clientId)?.name ??
+										"Seleccionar cliente")
+									: "Seleccionar cliente"}
+							</SelectValue>
+						</SelectTrigger>
+						<SelectContent>
+							<SelectGroup>
+								<SelectLabel>Clientes</SelectLabel>
+								{clientsLoading ? (
+									<SelectItem value="loading" disabled>
+										Cargando clientes…
 									</SelectItem>
-								))
-							)}
-						</SelectGroup>
-					</SelectContent>
-				</Select>
-				<Link className="text-blue-600 text-sm" href="/clients/create">
-					Agregar
-				</Link>
+								) : allClients.length === 0 ? (
+									<SelectItem value="empty" disabled>
+										Sin clientes
+									</SelectItem>
+								) : (
+									allClients.map((c) => (
+										<SelectItem key={c.id} value={c.id}>
+											{c.name}
+										</SelectItem>
+									))
+								)}
+							</SelectGroup>
+						</SelectContent>
+					</Select>
+				)}
+				{!isView && (
+					<Link className="text-blue-600 text-sm" href="/clients/create">
+						Agregar
+					</Link>
+				)}
 			</div>
 
 			{/* Servicios */}
 			<div className="flex flex-col gap-1.5">
 				<span className="text-sm font-medium">Servicios</span>
-				{servicesLoading || clientsLoading ? (
+				{isView ? (
+					<ul className="flex flex-col gap-2">
+						{availableServices
+							.filter((service) => selectedServiceIds.has(service.id))
+							.map((service) => (
+								<li key={service.id} className="flex items-center gap-2">
+									<span>{service.name}</span>
+									{service.price && (
+										<span className="ml-1 text-muted-foreground">
+											({service.price})
+										</span>
+									)}
+								</li>
+							))}
+					</ul>
+				) : servicesLoading || clientsLoading ? (
 					<p className="text-sm text-muted-foreground">Cargando servicios…</p>
 				) : availableServices.length === 0 ? (
 					<p className="text-sm text-muted-foreground">
@@ -257,7 +304,7 @@ export default function AppointmentForm({
 									{service.name}
 									{service.price && (
 										<span className="ml-1 text-muted-foreground">
-											(${service.price})
+											({service.price})
 										</span>
 									)}
 								</label>
@@ -265,12 +312,14 @@ export default function AppointmentForm({
 						))}
 					</ul>
 				)}
-				<Link className="text-blue-600 text-sm" href="/services/create">
-					Agregar
-				</Link>
+				{!isView && (
+					<Link className="text-blue-600 text-sm" href="/services/create">
+						Agregar
+					</Link>
+				)}
 			</div>
 			{/* Error */}
-			{formError && (
+			{!isView && formError && (
 				<p className="text-sm text-destructive" role="alert">
 					{formError}
 				</p>
@@ -278,26 +327,54 @@ export default function AppointmentForm({
 
 			{/* Acciones */}
 			<div className="flex items-center gap-3">
-				<Button type="submit" disabled={isPending}>
-					{isPending
-						? mode === "create"
-							? "Creando…"
-							: "Guardando…"
-						: mode === "create"
-							? "Crear cita"
-							: "Guardar cambios"}
-				</Button>
-				<Link href="/appointments">
-					<Button
-						type="button"
-						variant="ghost"
-						disabled={isPending}
-						aria-label="Volver al listado"
-					>
-						<FiArrowLeft />
-						Volver
-					</Button>
-				</Link>
+				{isView ? (
+					<>
+						<Link
+							href={
+								appointmentId
+									? `/appointments/${appointmentId}/edit`
+									: "/appointments"
+							}
+						>
+							<Button type="button" variant="default" aria-label="Editar cita">
+								Editar
+							</Button>
+						</Link>
+						<Link href="/appointments">
+							<Button
+								type="button"
+								variant="ghost"
+								aria-label="Volver al listado"
+							>
+								<FiArrowLeft />
+								Volver
+							</Button>
+						</Link>
+					</>
+				) : (
+					<>
+						<Button type="submit" disabled={isPending}>
+							{isPending
+								? mode === "create"
+									? "Creando…"
+									: "Guardando…"
+								: mode === "create"
+									? "Crear cita"
+									: "Guardar cambios"}
+						</Button>
+						<Link href="/appointments">
+							<Button
+								type="button"
+								variant="ghost"
+								disabled={isPending}
+								aria-label="Volver al listado"
+							>
+								<FiArrowLeft />
+								Volver
+							</Button>
+						</Link>
+					</>
+				)}
 			</div>
 		</form>
 	);

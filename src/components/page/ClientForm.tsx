@@ -10,7 +10,7 @@ import { useCreateClient, useUpdateClient } from "@/lib/api/hooks/clients.hook";
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface ClientFormProps {
-	mode: "create" | "edit";
+	mode: "create" | "edit" | "view";
 	clientId?: string;
 	defaultValues?: {
 		name?: string;
@@ -36,8 +36,13 @@ export default function ClientForm({
 	const createMutation = useCreateClient();
 	const updateMutation = useUpdateClient(clientId ?? "");
 	const isPending = createMutation.isPending || updateMutation.isPending;
+	const isView = mode === "view";
 
 	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+		if (isView) {
+			e.preventDefault();
+			return;
+		}
 		e.preventDefault();
 		setFormError(null);
 
@@ -86,8 +91,10 @@ export default function ClientForm({
 					id="clientName"
 					type="text"
 					value={name}
-					onChange={(e) => setName(e.target.value)}
+					onChange={isView ? undefined : (e) => setName(e.target.value)}
 					required
+					readOnly={isView}
+					disabled={isPending || isView}
 				/>
 			</div>
 
@@ -100,7 +107,9 @@ export default function ClientForm({
 					id="telephone"
 					type="text"
 					value={telephone}
-					onChange={(e) => setTelephone(e.target.value)}
+					onChange={isView ? undefined : (e) => setTelephone(e.target.value)}
+					readOnly={isView}
+					disabled={isPending || isView}
 				/>
 			</div>
 
@@ -113,12 +122,14 @@ export default function ClientForm({
 					id="email"
 					type="email"
 					value={email}
-					onChange={(e) => setEmail(e.target.value)}
+					onChange={isView ? undefined : (e) => setEmail(e.target.value)}
+					readOnly={isView}
+					disabled={isPending || isView}
 				/>
 			</div>
 
 			{/* Error */}
-			{formError && (
+			{!isView && formError && (
 				<p className="text-sm text-destructive" role="alert">
 					{formError}
 				</p>
@@ -126,26 +137,52 @@ export default function ClientForm({
 
 			{/* Acciones */}
 			<div className="flex items-center gap-3">
-				<Button type="submit" disabled={isPending}>
-					{isPending
-						? mode === "create"
-							? "Creando…"
-							: "Guardando…"
-						: mode === "create"
-							? "Crear cliente"
-							: "Guardar cambios"}
-				</Button>
-				<Link href="/clients">
-					<Button
-						type="button"
-						variant="ghost"
-						disabled={isPending}
-						aria-label="Volver al listado"
-					>
-						<FiArrowLeft />
-						Volver
-					</Button>
-				</Link>
+				{isView ? (
+					<>
+						<Link href={clientId ? `/clients/${clientId}/edit` : "/clients"}>
+							<Button
+								type="button"
+								variant="default"
+								aria-label="Editar cliente"
+							>
+								Editar
+							</Button>
+						</Link>
+						<Link href="/clients">
+							<Button
+								type="button"
+								variant="ghost"
+								aria-label="Volver al listado"
+							>
+								<FiArrowLeft />
+								Volver
+							</Button>
+						</Link>
+					</>
+				) : (
+					<>
+						<Button type="submit" disabled={isPending}>
+							{isPending
+								? mode === "create"
+									? "Creando…"
+									: "Guardando…"
+								: mode === "create"
+									? "Crear cliente"
+									: "Guardar cambios"}
+						</Button>
+						<Link href="/clients">
+							<Button
+								type="button"
+								variant="ghost"
+								disabled={isPending}
+								aria-label="Volver al listado"
+							>
+								<FiArrowLeft />
+								Volver
+							</Button>
+						</Link>
+					</>
+				)}
 			</div>
 		</form>
 	);

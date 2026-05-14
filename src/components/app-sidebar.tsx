@@ -3,7 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { RiLogoutBoxLine, RiUser2Fill } from "react-icons/ri";
+import { use } from "react";
+import { MdOutlineAlternateEmail } from "react-icons/md";
+import {
+	RiLogoutBoxLine,
+	RiLogoutCircleLine,
+	RiUser2Fill,
+} from "react-icons/ri";
 import menuMapping from "@/app/config/menu-maping";
 import {
 	Sidebar,
@@ -53,13 +59,13 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 
 	return (
 		<Sidebar collapsible="icon">
-			<SidebarHeader>
+			<SidebarHeader className="flex h-16 items-center justify-center border-b">
 				<Image
 					src="/img/logo.png"
 					alt="BarberApp Logo"
-					width={50}
-					height={50}
-					className="rounded-full"
+					width={150}
+					height={20}
+					className="dark:invert"
 				/>
 			</SidebarHeader>
 			<SidebarContent>
@@ -85,16 +91,23 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 			<SidebarFooter>
 				<SidebarMenu>
 					<SidebarMenuItem>
-						<SidebarMenuButton onClick={cerrarSesion}>
-							<RiLogoutBoxLine className="size-4" />
+						<SidebarMenuButton
+							tooltip="Cerrar sesión"
+							className="hover:cursor-pointer"
+							onClick={cerrarSesion}
+						>
+							<RiLogoutCircleLine className="size-4" />
 							<span>Cerrar sesión</span>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>
 				<SidebarMenu>
 					<SidebarMenuItem>
-						<SidebarMenuButton>
-							<RiUser2Fill /> {user?.name || "Cargando..."}
+						<SidebarMenuButton
+							tooltip={user?.email}
+							className="hover:cursor-pointer"
+						>
+							<MdOutlineAlternateEmail /> {user?.email || "Cargando..."}
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>

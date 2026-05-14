@@ -5,56 +5,49 @@
 
 @theme {
 	/* Tipografía profesional para barbería */
-	--font-sans: "Inter", system-ui, -apple-system, sans-serif;
-	--font-display: "Oswald", sans-serif;
+	--font-sans: "Inter", sans-serif;
+	--font-display: "Playfair Display", serif;
 
-	/* Paleta de colores - Barbería Profesional */
-	/* Primary: Negro profundo (profesional, masculino) */
-	--color-primary: #0f172a; /* slate-900 */
-	--color-primary-hover: #1e293b; /* slate-800 */
+	/* Paleta de colores profesional, especial y de calidad */
+	--color-primary: #1a237e; /* Azul profundo */
+	--color-primary-hover: #283593; /* Azul más claro */
 
-	/* Secondary: Dorado premium (elegancia, calidad) */
-	--color-secondary: #d97706; /* amber-600 */
-	--color-secondary-hover: #b45309; /* amber-700 */
+	--color-secondary: #ffd700; /* Dorado suave */
+	--color-secondary-hover: #ffc107; /* Dorado más oscuro */
 
-	/* Accent: Naranja quemado (energía, modernidad) */
-	--color-accent: #f97316; /* orange-600 */
-	--color-accent-hover: #ea580c; /* orange-700 */
+	--color-accent: #64b5f6; /* Azul claro para acentos */
+	--color-accent-hover: #1976d2; /* Azul acento más intenso */
 
-	/* Backgrounds */
-	--color-background: #ffffff;
-	--color-background-secondary: #f8fafc; /* slate-50 */
-	--color-background-dark: #0f172a;
-	--color-background-dark-secondary: #1e293b;
+	--color-background: #f5f7fa; /* Gris claro, profesional */
+	--color-background-secondary: #e3e8ee; /* Gris aún más claro */
+	--color-background-dark: #1a237e; /* Azul profundo para dark mode */
+	--color-background-dark-secondary: #283593;
 
-	/* Text colors with proper contrast (4.5:1 minimum) */
-	--color-text-primary: #0f172a; /* slate-900 */
-	--color-text-secondary: #475569; /* slate-600 */
-	--color-text-muted: #64748b; /* slate-500 */
-	--color-text-on-dark: #f8fafc; /* slate-50 */
+	--color-text-primary: #1a237e; /* Azul profundo */
+	--color-text-secondary: #374151; /* Gris oscuro */
+	--color-text-muted: #b0bec5; /* Gris medio */
+	--color-text-on-dark: #ffffff; /* Blanco para contraste en dark */
 
-	/* Borders */
-	--color-border: #e2e8f0; /* slate-200 */
-	--color-border-dark: #334155; /* slate-700 */
+	--color-border: #b0bec5; /* Gris medio */
+	--color-border-dark: #283593; /* Azul oscuro */
 
-	/* States */
-	--color-success: #059669; /* emerald-600 */
-	--color-error: #dc2626; /* red-600 */
-	--color-warning: #d97706; /* amber-600 */
-	--color-info: #0284c7; /* sky-600 */
+	--color-success: #059669; /* Verde éxito */
+	--color-error: #dc2626; /* Rojo error */
+	--color-warning: #ffd700; /* Dorado para advertencia */
+	--color-info: #64b5f6; /* Azul claro informativo */
 
-	/* Shadows for depth */
-	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-	--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-	--shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+	/* Sombras para profundidad */
+	--shadow-sm: 0 1px 2px 0 rgb(26 35 126 / 0.05);
+	--shadow-md: 0 4px 6px -1px rgb(26 35 126 / 0.1);
+	--shadow-lg: 0 10px 15px -3px rgb(26 35 126 / 0.1);
+	--shadow-xl: 0 20px 25px -5px rgb(26 35 126 / 0.1);
 
-	/* Transitions */
+	/* Transiciones */
 	--transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
 	--transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
 	--transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 
-	/* Animations */
+	/* Animaciones */
 	--animate-fade-in: fade-in 0.3s ease-in-out;
 	--animate-slide-up: slide-up 0.4s ease-out;
 	--animate-slide-down: slide-down 0.4s ease-out;
@@ -203,7 +196,7 @@
 }
 
 .dark {
-	--background: oklch(0.145 0 0);
+	--background: oklch(21.688% 0.07548 302.358);
 	--foreground: oklch(0.985 0 0);
 	--card: oklch(0.205 0 0);
 	--card-foreground: oklch(0.985 0 0);
@@ -224,11 +217,11 @@
 	--chart-1: oklch(0.87 0 0);
 	--chart-2: oklch(0.556 0 0);
 	--chart-3: oklch(0.439 0 0);
-	--chart-4: oklch(0.371 0 0);
+	--chart-4: oklch(89.552% 0.00986 16.774);
 	--chart-5: oklch(0.269 0 0);
-	--sidebar: oklch(0.205 0 0);
+	--sidebar: rgb(0, 9, 41);
 	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary: oklch(16.853% 0.08242 286.239 / 0.159);
 	--sidebar-primary-foreground: oklch(0.985 0 0);
 	--sidebar-accent: oklch(0.269 0 0);
 	--sidebar-accent-foreground: oklch(0.985 0 0);

@@ -1,7 +1,14 @@
 "use client";
 
-import clsx from "clsx";
 import { useLocale } from "next-intl";
+import { FaGlobe } from "react-icons/fa";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 import { Link } from "@/i18n/navigation";
 
 type LanguageSwitcherProps = {
@@ -14,25 +21,36 @@ const languages = [
 ] as const;
 
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
-	const locale = useLocale(); // Idioma actual
+	const locale = useLocale();
+	const current = languages.find((l) => l.code === locale);
 
 	return (
-		<div className={clsx("flex gap-2", className)}>
-			{languages.map(({ code, flag }) => (
-				<Link
-					key={code}
-					locale={code}
-					href="/"
-					className={clsx(
-						"px-3 py-1 rounded transition-colors",
-						locale === code
-							? "bg-blue-500 text-white"
-							: "bg-gray-200 text-gray-800 hover:bg-gray-300",
-					)}
-				>
-					<span>{flag}</span>
-				</Link>
-			))}
-		</div>
+		<Select value={locale} onValueChange={() => {}}>
+			<SelectTrigger className={className} aria-label="Cambiar idioma">
+				<FaGlobe className="w-4 h-4" />
+				<SelectValue>
+					<span className="text-base select-none" aria-hidden="true">
+						{current?.flag}
+					</span>
+					<span className="ml-1 text-xs">{current?.code.toUpperCase()}</span>
+				</SelectValue>
+			</SelectTrigger>
+			<SelectContent align="end">
+				{languages.map((lang) => (
+					<SelectItem
+						value={lang.code}
+						key={lang.code}
+						className="hover:bg-primary/10"
+					>
+						<Link locale={lang.code} href="/">
+							<span className="text-lg select-none" aria-hidden="true">
+								{lang.flag}
+							</span>
+							<span className="ml-2">{lang.code.toUpperCase()}</span>
+						</Link>
+					</SelectItem>
+				))}
+			</SelectContent>
+		</Select>
 	);
 }
