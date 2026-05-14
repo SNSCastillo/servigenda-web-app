@@ -1,8 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { AiOutlineDelete } from "react-icons/ai";
-import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
+import { FiDelete, FiEdit2, FiEye, FiPlus, FiSearch } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -239,6 +238,15 @@ export default function AppointmentsPage() {
 										</Badge>
 									</TableCell>
 									<TableCell className="text-right">
+										<Link href={`/appointments/${appt.id}/view`}>
+											<Button
+												variant="ghost"
+												size="icon-sm"
+												aria-label={`Ver cita ${appt.id}`}
+											>
+												<FiEye />
+											</Button>
+										</Link>
 										<Link href={`/appointments/${appt.id}/edit`}>
 											<Button
 												variant="ghost"
@@ -255,7 +263,7 @@ export default function AppointmentsPage() {
 											onClick={() => handleDelete(appt.id)}
 											disabled={deleteMutation.isPending}
 										>
-											<AiOutlineDelete />
+											<FiDelete />
 										</Button>
 									</TableCell>
 								</TableRow>

@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { AiOutlineDelete } from "react-icons/ai";
-import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
+import { FiDelete, FiEdit2, FiEye, FiPlus, FiSearch } from "react-icons/fi";
 import { Loading } from "@/components/ui/loading";
 import { Text } from "@/components/ui/text";
 import { Button } from "../../../../components/ui/button";
@@ -203,6 +202,15 @@ export default function ServicesPage() {
 									</TableCell>
 
 									<TableCell className="text-right">
+										<Link href={`/services/${service.id}/view`}>
+											<Button
+												variant="ghost"
+												size="icon-sm"
+												aria-label={`Ver servicio ${service.id}`}
+											>
+												<FiEye />
+											</Button>
+										</Link>
 										<Link href={`/services/${service.id}/edit`}>
 											<Button
 												variant="ghost"
@@ -219,7 +227,7 @@ export default function ServicesPage() {
 											onClick={() => handleDelete(service.id)}
 											disabled={deleteMutation.isPending}
 										>
-											<AiOutlineDelete />
+											<FiDelete />
 										</Button>
 									</TableCell>
 								</TableRow>

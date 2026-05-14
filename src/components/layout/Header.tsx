@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FaBars, FaCog, FaTimes, FaUser } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
+import { LanguageSwitcher } from "@/components/ui/languaje-switcher";
 import { ThemeToggle } from "../ui/theme-toggle";
 
 /**
@@ -26,6 +27,7 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 
 					{/* User Actions */}
 					<div className="hidden md:flex items-center gap-4">
+						<LanguageSwitcher />
 						<ThemeToggle />
 						<Button
 							variant="ghost"

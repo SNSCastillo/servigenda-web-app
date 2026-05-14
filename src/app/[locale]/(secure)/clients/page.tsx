@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { AiOutlineDelete } from "react-icons/ai";
-import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
+import { FiDelete, FiEdit2, FiEye, FiPlus, FiSearch } from "react-icons/fi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loading } from "@/components/ui/loading";
@@ -199,6 +198,15 @@ export default function ClientsPage() {
 										})}
 									</TableCell>
 									<TableCell className="text-right">
+										<Link href={`/clients/${client.id}/view`}>
+											<Button
+												variant="ghost"
+												size="icon-sm"
+												aria-label={`Ver cliente ${client.id}`}
+											>
+												<FiEye />
+											</Button>
+										</Link>
 										<Link href={`/clients/${client.id}/edit`}>
 											<Button
 												variant="ghost"
@@ -215,7 +223,7 @@ export default function ClientsPage() {
 											onClick={() => handleDelete(client.id)}
 											disabled={deleteMutation.isPending}
 										>
-											<AiOutlineDelete />
+											<FiDelete />
 										</Button>
 									</TableCell>
 								</TableRow>

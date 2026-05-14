@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
+import { FiEdit2, FiEye, FiPlus, FiSearch } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -275,6 +275,15 @@ export default function InventoryPage() {
 									</TableCell>
 
 									<TableCell className="text-right">
+										<Link href={`/inventory/${lote.id}/view`}>
+											<Button
+												variant="ghost"
+												size="icon-sm"
+												aria-label={`Ver inventario ${lote.id}`}
+											>
+												<FiEye />
+											</Button>
+										</Link>
 										<Link href={`/inventory/${lote.id}/edit`}>
 											<Button
 												variant="ghost"
