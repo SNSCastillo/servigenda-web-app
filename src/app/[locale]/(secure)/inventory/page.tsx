@@ -249,7 +249,7 @@ export default function InventoryPage() {
 								</TableCell>
 							</TableRow>
 						) : (
-							data.map((lote) => (
+							(data || []).map((lote) => (
 								<TableRow key={lote.id}>
 									<TableCell>{lote?.product?.name || "-"}</TableCell>
 									<TableCell>{lote.quantity || "-"}</TableCell>

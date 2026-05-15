@@ -248,7 +248,7 @@ export default function InventoryForm({
 										Sin proveedores
 									</SelectItem>
 								) : (
-									allProviders.map((p) => (
+									(allProviders || []).map((p) => (
 										<SelectItem key={p.id} value={p.id}>
 											{p.name}
 										</SelectItem>
@@ -296,7 +296,7 @@ export default function InventoryForm({
 						<SelectContent>
 							<SelectGroup>
 								<SelectLabel>Tipos de movimiento</SelectLabel>
-								{allMovementTypes.map((m) => (
+								{(allMovementTypes || []).map((m) => (
 									<SelectItem key={m.id} value={m.id}>
 										{m.name}
 									</SelectItem>
