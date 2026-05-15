@@ -186,7 +186,7 @@ export default function ClientsPage() {
 								</TableCell>
 							</TableRow>
 						) : (
-							data.map((client) => (
+							(data || []).map((client) => (
 								<TableRow key={client.id}>
 									<TableCell>{client.name}</TableCell>
 									<TableCell>{client.email || "—"}</TableCell>

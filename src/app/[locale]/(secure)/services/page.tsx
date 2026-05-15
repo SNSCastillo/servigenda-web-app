@@ -189,7 +189,7 @@ export default function ServicesPage() {
 								</TableCell>
 							</TableRow>
 						) : (
-							data.map((service) => (
+							(data || []).map((service) => (
 								<TableRow key={service.id}>
 									<TableCell>{service.name}</TableCell>
 									<TableCell>{service.description || "—"}</TableCell>

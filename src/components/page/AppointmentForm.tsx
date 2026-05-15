@@ -282,7 +282,7 @@ export default function AppointmentForm({
 					</p>
 				) : (
 					<ul className="flex flex-col gap-2">
-						{availableServices.map((service) => (
+						{(availableServices || []).map((service) => (
 							<li key={service.id} className="flex items-center gap-2">
 								<Checkbox
 									id={`service-${service.id}`}
