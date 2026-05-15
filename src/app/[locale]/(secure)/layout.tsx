@@ -36,7 +36,7 @@ export default async function SecureLayout({ children }: Props) {
 			<TooltipProvider>
 				<SidebarProvider>
 					<AppSidebar visibleUrls={visibleMenuUrls} />
-					<SidebarInset className="h-svh flex-col overflow-hidden bg-slate-50/60 dark:bg-slate-950">
+					<SidebarInset className="h-svh flex-col">
 						<Header>
 							<SidebarTrigger />
 						</Header>
