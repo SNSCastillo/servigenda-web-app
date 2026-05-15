@@ -204,10 +204,10 @@ export default function AppointmentsPage() {
 								</TableCell>
 							</TableRow>
 						) : (
-							data.map((appt) => (
+							(data || []).map((appt) => (
 								<TableRow key={appt.id}>
 									<TableCell className="text-muted-foreground text-sm">
-										{appt.services.map((s) => s.name).join(", ") || "-"}
+										{(appt.services || []).map((s) => s.name).join(", ") || "-"}
 									</TableCell>
 									<TableCell className="text-muted-foreground text-sm">
 										{appt?.client?.id ? (

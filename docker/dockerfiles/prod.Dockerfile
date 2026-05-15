@@ -1,29 +1,23 @@
+FROM node:22-alpine
 
-# Definimos la imagen base para construir el proyecto next.js (Node.js 20 requerido por Next.js 16)
-FROM node:24-alpine
-
-# Establecemos el directorio de trabajo dentro del contenedor (todos los comandos posteriores se ejecutarán desde este directorio)
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
 WORKDIR /app
 
-# Copiamos los archivos de dependencias al contenedor
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-# Copiamos el resto de los archivos del proyecto al contenedor
+RUN corepack enable
+
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile --ignore-scripts \
+    && pnpm rebuild @parcel/watcher @swc/core esbuild
+
 COPY . .
-
-# Instalamos pnpm globalmente
-RUN npm install -g pnpm
-# Instalamos las dependencias del proyecto
-RUN pnpm install --prod
-RUN pnpm approve-builds
-
-# Establecemos las variables de entorno necesarias para la aplicación
-ENV NODE_ENV=production
-ENV PORT=3000
 
 RUN pnpm build
 
-# Exponemos el puerto 3000 para que pueda ser accesible desde fuera del contenedor
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+
 EXPOSE 3000
 
-# Comando para iniciar la aplicación en modo producción (ejecuta el script "start" de package.json)
-CMD ["pnpm", "run","start"]
+CMD ["pnpm", "start"]
