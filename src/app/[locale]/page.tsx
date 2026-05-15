@@ -3,10 +3,10 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { FaEnvelope, FaLock } from "react-icons/fa";
-import Dismissing from "@/components/ui/alerts/Dismissing";
-import { Button } from "@/components/ui/Button";
-import { Loading } from "@/components/ui/Loading";
-import { Text } from "@/components/ui/Text";
+import Dismissing from "@/components/ui/alerts/dismissing";
+import { Button } from "@/components/ui/button";
+import { Loading } from "@/components/ui/loading";
+import { Text } from "@/components/ui/text";
 import { ALERT_TYPES } from "@/constant/constant";
 import type { AlertType } from "@/constant/types";
 import { loginAction } from "@/lib/auth";
@@ -29,9 +29,7 @@ export default function Home() {
 			const result = await loginAction(formData);
 
 			if (!result.success) {
-				setAlertMessage(
-					result.error || "Login failed. Please check your credentials.",
-				);
+				setAlertMessage(result?.error);
 				setAlertType(ALERT_TYPES.ERROR);
 				setLoading(false);
 				return;
@@ -40,7 +38,6 @@ export default function Home() {
 			setAlertMessage("Login successful!");
 			setAlertType(ALERT_TYPES.SUCCESS);
 
-			// Redirigir al home
 			window.location.href = "/home";
 		} catch (error) {
 			console.error("An error occurred during login:", error);
@@ -51,7 +48,25 @@ export default function Home() {
 	};
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
+		<div
+			className="min-h-screen flex items-center justify-center w-full relative p-4"
+			style={{
+				background: `linear-gradient(45deg, #1a1a1a 0%, #003366 100%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 255, 255, 0.1) 0px,
+          rgba(0, 255, 255, 0.1) 20px,
+          rgba(0, 255, 0, 0.1) 20px,
+          rgba(0, 255, 0, 0.1) 40px
+        ),
+        radial-gradient(
+          circle at 50% 50%,
+          rgba(32, 196, 232, 0.3) 0%,
+          rgba(76, 201, 240, 0.1) 100%
+        )`,
+				backgroundBlendMode: "normal, overlay, overlay",
+			}}
+		>
 			{/* Alert positioned fixed */}
 			{alertMessage && (
 				<div className="fixed top-4 right-4 z-50 animate-fade-in">

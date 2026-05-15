@@ -76,7 +76,8 @@
 	"[typescript]": {
 		"editor.defaultFormatter": "biomejs.biome",
 		"editor.formatOnSave": true
-	}
+	},
+	"terminal.integrated.tabs.defaultIcon": "terminal-powershell"
 	//"[javascript]": {
 	//  "editor.defaultFormatter": "biomejs.biome",
 	//  "editor.formatOnSave": true

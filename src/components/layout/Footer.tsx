@@ -1,10 +1,9 @@
-import { LanguageSwitcher } from "@components/ui/languajeSwitcher";
+"use client";
 
 export default function Footer() {
 	return (
-		<footer className="border-t border-slate-200 bg-white/95 px-4 py-3 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-950/95 dark:text-slate-300">
-			<div className="mx-auto max-w-7xl flex w-full flex-col gap-1 sm:flex-row sm:items-center sm:justify-end">
-				<LanguageSwitcher />
+		<footer className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400 shadow-sm w-full">
+			<div className="mx-auto max-w-7xl flex flex-row items-center justify-end gap-1">
 				<p>© {new Date().getFullYear()} BarberApp</p>
 			</div>
 		</footer>

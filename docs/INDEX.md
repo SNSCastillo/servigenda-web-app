@@ -27,9 +27,15 @@
 ### Sistema de Diseño
 - **[UI/UX](UI-UX-IMPROVEMENTS.md)**
   - Sistema de diseño profesional para barbería
-  - Paleta de colores: Negro, Dorado, Naranja
+	- Resumen de mejoras UI/UX aplicadas
+	- La paleta oficial vive en PALETA-COLOR-SISTEMA.md
   - Mejores prácticas de accesibilidad WCAG 2.1 AA
   - Checklist de calidad completado
+
+- **[Paleta de Color del Sistema](PALETA-COLOR-SISTEMA.md)**
+  - Paleta profesional basada en el gradiente actual
+  - Tokens recomendados para light y dark mode
+  - Reglas de uso para iconos, textos, fondos, bordes y estados
 
 ### Componentes
 - **[Guía de Componentes](use-variant-colors-components.md)** ⭐ ACTUALIZADO
@@ -45,6 +51,10 @@
   - Implementación de dark mode
   - Verificación de contraste WCAG
   - Paleta completa del sistema
+
+- **[Paleta de Color del Sistema](PALETA-COLOR-SISTEMA.md)**
+  - Dirección cromática consistente para toda la UI
+  - Guía práctica de aplicación por rol visual
 
 ## 🌐 Internacionalización (i18n)
 
@@ -111,8 +121,8 @@
 - Sin layout shift (no usar `hover:scale`)
 
 ### Colores
-- Usar custom properties (`bg-primary`, `bg-secondary`)
-- Siempre definir variante dark (`dark:bg-slate-800`)
+- Usar tokens y roles definidos en PALETA-COLOR-SISTEMA.md
+- Evitar duplicar hex o paletas en documentación secundaria
 - Contraste mínimo 4.5:1 para texto
 
 ### Tests
@@ -139,6 +149,7 @@
 ### Componentes y Diseño
 1. [use-variant-colors-components.md](use-variant-colors-components.md)
 2. [use-dark-light-examples.md](use-dark-light-examples.md)
+3. [PALETA-COLOR-SISTEMA.md](PALETA-COLOR-SISTEMA.md)
 
 ### Internacionalización
 1. [COMPLETE-CONFIG.md](COMPLETE-CONFIG.md)

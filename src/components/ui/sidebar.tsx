@@ -5,7 +5,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { BsLayoutSidebarInsetReverse } from "react-icons/bs";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -500,7 +500,7 @@ const sidebarMenuButtonVariants = cva(
 			variant: {
 				default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
 				outline:
-					"bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
+					"bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-ring)]",
 			},
 			size: {
 				default: "h-8 text-xs",
@@ -529,6 +529,14 @@ function SidebarMenuButton({
 		tooltip?: string | React.ComponentProps<typeof TooltipContent>;
 	} & VariantProps<typeof sidebarMenuButtonVariants>) {
 	const { isMobile, state } = useSidebar();
+	const [isMounted, setIsMounted] = React.useState(false);
+
+	React.useEffect(() => {
+		setIsMounted(true);
+	}, []);
+
+	const shouldRenderTooltip = Boolean(tooltip) && isMounted;
+
 	const comp = useRender({
 		defaultTagName: "button",
 		props: mergeProps<"button">(
@@ -537,7 +545,7 @@ function SidebarMenuButton({
 			},
 			props,
 		),
-		render: !tooltip ? render : <TooltipTrigger render={render} />,
+		render: shouldRenderTooltip ? <TooltipTrigger render={render} /> : render,
 		state: {
 			slot: "sidebar-menu-button",
 			sidebar: "menu-button",
@@ -547,6 +555,10 @@ function SidebarMenuButton({
 	});
 
 	if (!tooltip) {
+		return comp;
+	}
+
+	if (!shouldRenderTooltip) {
 		return comp;
 	}
 

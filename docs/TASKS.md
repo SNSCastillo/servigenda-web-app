@@ -98,7 +98,7 @@
 - [x] Implementar React Server Actions en formularios de login
 
 ### UI/UX Improvements
-- [x] Sistema de diseño profesional implementado (Negro, Dorado, Naranja)
+- [x] Sistema de diseño profesional implementado y refinado hacia una paleta unificada
 - [x] Button component con 8 variantes y accesibilidad WCAG 2.1 AA
 - [x] Card component con 6 variantes e interactividad
 - [x] Loading component con spinners y skeleton loaders

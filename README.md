@@ -146,7 +146,7 @@ Este proyecto usa **Husky** para asegurar la calidad del código antes de commit
 ### Otros
 - **HTTP Client:** Axios ^1.13.2
 - **Cookies:** js-cookie ^3.0.5
-- **Utilities:** clsx ^2.1.1
+- **Utilities:** tailwind-merge ^3.5.0 y helper cn propio
 
 ## 🚀 Roadmap
 

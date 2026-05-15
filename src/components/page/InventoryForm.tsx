@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiArrowLeft } from "react-icons/fi";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 
@@ -26,7 +26,7 @@ import {
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface InventoryFormProps {
-	mode: "create" | "edit";
+	mode: "create" | "edit" | "view";
 	inventoryId?: string;
 	defaultValues?: {
 		providerId?: string;
@@ -47,18 +47,43 @@ export default function InventoryForm({
 }: InventoryFormProps) {
 	const router = useRouter();
 
-	const [productId, setProductId] = useState<string>("");
-	const [providerId, setProviderId] = useState<string>("");
-
-	const [movementType, setMovementType] = useState<MOVEMENT_TYPE>("ENTRY");
-
+	const [productId, setProductId] = useState<string>(
+		defaultValues?.productId ?? "",
+	);
+	const [providerId, setProviderId] = useState<string>(
+		defaultValues?.providerId ?? "",
+	);
+	const [movementType, setMovementType] = useState<MOVEMENT_TYPE>(
+		defaultValues?.movementType ?? "ENTRY",
+	);
 	const [quantity, setQuantity] = useState(defaultValues?.quantity ?? 0);
-
 	const [purchasePrice, setPurchasePrice] = useState(
 		defaultValues?.purchasePrice ?? "",
 	);
-
 	const [salePrice, setSalePrice] = useState(defaultValues?.salePrice ?? "");
+	const isView = mode === "view";
+
+	useEffect(() => {
+		if (defaultValues?.productId !== undefined)
+			setProductId(defaultValues.productId);
+		if (defaultValues?.providerId !== undefined)
+			setProviderId(defaultValues.providerId);
+		if (defaultValues?.movementType !== undefined)
+			setMovementType(defaultValues.movementType);
+		if (defaultValues?.quantity !== undefined)
+			setQuantity(defaultValues.quantity);
+		if (defaultValues?.purchasePrice !== undefined)
+			setPurchasePrice(defaultValues.purchasePrice);
+		if (defaultValues?.salePrice !== undefined)
+			setSalePrice(defaultValues.salePrice);
+	}, [
+		defaultValues?.productId,
+		defaultValues?.providerId,
+		defaultValues?.movementType,
+		defaultValues?.quantity,
+		defaultValues?.purchasePrice,
+		defaultValues?.salePrice,
+	]);
 
 	const [formError, setFormError] = useState<string | null>(null);
 
@@ -70,12 +95,14 @@ export default function InventoryForm({
 		{ id: "EXIT", name: "Salida" },
 	];
 	const createMutation = useCreateInventory();
-
 	const updateMutation = useUpdateInventory(inventoryId ?? "");
-
 	const isPending = createMutation.isPending || updateMutation.isPending;
 
 	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+		if (isView) {
+			e.preventDefault();
+			return;
+		}
 		e.preventDefault();
 		setFormError(null);
 		console.table({
@@ -130,40 +157,53 @@ export default function InventoryForm({
 				<label htmlFor="productId" className="text-sm font-medium">
 					Producto
 				</label>
-				<Select
-					value={productId}
-					onValueChange={(v) => setProductId(v ?? "")}
-					disabled={isPending || productsLoading || mode === "edit"}
-				>
-					<SelectTrigger className="w-full">
-						<SelectValue placeholder="Seleccionar producto">
-							{productId
-								? (allProducts.find((p) => p.id === productId)?.name ??
-									"Seleccionar producto")
-								: "Seleccionar producto"}
-						</SelectValue>
-					</SelectTrigger>
-					<SelectContent>
-						<SelectGroup>
-							<SelectLabel>Productos</SelectLabel>
-							{productsLoading ? (
-								<SelectItem value="loading" disabled>
-									Cargando productos…
-								</SelectItem>
-							) : allProducts.length === 0 ? (
-								<SelectItem value="empty" disabled>
-									Sin productos
-								</SelectItem>
-							) : (
-								allProducts.map((p) => (
-									<SelectItem key={p.id} value={p.id}>
-										{p.name}
+				{isView ? (
+					<Input
+						id="productId"
+						value={
+							productId
+								? (allProducts.find((p) => p.id === productId)?.name ?? "")
+								: ""
+						}
+						readOnly
+						disabled
+					/>
+				) : (
+					<Select
+						value={productId}
+						onValueChange={(v) => setProductId(v ?? "")}
+						disabled={isPending || productsLoading || mode === "edit"}
+					>
+						<SelectTrigger className="w-full">
+							<SelectValue placeholder="Seleccionar producto">
+								{productId
+									? (allProducts.find((p) => p.id === productId)?.name ??
+										"Seleccionar producto")
+									: "Seleccionar producto"}
+							</SelectValue>
+						</SelectTrigger>
+						<SelectContent>
+							<SelectGroup>
+								<SelectLabel>Productos</SelectLabel>
+								{productsLoading ? (
+									<SelectItem value="loading" disabled>
+										Cargando productos…
 									</SelectItem>
-								))
-							)}
-						</SelectGroup>
-					</SelectContent>
-				</Select>
+								) : allProducts.length === 0 ? (
+									<SelectItem value="empty" disabled>
+										Sin productos
+									</SelectItem>
+								) : (
+									allProducts.map((p) => (
+										<SelectItem key={p.id} value={p.id}>
+											{p.name}
+										</SelectItem>
+									))
+								)}
+							</SelectGroup>
+						</SelectContent>
+					</Select>
+				)}
 			</div>
 
 			{/* Proveedor */}
@@ -171,40 +211,53 @@ export default function InventoryForm({
 				<label htmlFor="providerId" className="text-sm font-medium">
 					Proveedor
 				</label>
-				<Select
-					value={providerId}
-					onValueChange={(v) => setProviderId(v ?? "")}
-					disabled={isPending || providersLoading || mode === "edit"}
-				>
-					<SelectTrigger className="w-full">
-						<SelectValue placeholder="Seleccionar proveedor">
-							{providerId
-								? (allProviders.find((p) => p.id === providerId)?.name ??
-									"Seleccionar proveedor")
-								: "Seleccionar proveedor"}
-						</SelectValue>
-					</SelectTrigger>
-					<SelectContent>
-						<SelectGroup>
-							<SelectLabel>Proveedores</SelectLabel>
-							{providersLoading ? (
-								<SelectItem value="loading" disabled>
-									Cargando proveedores…
-								</SelectItem>
-							) : allProviders.length === 0 ? (
-								<SelectItem value="empty" disabled>
-									Sin proveedores
-								</SelectItem>
-							) : (
-								allProviders.map((p) => (
-									<SelectItem key={p.id} value={p.id}>
-										{p.name}
+				{isView ? (
+					<Input
+						id="providerId"
+						value={
+							providerId
+								? (allProviders.find((p) => p.id === providerId)?.name ?? "")
+								: ""
+						}
+						readOnly
+						disabled
+					/>
+				) : (
+					<Select
+						value={providerId}
+						onValueChange={(v) => setProviderId(v ?? "")}
+						disabled={isPending || providersLoading || mode === "edit"}
+					>
+						<SelectTrigger className="w-full">
+							<SelectValue placeholder="Seleccionar proveedor">
+								{providerId
+									? (allProviders.find((p) => p.id === providerId)?.name ??
+										"Seleccionar proveedor")
+									: "Seleccionar proveedor"}
+							</SelectValue>
+						</SelectTrigger>
+						<SelectContent>
+							<SelectGroup>
+								<SelectLabel>Proveedores</SelectLabel>
+								{providersLoading ? (
+									<SelectItem value="loading" disabled>
+										Cargando proveedores…
 									</SelectItem>
-								))
-							)}
-						</SelectGroup>
-					</SelectContent>
-				</Select>
+								) : allProviders.length === 0 ? (
+									<SelectItem value="empty" disabled>
+										Sin proveedores
+									</SelectItem>
+								) : (
+									allProviders.map((p) => (
+										<SelectItem key={p.id} value={p.id}>
+											{p.name}
+										</SelectItem>
+									))
+								)}
+							</SelectGroup>
+						</SelectContent>
+					</Select>
+				)}
 			</div>
 
 			{/*Tipo de movimiento*/}
@@ -212,32 +265,46 @@ export default function InventoryForm({
 				<label htmlFor="movementType" className="text-sm font-medium">
 					Tipo de movimiento
 				</label>
-				<Select
-					value={movementType}
-					onValueChange={(v) =>
-						setMovementType((v as MOVEMENT_TYPE) ?? "ENTRY")
-					}
-					disabled={isPending || mode === "edit"}
-				>
-					<SelectTrigger className="w-full">
-						<SelectValue placeholder="Seleccionar tipo de movimiento">
-							{movementType
+				{isView ? (
+					<Input
+						id="movementType"
+						value={
+							movementType
 								? (allMovementTypes.find((m) => m.id === movementType)?.name ??
-									"Seleccionar tipo de movimiento")
-								: "Seleccionar tipo de movimiento"}
-						</SelectValue>
-					</SelectTrigger>
-					<SelectContent>
-						<SelectGroup>
-							<SelectLabel>Tipos de movimiento</SelectLabel>
-							{allMovementTypes.map((m) => (
-								<SelectItem key={m.id} value={m.id}>
-									{m.name}
-								</SelectItem>
-							))}
-						</SelectGroup>
-					</SelectContent>
-				</Select>
+									"")
+								: ""
+						}
+						readOnly
+						disabled
+					/>
+				) : (
+					<Select
+						value={movementType}
+						onValueChange={(v) =>
+							setMovementType((v as MOVEMENT_TYPE) ?? "ENTRY")
+						}
+						disabled={isPending || mode === "edit"}
+					>
+						<SelectTrigger className="w-full">
+							<SelectValue placeholder="Seleccionar tipo de movimiento">
+								{movementType
+									? (allMovementTypes.find((m) => m.id === movementType)
+											?.name ?? "Seleccionar tipo de movimiento")
+									: "Seleccionar tipo de movimiento"}
+							</SelectValue>
+						</SelectTrigger>
+						<SelectContent>
+							<SelectGroup>
+								<SelectLabel>Tipos de movimiento</SelectLabel>
+								{allMovementTypes.map((m) => (
+									<SelectItem key={m.id} value={m.id}>
+										{m.name}
+									</SelectItem>
+								))}
+							</SelectGroup>
+						</SelectContent>
+					</Select>
+				)}
 			</div>
 
 			{/* Cantidad */}
@@ -250,8 +317,11 @@ export default function InventoryForm({
 					type="number"
 					min={0}
 					value={quantity}
-					onChange={(e) => setQuantity(Number(e.target.value))}
-					disabled={isPending || (mode !== "edit" && mode !== "create")}
+					onChange={
+						isView ? undefined : (e) => setQuantity(Number(e.target.value))
+					}
+					readOnly={isView}
+					disabled={isPending || isView}
 				/>
 			</div>
 
@@ -266,8 +336,11 @@ export default function InventoryForm({
 					min={0}
 					step="0.01"
 					value={purchasePrice}
-					onChange={(e) => setPurchasePrice(e.target.value)}
-					disabled={isPending || (mode !== "edit" && mode !== "create")}
+					onChange={
+						isView ? undefined : (e) => setPurchasePrice(e.target.value)
+					}
+					readOnly={isView}
+					disabled={isPending || isView}
 				/>
 			</div>
 
@@ -282,13 +355,14 @@ export default function InventoryForm({
 					min={0}
 					step="0.01"
 					value={salePrice}
-					onChange={(e) => setSalePrice(e.target.value)}
-					disabled={isPending || (mode !== "edit" && mode !== "create")}
+					onChange={isView ? undefined : (e) => setSalePrice(e.target.value)}
+					readOnly={isView}
+					disabled={isPending || isView}
 				/>
 			</div>
 
 			{/* Error */}
-			{formError && (
+			{!isView && formError && (
 				<p className="text-sm text-destructive" role="alert">
 					{formError}
 				</p>
@@ -296,26 +370,57 @@ export default function InventoryForm({
 
 			{/* Acciones */}
 			<div className="flex items-center gap-3">
-				<Button type="submit" disabled={isPending}>
-					{isPending
-						? mode === "create"
-							? "Creando…"
-							: "Guardando…"
-						: mode === "create"
-							? "Crear inventario"
-							: "Guardar cambios"}
-				</Button>
-				<Link href="/inventory">
-					<Button
-						type="button"
-						variant="ghost"
-						disabled={isPending}
-						aria-label="Volver al listado"
-					>
-						<FiArrowLeft />
-						Volver
-					</Button>
-				</Link>
+				{isView ? (
+					<>
+						<Link
+							href={
+								inventoryId ? `/inventory/${inventoryId}/edit` : "/inventory"
+							}
+						>
+							<Button
+								type="button"
+								variant="default"
+								aria-label="Editar inventario"
+							>
+								Editar
+							</Button>
+						</Link>
+
+						<Link href="/inventory">
+							<Button
+								type="button"
+								variant="ghost"
+								aria-label="Volver al listado"
+							>
+								<FiArrowLeft />
+								Volver
+							</Button>
+						</Link>
+					</>
+				) : (
+					<>
+						<Button type="submit" disabled={isPending}>
+							{isPending
+								? mode === "create"
+									? "Creando…"
+									: "Guardando…"
+								: mode === "create"
+									? "Crear inventario"
+									: "Guardar cambios"}
+						</Button>
+						<Link href="/inventory">
+							<Button
+								type="button"
+								variant="ghost"
+								disabled={isPending}
+								aria-label="Volver al listado"
+							>
+								<FiArrowLeft />
+								Volver
+							</Button>
+						</Link>
+					</>
+				)}
 			</div>
 		</form>
 	);

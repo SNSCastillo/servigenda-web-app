@@ -1,4 +1,4 @@
-import { Text } from "./Text";
+import { Text } from "./text";
 
 export interface LoadingProps {
 	size?: "sm" | "md" | "lg" | "xl";

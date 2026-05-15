@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FiArrowLeft } from "react-icons/fi";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
@@ -14,7 +14,7 @@ import { Textarea } from "../ui/textarea";
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface ServiceFormProps {
-	mode: "create" | "edit";
+	mode: "create" | "edit" | "view";
 	serviceId?: string;
 	defaultValues?: {
 		name?: string;
@@ -43,7 +43,13 @@ export default function ServiceForm({
 	const updateMutation = useUpdateService(serviceId ?? "");
 	const isPending = createMutation.isPending || updateMutation.isPending;
 
+	const isView = mode === "view";
+
 	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+		if (isView) {
+			e.preventDefault();
+			return;
+		}
 		e.preventDefault();
 		setFormError(null);
 		if (mode === "create") {
@@ -59,7 +65,7 @@ export default function ServiceForm({
 						setFormError("Error al crear el servicio. Inténtalo de nuevo."),
 				},
 			);
-		} else {
+		} else if (mode === "edit") {
 			updateMutation.mutate(
 				{
 					name,
@@ -91,8 +97,10 @@ export default function ServiceForm({
 					id="serviceName"
 					type="text"
 					value={name}
-					onChange={(e) => setName(e.target.value)}
+					onChange={isView ? undefined : (e) => setName(e.target.value)}
 					required
+					readOnly={isView}
+					disabled={isView}
 				/>
 			</div>
 
@@ -104,7 +112,9 @@ export default function ServiceForm({
 				<Textarea
 					id="description"
 					value={description}
-					onChange={(e) => setDescription(e.target.value)}
+					onChange={isView ? undefined : (e) => setDescription(e.target.value)}
+					readOnly={isView}
+					disabled={isView}
 				/>
 			</div>
 
@@ -119,14 +129,19 @@ export default function ServiceForm({
 					min="0"
 					step="0.01"
 					value={price}
-					onChange={(e) =>
-						setPrice(e.target.value === "" ? "" : Number(e.target.value))
+					onChange={
+						isView
+							? undefined
+							: (e) =>
+									setPrice(e.target.value === "" ? "" : Number(e.target.value))
 					}
+					readOnly={isView}
+					disabled={isView}
 				/>
 			</div>
 
 			{/* Error */}
-			{formError && (
+			{!isView && formError && (
 				<p className="text-sm text-destructive" role="alert">
 					{formError}
 				</p>
@@ -134,26 +149,54 @@ export default function ServiceForm({
 
 			{/* Acciones */}
 			<div className="flex items-center gap-3">
-				<Button type="submit" disabled={isPending}>
-					{isPending
-						? mode === "create"
-							? "Creando…"
-							: "Guardando…"
-						: mode === "create"
-							? "Crear servicio"
-							: "Guardar cambios"}
-				</Button>
-				<Link href="/services">
-					<Button
-						type="button"
-						variant="ghost"
-						disabled={isPending}
-						aria-label="Volver al listado"
-					>
-						<FiArrowLeft />
-						Volver
-					</Button>
-				</Link>
+				{isView ? (
+					<>
+						<Link
+							href={serviceId ? `/services/${serviceId}/edit` : "/services"}
+						>
+							<Button
+								type="button"
+								variant="default"
+								aria-label="Editar servicio"
+							>
+								Editar
+							</Button>
+						</Link>
+						<Link href="/services">
+							<Button
+								type="button"
+								variant="ghost"
+								aria-label="Volver al listado"
+							>
+								<FiArrowLeft />
+								Volver
+							</Button>
+						</Link>
+					</>
+				) : (
+					<>
+						<Button type="submit" disabled={isPending}>
+							{isPending
+								? mode === "create"
+									? "Creando…"
+									: "Guardando…"
+								: mode === "create"
+									? "Crear servicio"
+									: "Guardar cambios"}
+						</Button>
+						<Link href="/services">
+							<Button
+								type="button"
+								variant="ghost"
+								disabled={isPending}
+								aria-label="Volver al listado"
+							>
+								<FiArrowLeft />
+								Volver
+							</Button>
+						</Link>
+					</>
+				)}
 			</div>
 		</form>
 	);

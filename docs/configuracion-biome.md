@@ -165,14 +165,14 @@ Organiza automáticamente los imports:
 import { useState } from "react";
 import type { FC } from "react";
 import { Button } from "../components/Button";
-import clsx from "clsx";
+import { cn } from "@/lib/utils";
 ```
 
 **Después**:
 ```typescript
 import type { FC } from "react";
 import { useState } from "react";
-import clsx from "clsx";
+import { cn } from "@/lib/utils";
 import { Button } from "../components/Button";
 ```
 

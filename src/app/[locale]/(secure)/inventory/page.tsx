@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
-import { Button } from "@/components/ui/Button";
+import { FiEdit2, FiEye, FiPlus, FiSearch } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Loading } from "@/components/ui/loading";
 import {
 	Pagination,
 	PaginationContent,
@@ -15,7 +16,6 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Text } from "@/components/ui/Text";
 import {
 	Table,
 	TableBody,
@@ -24,6 +24,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { Text } from "@/components/ui/text";
 import { useInventories } from "@/lib/api/hooks/inventory.hook";
 import type { InventoryOrderBy, MOVEMENT_TYPE } from "@/lib/api/inventory";
 import { useInventoryStore } from "@/lib/stores/inventory.store";
@@ -102,12 +103,26 @@ export default function InventoryPage() {
 						/>
 					</div>
 				</div>
-				<Link href="/inventory/create">
-					<Button size="sm">
-						<FiPlus data-icon="inline-start" />
-						Registrar lote
-					</Button>
-				</Link>
+				<div className="flex gap-2">
+					<Link href="/inventory/provider/create">
+						<Button size="sm">
+							<FiPlus data-icon="inline-start" />
+							Registrar proveedor
+						</Button>
+					</Link>
+					<Link href="/inventory/product/create">
+						<Button size="sm">
+							<FiPlus data-icon="inline-start" />
+							Registrar producto
+						</Button>
+					</Link>
+					<Link href="/inventory/create">
+						<Button size="sm">
+							<FiPlus data-icon="inline-start" />
+							Registrar lote
+						</Button>
+					</Link>
+				</div>
 			</div>
 
 			{/* Error */}
@@ -217,7 +232,11 @@ export default function InventoryPage() {
 									colSpan={5}
 									className="py-10 text-center text-muted-foreground"
 								>
-									Cargando registros…
+									<Loading
+										size="lg"
+										variant="primary"
+										text="Cargando registros..."
+									/>
 								</TableCell>
 							</TableRow>
 						) : data.length === 0 ? (
@@ -256,6 +275,15 @@ export default function InventoryPage() {
 									</TableCell>
 
 									<TableCell className="text-right">
+										<Link href={`/inventory/${lote.id}/view`}>
+											<Button
+												variant="ghost"
+												size="icon-sm"
+												aria-label={`Ver inventario ${lote.id}`}
+											>
+												<FiEye />
+											</Button>
+										</Link>
 										<Link href={`/inventory/${lote.id}/edit`}>
 											<Button
 												variant="ghost"

@@ -1,27 +1,29 @@
+
 # Guía de Uso de Componentes UI
 
-> **Actualizado:** Febrero 2026 - Después de aplicar mejoras UI/UX Pro Max
+> **Actualizado:** Mayo 2026 - Sincronizado con componentes reales
 
-Guía completa de los componentes UI reutilizables de BarberApp con sistema de diseño profesional.
+Guía de los componentes UI reutilizables de BarberApp según el sistema de diseño actual.
 
 ## 📚 Componentes Disponibles
 
 ### Componentes Core
-- **Button.tsx** - Botones con variantes y accesibilidad WCAG 2.1 AA
-- **Card.tsx** - Tarjetas con interactividad opcional
-- **Text.tsx** - Componente de texto unificado con variantes
-- **Loading.tsx** - Estados de carga profesionales
+- **Button** (`@/components/ui/button`): Botón con variantes y accesibilidad WCAG 2.1 AA
+- **Text** (`@/components/ui/text`): Componente de texto unificado con variantes
+- **Loading** (`@/components/ui/loading`): Estados de carga profesionales
+- **Skeleton** (`@/components/ui/skeleton`): Loader animado para placeholders
 
 ### Componentes de Layout
-- **Header.tsx** - Navegación responsive con menú móvil
-- **Footer.tsx** - Pie de página
+- **Header** (`@/components/layout/Header`): Navegación responsive con menú móvil
+- **Footer** (`@/components/layout/Footer`): Pie de página
+
 
 ## 🎨 Sistema de Diseño
 
 ### Paleta de Colores
-- **Primary:** Negro profundo (#0F172A) - Profesional, elegante
-- **Secondary:** Dorado premium (#D97706) - Calidad, distinción  
-- **Accent:** Naranja quemado (#F97316) - Energía, modernidad
+La paleta oficial del proyecto se mantiene en [PALETA-COLOR-SISTEMA.md](PALETA-COLOR-SISTEMA.md).
+
+Este documento describe uso de componentes, no define colores base.
 
 ### Principios de Diseño
 - ✅ Contraste mínimo 4.5:1 (WCAG 2.1 AA)
@@ -30,51 +32,42 @@ Guía completa de los componentes UI reutilizables de BarberApp con sistema de d
 - ✅ Focus states visibles para accesibilidad
 - ✅ Dark mode completo
 
+
 ## 🔘 Componente Button
 
 ### Variantes Disponibles
 
 ```typescript
-import { Button } from '@/components/ui/Button';
+import { Button } from "@/components/ui/button";
 
-// 1. Primary - Acción principal
-<Button variant="primary" onClick={handleClick}>
+// 1. Default (acción principal)
+<Button variant="default" onClick={handleClick}>
   Reservar Cita
 </Button>
 
-// 2. Secondary - Acción secundaria (dorado premium)
+// 2. Secondary (dorado premium)
 <Button variant="secondary" onClick={handleClick}>
   Ver Servicios
 </Button>
 
-// 3. Accent - Destacar acción
-<Button variant="accent" onClick={handleClick}>
-  Promoción Especial
-</Button>
-
-// 4. Outline - Acción menos prominente
+// 3. Outline (acción menos prominente)
 <Button variant="outline" onClick={handleClick}>
   Cancelar
 </Button>
 
-// 5. Success - Confirmación exitosa
-<Button variant="success" onClick={handleClick}>
-  Confirmar Reserva
-</Button>
-
-// 6. Danger - Acción destructiva
-<Button variant="danger" onClick={handleClick}>
-  Eliminar Cita
-</Button>
-
-// 7. Warning - Advertencia
-<Button variant="warning" onClick={handleClick}>
-  Modificar Horario
-</Button>
-
-// 8. Ghost - Sutil, sin fondo
+// 4. Ghost (sutil, sin fondo)
 <Button variant="ghost" onClick={handleClick}>
   Más información
+</Button>
+
+// 5. Destructive (acción destructiva)
+<Button variant="destructive" onClick={handleClick}>
+  Eliminar
+</Button>
+
+// 6. Link (enlaces)
+<Button variant="link" onClick={handleClick}>
+  Ir a sección
 </Button>
 ```
 
@@ -82,14 +75,14 @@ import { Button } from '@/components/ui/Button';
 
 ```typescript
 interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'accent' | 'outline' | 
-            'success' | 'danger' | 'warning' | 'ghost';
-  type?: 'button' | 'submit' | 'reset';
+  variant?: "default" | "secondary" | "outline" | "ghost" | "destructive" | "link";
+  size?: "default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg";
+  type?: "button" | "submit" | "reset";
   disabled?: boolean;
-  onClick?: () => void;
   className?: string;
-  ariaLabel?: string;  // Para accesibilidad
-  children: ReactNode;
+  "aria-label"?: string;
+  children: React.ReactNode;
+  icon_close?: boolean;
 }
 ```
 
@@ -97,15 +90,15 @@ interface ButtonProps {
 
 ```typescript
 // Touch targets mínimos de 44x44px
-<Button variant="primary">Click me</Button>
+<Button variant="default">Click me</Button>
 
 // Aria-labels automáticos o personalizados
-<Button ariaLabel="Reservar tu corte de cabello">
+<Button aria-label="Reservar tu corte de cabello">
   Reservar
 </Button>
 
 // Estados disabled accesibles
-<Button disabled variant="primary">
+<Button disabled variant="default">
   Procesando...
 </Button>
 
@@ -118,34 +111,40 @@ interface ButtonProps {
 ### Mejores Prácticas
 
 ✅ **Hacer:**
-- Usar `variant="primary"` para la acción principal
+- Usar `variant="default"` para la acción principal
 - Siempre proporcionar onClick o type="submit"
 - Usar aria-label para botones con solo íconos
 - Combinar con className para estilos adicionales
 
 ❌ **Evitar:**
-- No uses múltiples botones primary en la misma vista
+- No uses múltiples botones default en la misma vista
 - No uses `cursor-pointer` (ya incluido por defecto)
 - No uses transformaciones scale en hover (causan layout shift)
+
 
 ## 📄 Componente Text
 
 ### Componente Unificado
 
-Ahora existe un **único componente Text** con variantes en lugar de componentes separados.
+Un único componente Text con variantes:
 
 ```typescript
-import { Text } from '@/components/ui/Text';
+import { Text } from "@/components/ui/text";
 
 // Variantes de encabezados
 <Text textVariant="heading.h1">Título Principal</Text>
 <Text textVariant="heading.h2">Subtítulo</Text>
 <Text textVariant="heading.h3">Encabezado Sección</Text>
+<Text textVariant="heading.h4">Encabezado Pequeño</Text>
 
 // Variantes de cuerpo
 <Text textVariant="body.large">Texto grande</Text>
 <Text textVariant="body.medium">Texto medio</Text>
 <Text textVariant="body.small">Texto pequeño</Text>
+
+// Variantes de acento
+<Text textVariant="accent.primary">Texto destacado</Text>
+<Text textVariant="accent.secondary">Texto destacado secundario</Text>
 ```
 
 ### Dark Mode Automático
@@ -164,78 +163,13 @@ El componente Text funciona automáticamente en dark mode:
 </Text>
 ```
 
-## 🃏 Componente Card
 
-### Variantes Disponibles
+## 🔄 Componentes de Carga
 
-```typescript
-import { Card } from '@/components/ui/Card';
-import { Text } from '@/components/ui/Text';
-import { Button } from '@/components/ui/Button';
-
-// 1. Default - Fondo blanco/slate-800
-<Card variant="default">
-  <Text textVariant="heading.h3">Cortes Modernos</Text>
-  <Text textVariant="body.medium">Estilos actuales</Text>
-</Card>
-
-// 2. Primary - Fondo oscuro con texto claro
-<Card variant="primary">
-  <Text textVariant="heading.h3" className="text-white">
-    Servicio Premium
-  </Text>
-  <Text textVariant="body.medium" className="text-slate-200">
-    Experiencia de lujo
-  </Text>
-</Card>
-
-// 3. Outlined - Solo borde
-<Card variant="outlined">
-  <Text textVariant="heading.h3">Promoción</Text>
-</Card>
-
-// 4. Elevated - Sombra más pronunciada
-<Card variant="elevated">
-  <Text textVariant="heading.h3">Destacado</Text>
-</Card>
-
-// 5. Interactive - Con cursor pointer y hover
-<Card 
-  variant="interactive" 
-  onClick={handleClick}
-  ariaLabel="Ver detalles del servicio"
->
-  <Text textVariant="heading.h3">Click aquí</Text>
-</Card>
-```
-
-### Props del Card
+### Loading
 
 ```typescript
-interface CardProps {
-  variant?: 'default' | 'primary' | 'outlined' | 'elevated' | 
-            'interactive' | 'muted';
-  onClick?: () => void;
-  className?: string;
-  as?: 'div' | 'article' | 'section';  // Semántica HTML
-  ariaLabel?: string;
-  children: ReactNode;
-}
-```
-
-### Características
-
-✅ **Sin layout shift** - No usa `hover:scale`
-✅ **Transiciones suaves** - Shadow y border con 200-300ms
-✅ **Navegación por teclado** - Enter/Space en cards interactivas
-✅ **Dark mode completo** - Borders y backgrounds adaptativos
-
-## 🔄 Componente Loading
-
-### Estados de Carga Profesionales
-
-```typescript
-import { Loading, Skeleton } from '@/components/ui/Loading';
+import { Loading } from "@/components/ui/loading";
 
 // Spinner simple
 <Loading size="md" variant="secondary" />
@@ -254,46 +188,13 @@ import { Loading, Skeleton } from '@/components/ui/Loading';
   variant="white" 
   text="Procesando reserva" 
 />
-
-// Skeleton loaders
-<Skeleton variant="text" width="200px" height="20px" />
-<Skeleton variant="circular" width="40px" height="40px" />
-<Skeleton variant="rectangular" width="100%" height="200px" />
 ```
 
-## 🎯 Ejemplo Completo
+### Skeleton
 
 ```typescript
-import { Card } from '@/components/ui/Card';
-import { Text } from '@/components/ui/Text';
-import { Button } from '@/components/ui/Button';
+import { Skeleton } from "@/components/ui/skeleton";
 
-export function ServiceCard() {
-  return (
-    <Card variant="elevated" className="space-y-4">
-      <Text 
-        textVariant="heading.h3" 
-        className="text-slate-900 dark:text-white"
-      >
-        Corte Premium
-      </Text>
-      
-      <Text 
-        textVariant="body.medium" 
-        className="text-slate-600 dark:text-slate-300"
-      >
-        Experiencia de lujo con los mejores estilistas
-      </Text>
-      
-      <div className="flex gap-3">
-        <Button variant="secondary">
-          Reservar Ahora
-        </Button>
-        <Button variant="outline">
-          Más Info
-        </Button>
-      </div>
-    </Card>
-  );
-}
+<Skeleton className="w-40 h-5" />
+<Skeleton className="w-10 h-10 rounded-full" />
 ```

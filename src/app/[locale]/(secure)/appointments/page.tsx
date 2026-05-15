@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo } from "react";
-import { AiOutlineDelete } from "react-icons/ai";
-import { FiEdit2, FiPlus, FiSearch } from "react-icons/fi";
-import { Button } from "@/components/ui/Button";
+import { FiDelete, FiEdit2, FiEye, FiPlus, FiSearch } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Loading } from "@/components/ui/loading";
 import {
 	Pagination,
 	PaginationContent,
@@ -15,7 +15,6 @@ import {
 	PaginationNext,
 	PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Text } from "@/components/ui/Text";
 import {
 	Table,
 	TableBody,
@@ -24,6 +23,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { Text } from "@/components/ui/text";
 import { Link } from "@/i18n/navigation";
 import type {
 	AppointmentOrderBy,
@@ -187,7 +187,11 @@ export default function AppointmentsPage() {
 									colSpan={5}
 									className="py-10 text-center text-muted-foreground"
 								>
-									Cargando citas…
+									<Loading
+										size="lg"
+										variant="primary"
+										text="Cargando citas..."
+									/>
 								</TableCell>
 							</TableRow>
 						) : data.length === 0 ? (
@@ -234,6 +238,15 @@ export default function AppointmentsPage() {
 										</Badge>
 									</TableCell>
 									<TableCell className="text-right">
+										<Link href={`/appointments/${appt.id}/view`}>
+											<Button
+												variant="ghost"
+												size="icon-sm"
+												aria-label={`Ver cita ${appt.id}`}
+											>
+												<FiEye />
+											</Button>
+										</Link>
 										<Link href={`/appointments/${appt.id}/edit`}>
 											<Button
 												variant="ghost"
@@ -250,7 +263,7 @@ export default function AppointmentsPage() {
 											onClick={() => handleDelete(appt.id)}
 											disabled={deleteMutation.isPending}
 										>
-											<AiOutlineDelete />
+											<FiDelete />
 										</Button>
 									</TableCell>
 								</TableRow>
