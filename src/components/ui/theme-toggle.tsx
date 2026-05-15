@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { useThemeStore } from "@/lib/stores/theme.store";
 import { cn } from "@/lib/utils";
-import { Button } from "./button";
 
 interface ThemeToggleProps {
 	className?: string;

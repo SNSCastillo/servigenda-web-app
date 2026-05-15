@@ -2,8 +2,8 @@
 
 import { notFound } from "next/navigation";
 import { use } from "react";
-import ServiceForm from "../../../../../../components/page/ServiceForm";
-import { useService } from "../../../../../../lib/api/hooks/services.hook";
+import ServiceForm from "@/components/page/ServiceForm";
+import { useService } from "@/lib/api/hooks/services.hook";
 
 export default function ViewServicePage({
 	params,

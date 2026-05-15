@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { FiDelete, FiEdit2, FiEye, FiPlus, FiSearch } from "react-icons/fi";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Loading } from "@/components/ui/loading";
-import { Text } from "@/components/ui/text";
-import { Button } from "../../../../components/ui/button";
-import { Input } from "../../../../components/ui/input";
 import {
 	Pagination,
 	PaginationContent,
@@ -15,7 +14,7 @@ import {
 	PaginationLink,
 	PaginationNext,
 	PaginationPrevious,
-} from "../../../../components/ui/pagination";
+} from "@/components/ui/pagination";
 import {
 	Table,
 	TableBody,
@@ -23,13 +22,11 @@ import {
 	TableHead,
 	TableHeader,
 	TableRow,
-} from "../../../../components/ui/table";
-import {
-	useDeleteService,
-	useServices,
-} from "../../../../lib/api/hooks/services.hook";
-import type { ServiceOrderBy } from "../../../../lib/api/services";
-import { useServicesStore } from "../../../../lib/stores/services.store";
+} from "@/components/ui/table";
+import { Text } from "@/components/ui/text";
+import { useDeleteService, useServices } from "@/lib/api/hooks/services.hook";
+import type { ServiceOrderBy } from "@/lib/api/services";
+import { useServicesStore } from "@/lib/stores/services.store";
 
 export default function ServicesPage() {
 	const { query, setQuery } = useServicesStore();

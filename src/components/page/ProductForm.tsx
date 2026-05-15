@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FiArrowLeft } from "react-icons/fi";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
 	useCreateProduct,
 	useUpdateProduct,
 } from "@/lib/api/hooks/product.hook";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
 
 interface ProductFormProps {
 	mode: "create" | "edit";
