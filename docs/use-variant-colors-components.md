@@ -21,9 +21,9 @@ Guía de los componentes UI reutilizables de BarberApp según el sistema de dise
 ## 🎨 Sistema de Diseño
 
 ### Paleta de Colores
-- **Primary:** Negro profundo (#0F172A) - Profesional, elegante
-- **Secondary:** Dorado premium (#D97706) - Calidad, distinción
-- **Accent:** Naranja quemado (#F97316) - Energía, modernidad
+La paleta oficial del proyecto se mantiene en [PALETA-COLOR-SISTEMA.md](PALETA-COLOR-SISTEMA.md).
+
+Este documento describe uso de componentes, no define colores base.
 
 ### Principios de Diseño
 - ✅ Contraste mínimo 4.5:1 (WCAG 2.1 AA)

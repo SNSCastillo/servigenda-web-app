@@ -6,16 +6,21 @@
 
 ### Custom Properties Disponibles
 
-El proyecto usa **custom properties CSS** para colores consistentes:
+El proyecto usa **custom properties CSS** para colores consistentes.
+
+La paleta oficial y los tokens base se mantienen en:
+
+- [PALETA-COLOR-SISTEMA.md](PALETA-COLOR-SISTEMA.md)
+
+Este documento solo debe explicar patrones de uso, no redefinir la paleta.
 
 ```css
 /* En globals.css */
---color-primary: #0F172A;        /* Negro profundo */
---color-secondary: #D97706;      /* Dorado premium */
---color-accent: #F97316;         /* Naranja quemado */
---color-text-primary: #0F172A;
---color-text-secondary: #475569;
---color-background: #FFFFFF;
+--primary: var(--color-primary);
+--background: var(--color-bg-canvas);
+--foreground: var(--color-text-primary);
+--border: var(--color-border);
+--ring: var(--color-accent);
 ```
 
 ### Uso en Componentes
@@ -23,7 +28,7 @@ El proyecto usa **custom properties CSS** para colores consistentes:
 ```typescript
 // Usar clases directas (recomendado)
 <div className="bg-primary text-white">
-  Fondo negro con texto blanco
+  Acción principal usando el token del sistema
 </div>
 
 // Usar clases de Tailwind con dark mode
@@ -89,7 +94,7 @@ Los hover estados también funcionan con `dark:`:
 
 // Texto con hover
 <a className="text-primary hover:text-secondary dark:text-slate-300 dark:hover:text-secondary">
-  Link con hover dorado en ambos modos
+  Link con hover consistente con la paleta activa
 </a>
 ```
 
@@ -208,28 +213,5 @@ Los hover estados también funcionan con `dark:`:
 
 ### Paleta Completa
 
-```typescript
-// Backgrounds
-bg-primary           // Negro profundo
-bg-secondary         // Dorado premium
-bg-accent            // Naranja quemado
-bg-white            // Blanco / Slate-900 en dark
-bg-slate-50         // Fondo secundario light
-bg-slate-800        // Fondo secundario dark
-
-// Texto
-text-slate-900 dark:text-slate-50    // Primario
-text-slate-600 dark:text-slate-300   // Secundario
-text-slate-500 dark:text-slate-400   // Muted
-
-// Estados
-bg-emerald-600      // Success
-bg-red-600          // Error
-bg-amber-600        // Warning
-bg-sky-600          // Info
-
-// Bordes
-border-slate-200 dark:border-slate-700    // Default
-border-slate-300 dark:border-slate-600    // Secondary
-```
+La referencia de paleta completa fue movida a [PALETA-COLOR-SISTEMA.md](PALETA-COLOR-SISTEMA.md) para evitar divergencias entre documentos.
 

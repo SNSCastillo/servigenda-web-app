@@ -1,8 +1,8 @@
 "use client";
 
-import { clsx } from "clsx";
 import { useEffect, useState } from "react";
 import type { AlertType } from "@/constant";
+import { cn } from "@/lib/utils";
 import { Button } from "../button";
 
 interface DismissingProps {
@@ -57,7 +57,7 @@ const Dismissing = ({ text, type = "success" }: DismissingProps) => {
 			</div>
 			<Button
 				icon_close={true}
-				className={clsx(
+				className={cn(
 					"cursor-pointer hover:bg-opacity-30 inline-flex items-center justify-center h-8 w-8",
 					bgColors[type],
 				)}

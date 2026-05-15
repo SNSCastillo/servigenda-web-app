@@ -150,9 +150,9 @@ Crear un selector de idioma funcional que cambie entre ES/EN.
 ```typescript
 'use client';
 
+import { cn } from '@/lib/utils';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import clsx from 'clsx';
 
 type LanguageSwitcherProps = {
   className?: string;
@@ -160,20 +160,20 @@ type LanguageSwitcherProps = {
 
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const locale = useLocale();
-  
+
   const languages = [
     { code: 'es', label: 'Español', flag: '🇪🇸' },
     { code: 'en', label: 'English', flag: '🇺🇸' }
   ] as const;
 
   return (
-    <div className={clsx('flex gap-2', className)}>
+    <div className={cn('flex gap-2', className)}>
       {languages.map(({ code, label, flag }) => (
         <Link
           key={code}
           locale={code}
           href="/"
-          className={clsx(
+          className={cn(
             'px-3 py-1 rounded transition-colors',
             locale === code
               ? 'bg-blue-500 text-white'
@@ -194,9 +194,9 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
 // src/app/[locale]/layout.tsx
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
-export default async function LocaleLayout({ 
-  children, 
-  params 
+export default async function LocaleLayout({
+  children,
+  params
 }: Props) {
   const { locale } = await params;
 
@@ -380,9 +380,9 @@ export async function generateMetadata(
   };
 }
 
-export default async function LocaleLayout({ 
-  children, 
-  params 
+export default async function LocaleLayout({
+  children,
+  params
 }: Props) {
   const { locale } = await params;
 
@@ -490,9 +490,9 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-export default async function LocaleLayout({ 
-  children, 
-  params 
+export default async function LocaleLayout({
+  children,
+  params
 }: Props) {
   const { locale } = await params;
 

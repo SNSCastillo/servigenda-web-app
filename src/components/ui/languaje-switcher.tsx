@@ -20,13 +20,19 @@ const languages = [
 	{ code: "en", flag: "🇺🇸" },
 ] as const;
 
+const LANGUAGE_SWITCHER_TRIGGER_ID = "language-switcher-trigger";
+
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
 	const locale = useLocale();
 	const current = languages.find((l) => l.code === locale);
 
 	return (
 		<Select value={locale} onValueChange={() => {}}>
-			<SelectTrigger className={className} aria-label="Cambiar idioma">
+			<SelectTrigger
+				id={LANGUAGE_SWITCHER_TRIGGER_ID}
+				className={className}
+				aria-label="Cambiar idioma"
+			>
 				<FaGlobe className="w-4 h-4" />
 				<SelectValue>
 					<span className="text-base select-none" aria-hidden="true">

@@ -1,15 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { use } from "react";
 import { MdOutlineAlternateEmail } from "react-icons/md";
-import {
-	RiLogoutBoxLine,
-	RiLogoutCircleLine,
-	RiUser2Fill,
-} from "react-icons/ri";
+import { RiLogoutCircleLine } from "react-icons/ri";
 import menuMapping from "@/app/config/menu-maping";
 import {
 	Sidebar,
@@ -20,6 +14,7 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { Link, usePathname } from "@/i18n/navigation";
 import { logoutAction } from "@/lib/auth";
 import { useUserStore } from "@/lib/stores/user.store";
 
@@ -42,10 +37,19 @@ async function cerrar() {
 
 export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 	const tNavigation = useTranslations("dashboardNavigation");
+	const pathname = usePathname();
 	const items = visibleUrls?.length
 		? menuMapping.filter((item) => visibleUrls.includes(item.url))
 		: menuMapping;
 	const user = useUserStore((s) => s.user);
+
+	const isCurrentRoute = (url: string) => {
+		if (url === "/") {
+			return pathname === url;
+		}
+
+		return pathname === url || pathname.startsWith(`${url}/`);
+	};
 
 	const cerrarSesion = async () => {
 		const response = await cerrar();
@@ -59,7 +63,7 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 
 	return (
 		<Sidebar collapsible="icon">
-			<SidebarHeader className="flex h-16 items-center justify-center border-b">
+			<SidebarHeader className="flex h-16 items-center justify-center border-b border-sidebar-border/80 bg-sidebar/95">
 				<Image
 					src="/img/logo.png"
 					alt="BarberApp Logo"
@@ -77,6 +81,7 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 						return (
 							<SidebarMenuItem key={item.name}>
 								<SidebarMenuButton
+									isActive={isCurrentRoute(item.url)}
 									render={<Link href={item.url} />}
 									tooltip={label}
 								>
@@ -88,12 +93,12 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 					})}
 				</SidebarMenu>
 			</SidebarContent>
-			<SidebarFooter>
+			<SidebarFooter className="border-t border-sidebar-border/70 bg-sidebar/90">
 				<SidebarMenu>
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							tooltip="Cerrar sesión"
-							className="hover:cursor-pointer"
+							className="text-sidebar-foreground/85 hover:cursor-pointer"
 							onClick={cerrarSesion}
 						>
 							<RiLogoutCircleLine className="size-4" />
@@ -105,7 +110,7 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							tooltip={user?.email}
-							className="hover:cursor-pointer"
+							className="text-sidebar-foreground/75 hover:cursor-pointer"
 						>
 							<MdOutlineAlternateEmail /> {user?.email || "Cargando..."}
 						</SidebarMenuButton>
