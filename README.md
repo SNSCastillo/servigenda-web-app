@@ -5,10 +5,10 @@
 
 <div align="center">
 
-[![Next.js](https://img.shields.io/badge/Nextjs-v16.0.10-blue)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Nextjs-v16.2.6-blue)](https://nextjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-^4-blue)](https://tailwindcss-es.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-^5-blue)](https://www.typescriptlang.org/)
-[![Vitest](https://img.shields.io/badge/Vitest-✅_9_tests-green)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-✅_tests-green)](https://vitest.dev/)
 [![Accesibilidad](https://img.shields.io/badge/WCAG-2.1_AA-green)](https://www.w3.org/WAI/WCAG21/quickref/)
 
 </div>
@@ -17,15 +17,15 @@
 
 ## 🎯 Características Principales
 
-- 🎨 **UI/UX Profesional** - Sistema de diseño optimizado para barberías
+- 🎨 **UI/UX Profesional** - Sistema de diseño unificado con paleta azul-tinta
 - ⚡ **Alto Rendimiento** - Next.js 16 con App Router y Server Components
 - 🔒 **Autenticación Segura** - Server Actions con httpOnly cookies
-- 🛡️ **Proxy Protection** - Next.js 16 proxy.ts (patrón oficial)
+- 🛡️ **Proxy Protection** - Next.js 16 `proxy.ts` (patrón oficial)
 - ♿ **Accesible** - Cumple con WCAG 2.1 AA
 - 🌐 **Multiidioma** - Español e Inglés con next-intl
-- 🧪 **Tests Automatizados** - Vitest con 9 tests pasando
+- 🧪 **Tests Automatizados** - Vitest con Testing Library
 - 🛡️ **Control de Calidad** - Git hooks con Husky
-- 🌓 **Dark Mode** - Implementación completa
+- 🌓 **Dark Mode** - Implementación completa con CSS custom properties
 - 📱 **Responsive** - Diseño adaptable a todos los dispositivos
 
 ## 📚 Documentación
@@ -34,10 +34,11 @@
 
 ### Documentos Clave
 - [Server vs Client Components](./docs/SERVER-VS-CLIENT-COMPONENTS.md) - Optimización y mejores prácticas ⭐
-- [Guía de Componentes UI](./docs/use-variant-colors-components.md) - Button, Card, Text, Loading
+- [Guía de Componentes UI](./docs/use-variant-colors-components.md) - Todos los componentes disponibles
+- [Paleta de Color del Sistema](./docs/PALETA-COLOR-SISTEMA.md) - Tokens y roles de color
 - [Mejoras UI/UX Aplicadas](./docs/UI-UX-IMPROVEMENTS.md) - Sistema de diseño profesional
 - [Git Hooks Guide](./docs/husky/git-hooks.md) - Pre-commit y pre-push automáticos
-- [Configuración next-intl](./docs/COMPLETE-CONFIG.md) - Internacionalización completa
+- [Configuración Biome](./docs/configuracion-biome.md) - Lint y formato
 
 ## Requisitos Previos
 
@@ -91,86 +92,102 @@ Este proyecto usa **Husky** para asegurar la calidad del código antes de commit
 
 **Documentación completa:** [Git Hooks Guide](./docs/husky/git-hooks.md)
 
-**Nota:** Esto asegura que solo código probado y con calidad llegue al repositorio remoto.
-
 ## 🎨 Sistema de Diseño
 
-### Paleta de Colores Profesional
-- **Primary:** Negro profundo `#0F172A` - Profesional, elegante
-- **Secondary:** Dorado premium `#D97706` - Calidad, distinción  
-- **Accent:** Naranja quemado `#F97316` - Energía, modernidad
+### Paleta de Colores
+
+La fuente de verdad del sistema de color está en [PALETA-COLOR-SISTEMA.md](./docs/PALETA-COLOR-SISTEMA.md).
+
+| Rol | Color | Hex |
+|---|---|---|
+| Base oscura | Ink Blue | `#07162D` |
+| Marca | Deep Ocean | `#003366` |
+| Acento | Electric Cyan | `#20C4E8` |
+| Soporte | Mint Signal | `#6EE7B7` |
+
+### Tipografía
+- **Sans-serif:** Inter (cuerpo de texto)
+- **Display:** Oswald (títulos y encabezados)
 
 ### Componentes UI Disponibles
 - ✅ **Button** - 8 variantes con accesibilidad WCAG 2.1 AA
-- ✅ **Card** - 6 variantes con interactividad
 - ✅ **Text** - Componente unificado con variantes de heading y body
-- ✅ **Loading** - Spinners y skeleton loaders profesionales
-- ✅ **Header** - Navegación responsive con menú móvil
+- ✅ **Loading / Skeleton** - Spinners y skeleton loaders profesionales
+- ✅ **Input / Textarea / Select / Checkbox** - Campos de formulario
+- ✅ **Table** - Con sorting y paginación
+- ✅ **Badge** - Etiquetas de estado
+- ✅ **Sidebar** - Navegación lateral responsive
+- ✅ **Sheet** - Panel lateral deslizante
+- ✅ **Tooltip** - Información contextual
+- ✅ **Separator** - Divisores visuales
+- ✅ **Theme Toggle** - Cambio de tema claro/oscuro
+- ✅ **Language Switcher** - Cambio de idioma
 
 ### Principios de Diseño
 - ✅ Contraste mínimo 4.5:1 para accesibilidad
 - ✅ Touch targets de 44x44px
-- ✅ Transiciones suaves (200-300ms) sin layout shift
+- ✅ Transiciones suaves (150-300ms) sin layout shift
 - ✅ Focus states visibles para navegación por teclado
 - ✅ Respeto a `prefers-reduced-motion`
 
 ## Tecnologías Utilizadas
 
 ### Core
-- **Frontend Framework:** Next.js 16.0.10
-- **React:** 19.2.3
+- **Frontend Framework:** Next.js 16.2.6
+- **React:** ^19.2.5
 - **Language:** TypeScript ^5 (strict mode)
 - **Package Manager:** pnpm
 
 ### Estilos y UI
 - **Styling:** Tailwind CSS ^4
-- **Icons:** React Icons ^5.5.0
+- **Componentes base:** shadcn, @base-ui/react
+- **Icons:** React Icons ^5.6.0, @phosphor-icons/react ^2.1.10
 - **CSS:** Custom Properties para sistema de diseño
 
+### Estado y Datos
+- **Server state:** @tanstack/react-query ^5
+- **Client state:** Zustand ^5
+- **HTTP Client:** Axios ^1.16.1
+
 ### Internacionalización
-- **i18n:** next-intl ^4.4.0
+- **i18n:** next-intl ^4.9.1
 - **Locales:** Español (es), Inglés (en)
 
 ### Testing
-- **Test Runner:** Vitest ^4.0.16
-- **Testing Library:** @testing-library/react ^16.3.1
+- **Test Runner:** Vitest ^4
+- **Testing Library:** @testing-library/react ^16.3.2
 - **DOM Testing:** @testing-library/jest-dom ^6.9.1
 - **Environment:** jsdom ^27.4.0
 
 ### Calidad de Código
-- **Linter/Formatter:** Biome ^2.3.6
+- **Linter/Formatter:** Biome 2.3.6
 - **Git Hooks:** Husky ^9.1.7
 - **Pre-commit:** Biome check
 - **Pre-push:** Vitest tests
 
 ### Otros
-- **HTTP Client:** Axios ^1.13.2
 - **Cookies:** js-cookie ^3.0.5
-- **Utilities:** tailwind-merge ^3.5.0 y helper cn propio
+- **Utilities:** tailwind-merge ^3.5.0, class-variance-authority ^0.7.1
 
-## 🚀 Roadmap
+## 🚀 Estado del Proyecto
 
 ### ✅ Completado
-- Sistema de diseño profesional para barbería
-- Componentes UI accesibles (Button, Card, Text, Loading, Header)
-- Dark mode completo
-- Internacionalización (ES/EN)
+- Sistema de diseño profesional (paleta azul-tinta, dark mode completo)
+- Componentes UI accesibles (Button, Text, Loading, Inputs, Table, Badge, Sidebar, Sheet, Tooltip, etc.)
+- Internacionalización (ES/EN) con next-intl
 - Tests automatizados con Vitest
 - Git hooks con Husky (pre-commit, pre-push)
-- Documentación completa
+- Autenticación con Server Actions (login, logout)
+- Proxy Next.js para protección de rutas
+- Módulos implementados: Citas, Clientes, Servicios, Inventario
 
-### 🚧 En Desarrollo
-- 📊 Dashboard de administración
-- 📅 Sistema de citas y reservas
-- 👥 Gestión de clientes
-- ✂️ Catálogo de servicios
-
-### 📋 Planificado
-- 💰 Sistema de facturación
-- 📈 Reportes y estadísticas
-- 🔔 Notificaciones push
-- 💳 Integración de pagos
-- 📧 Sistema de emails automatizados
+### 📋 Pendiente
+- Aumentar cobertura de tests (objetivo >80%)
+- Análisis de bundle con `@next/bundle-analyzer`
+- Optimización de imágenes con `next/image`
+- Reportes y estadísticas
+- Notificaciones push
+- Integración de pagos
 
 ## 🤝 Contribuir
 
