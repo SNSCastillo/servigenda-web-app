@@ -1,11 +1,56 @@
-# CODEOWNERS del proyectos BarberApp
+# Cada línea es un patrón de archivo seguido de uno o más propietarios.
 
-## Este archivo define las personas que son propietarios del código
+# Estos propietarios serán los propietarios predeterminados de todo en
+# el repositorio. A menos que una coincidencia posterior tenga prioridad,
+# se solicitará la revisión de @SNSCastillo
+# cuando alguien abra un pull request.
+*       @SNSCastillo
 
-### Pueden
-#### Asignación automárica de recisión de PRs (dependabot)
-#### Proteccion de ramas con revsión obligartoria de propietarios
-#### Notificicón automatico de cambios en el código
+# El orden es importante; el último patrón coincidente tiene la mayor
+# prioridad. Cuando alguien abre un pull request que solo
+# modifica archivos JS, solo se solicitará revisión de @snss01
+# y no de los propietarios globales.
+*.js    @snss01
 
-#### Propietario para todo el código
-* @SNSCastillo
+# También puedes usar direcciones de correo si lo prefieres. Se
+# usarán para buscar usuarios igual que se hace con los correos
+# del autor del commit.
+*.tsx santosphone22@gmail.com
+
+# El patrón `docs/*` coincidirá con archivos como
+# `docs/getting-started.md`, pero no con archivos más anidados como
+# `docs/build-app/troubleshooting.md`.
+docs/* santosphone22@gmail.com
+
+# En este ejemplo, @SNSCastillo es propietario de cualquier archivo en un directorio apps
+# en cualquier parte del repositorio.
+apps/ @SNSCastillo
+
+# En este ejemplo, cualquier cambio dentro del directorio `/config`
+# requerirá aprobación de @SNSCastillo.
+/config/ @SNSCastillo
+
+# En este ejemplo,@SNSCastillo es propietario de cualquier archivo en un directorio `/logs`, como
+# `/build/logs`, `/scripts/logs` y `/deeply/nested/logs`. Cualquier cambio
+# en un directorio `/logs` requerirá aprobación de @SNSCastillo.
+**/logs @SNSCastillo
+
+# Más ejemplos
+# En este ejemplo, @octocat es propietario de cualquier archivo en el directorio `/apps`
+# en la raíz del repositorio, excepto el subdirectorio `/apps/github`,
+# ya que sus propietarios se dejan vacíos. Sin un propietario, los cambios
+# en `apps/github` pueden hacerse con la aprobación de cualquier usuario que tenga
+# acceso de escritura al repositorio.
+# /apps/ @octocat
+# /apps/github
+
+# En este ejemplo, @octocat es propietario de cualquier archivo en el directorio `/apps`
+# en la raíz del repositorio, excepto el subdirectorio `/apps/github`,
+# ya que este subdirectorio tiene su propio propietario: @doctocat
+# /apps/ @octocat
+# /apps/github @doctocat
+
+# Reglas rápidas:
+# @usuario apunta a una cuenta de GitHub.
+# @org/equipo apunta a un equipo dentro de una organización.
+# También puedes usar un correo, pero GitHub intenta resolverlo contra una cuenta asociada.
