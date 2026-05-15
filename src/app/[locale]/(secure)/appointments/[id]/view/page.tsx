@@ -2,8 +2,8 @@
 
 import { notFound } from "next/navigation";
 import { use } from "react";
-import AppointmentForm from "../../../../../../components/page/AppointmentForm";
-import { useAppointment } from "../../../../../../lib/api/hooks/appointments.hook";
+import AppointmentForm from "@/components/page/AppointmentForm";
+import { useAppointment } from "@/lib/api/hooks/appointments.hook";
 
 export default function ViewAppointmentPage({
 	params,

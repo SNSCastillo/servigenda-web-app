@@ -1,4 +1,4 @@
-import ServiceForm from "../../../../../components/page/ServiceForm";
+import ServiceForm from "@/components/page/ServiceForm";
 
 export default function CreateServicePage() {
 	return (
