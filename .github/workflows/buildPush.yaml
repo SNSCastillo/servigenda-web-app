@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - development
     tags:
       - 'v*'
   workflow_dispatch: {}
@@ -59,3 +58,8 @@ jobs:
           tags: |
             ${{ steps.prod-vars.outputs.image }}:prod-${{ github.sha }}
             ${{ steps.prod-vars.outputs.image }}:prod
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ secrets.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_WEBSOCKET_URL=${{ secrets.NEXT_PUBLIC_WEBSOCKET_URL }}
+            NEXT_PUBLIC_ENV=${{ vars.NEXT_PUBLIC_ENV }}
+            COMMIT_HASH=${{ github.sha }}
