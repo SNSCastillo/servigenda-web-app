@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo } from "react";
 import { FiDelete, FiEdit2, FiEye, FiPlus, FiSearch } from "react-icons/fi";
@@ -158,7 +159,7 @@ export default function ServicesPage() {
 									{getSortIcon("createdAt")}
 								</button>
 							</TableHead>
-
+							<TableHead className="w-65">Imagen</TableHead>
 							<TableHead className="text-right">Acciones</TableHead>
 						</TableRow>
 					</TableHeader>
@@ -189,13 +190,26 @@ export default function ServicesPage() {
 							(data || []).map((service) => (
 								<TableRow key={service.id}>
 									<TableCell>{service.name}</TableCell>
-									<TableCell>{service.description || "—"}</TableCell>
-									<TableCell>{service.price || "—"}</TableCell>
+									<TableCell>{service.description || "-"}</TableCell>
+									<TableCell>{service.price || "-"}</TableCell>
 									<TableCell>
 										{new Date(service.createdAt).toLocaleString("es-ES", {
 											dateStyle: "medium",
 											timeStyle: "short",
 										})}
+									</TableCell>
+									<TableCell>
+										{service.image ? (
+											<Image
+												src={service.image.url}
+												alt={service.image.originalName}
+												width={50}
+												height={50}
+												className="rounded-full object-cover"
+											/>
+										) : (
+											<span className="text-muted-foreground">Sin imagen</span>
+										)}
 									</TableCell>
 
 									<TableCell className="text-right">
