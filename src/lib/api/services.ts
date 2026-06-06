@@ -5,6 +5,11 @@ import type { Order } from "./types";
 
 export type ServiceOrderBy = "createdAt" | "name" | "description" | "price";
 
+export interface FileEntity {
+	url: string;
+	originalName: string;
+	mimeType: string;
+}
 export interface Service {
 	id: string;
 	isActive: boolean;
@@ -15,6 +20,7 @@ export interface Service {
 	name: string;
 	description?: string;
 	price?: number;
+	image?: FileEntity;
 }
 
 export interface PaginatedServices {
