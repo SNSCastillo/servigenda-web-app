@@ -229,7 +229,7 @@ export default function InventoryPage() {
 						{isLoading ? (
 							<TableRow>
 								<TableCell
-									colSpan={5}
+									colSpan={9}
 									className="py-10 text-center text-muted-foreground"
 								>
 									<Loading
@@ -242,7 +242,7 @@ export default function InventoryPage() {
 						) : data.length === 0 ? (
 							<TableRow>
 								<TableCell
-									colSpan={5}
+									colSpan={9}
 									className="py-10 text-center text-muted-foreground"
 								>
 									No se encontraron registros

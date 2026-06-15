@@ -40,6 +40,7 @@ export default function ViewServicePage({
 					name: service.name,
 					price: service.price,
 					description: service.description,
+					images: service.images,
 				}}
 			/>
 		</div>

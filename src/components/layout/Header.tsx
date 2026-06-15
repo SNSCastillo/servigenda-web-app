@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { FaBars, FaCog, FaTimes, FaUser } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
-import { LanguageSwitcher } from "@/components/ui/languaje-switcher";
+//import { LanguageSwitcher } from "@/components/ui/languaje-switcher";
+import { useUserStore } from "@/lib/stores/user.store";
 import { ThemeToggle } from "../ui/theme-toggle";
 
 /**
@@ -16,6 +18,8 @@ import { ThemeToggle } from "../ui/theme-toggle";
 export default function Header({ children }: { children?: React.ReactNode }) {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+	const user = useUserStore((s) => s.user);
+
 	return (
 		<header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 shadow-sm w-full">
 			<nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -27,10 +31,10 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 
 					{/* User Actions */}
 					<div className="hidden md:flex items-center gap-4">
-						<LanguageSwitcher />
+						{/* 	<LanguageSwitcher /> */}
 						<ThemeToggle />
 						<Button
-							variant="ghost"
+							variant="naked"
 							icon_close={false}
 							aria-label="User settings"
 							className="!min-h-[40px] !p-2"
@@ -38,12 +42,25 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 							<FaCog className="w-5 h-5" />
 						</Button>
 						<Button
-							variant="ghost"
-							icon_close={false}
+							variant="naked"
+							icon_close={true}
 							aria-label="User profile"
-							className="!min-h-[40px] !p-2"
+							size="icon"
+							onClick={() => {
+								console.debug("User profile clicked");
+							}}
 						>
-							<FaUser className="w-5 h-5" />
+							{user?.avatarUrl ? (
+								<Image
+									src={user?.avatarUrl || "/img/logo.png"}
+									alt={user?.email || "User Avatar"}
+									width={30}
+									height={30}
+									className="rounded-full object-cover"
+								/>
+							) : (
+								<FaUser className="w-5 h-5" />
+							)}
 						</Button>
 					</div>
 
