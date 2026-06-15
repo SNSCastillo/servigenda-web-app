@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { MdOutlineAlternateEmail } from "react-icons/md";
+//import { MdOutlineAlternateEmail } from "react-icons/md";
 import { RiLogoutCircleLine } from "react-icons/ri";
 import menuMapping from "@/app/config/menu-maping";
 import {
@@ -16,7 +16,6 @@ import {
 } from "@/components/ui/sidebar";
 import { Link, usePathname } from "@/i18n/navigation";
 import { logoutAction } from "@/lib/auth";
-import { useUserStore } from "@/lib/stores/user.store";
 
 type AppSidebarProps = {
 	visibleUrls?: string[];
@@ -41,7 +40,6 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 	const items = visibleUrls?.length
 		? menuMapping.filter((item) => visibleUrls.includes(item.url))
 		: menuMapping;
-	const user = useUserStore((s) => s.user);
 
 	const isCurrentRoute = (url: string) => {
 		if (url === "/") {
@@ -106,16 +104,27 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>
-				<SidebarMenu>
+				{/* <SidebarMenu>
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							tooltip={user?.email}
 							className="text-sidebar-foreground/75 hover:cursor-pointer"
 						>
-							<MdOutlineAlternateEmail /> {user?.email || "Cargando..."}
+							{user?.avatarUrl ? (
+								<Image
+									src={user?.avatarUrl || "/img/logo.png"}
+									alt={user?.email || "User Avatar"}
+									width={20}
+									height={20}
+									className="rounded-full object-cover"
+								/>
+							) : (
+								<MdOutlineAlternateEmail />
+							)}
+							{user?.email || "Cargando..."}
 						</SidebarMenuButton>
 					</SidebarMenuItem>
-				</SidebarMenu>
+				</SidebarMenu> */}
 			</SidebarFooter>
 		</Sidebar>
 	);

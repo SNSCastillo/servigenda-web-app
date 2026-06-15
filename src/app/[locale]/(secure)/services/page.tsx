@@ -199,14 +199,25 @@ export default function ServicesPage() {
 										})}
 									</TableCell>
 									<TableCell>
-										{service.image ? (
-											<Image
-												src={service.image.url}
-												alt={service.image.originalName}
-												width={50}
-												height={50}
-												className="rounded-full object-cover"
-											/>
+										{service.images && service.images.length > 0 ? (
+											// Ponemos en circulos uno encima del otro solo para previzualizar, de que hay mas de dos imágenes, si se quiere ver el resto se puede entrar al detalle del servicio
+											<div className="flex -space-x-2">
+												{service.images.slice(0, 2).map((img, i) => (
+													<Image
+														key={img.url}
+														src={img.url}
+														alt={`Imagen ${i + 1} de ${service.name}`}
+														width={32}
+														height={32}
+														className="h-8 w-8 rounded-full border-2 border-background object-cover"
+													/>
+												))}
+												{service.images.length > 2 && (
+													<span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-muted text-xs text-muted-foreground">
+														+{service.images.length - 2}
+													</span>
+												)}
+											</div>
 										) : (
 											<span className="text-muted-foreground">Sin imagen</span>
 										)}
