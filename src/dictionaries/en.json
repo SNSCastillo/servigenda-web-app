@@ -1,10 +1,11 @@
 {
 	"common": {
-		"appName": "Barber Shop App",
+		"appName": "Barbería App",
 		"language": "Language",
 		"save": "Save",
 		"cancel": "Cancel",
-		"delete": "Delete"
+		"delete": "Delete",
+		"loading": "Loading..."
 	},
 	"navigation": {
 		"home": "Home",
