@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { FiArrowLeft } from "react-icons/fi";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,11 @@ interface ServiceFormProps {
 		name?: string;
 		description?: string;
 		price?: number;
+		images?: {
+			url: string;
+			originalName: string;
+			mimeType: string;
+		}[];
 	};
 }
 
@@ -37,6 +43,20 @@ export default function ServiceForm({
 	);
 	const [price, setPrice] = useState<number | "">(defaultValues?.price ?? "");
 
+	const [images, setImages] = useState<
+		{
+			file: File;
+			preview: string;
+			id: string;
+		}[]
+	>(
+		defaultValues?.images?.map((img) => ({
+			file: new File([], img.originalName),
+			preview: img.url,
+			id: crypto.randomUUID(),
+		})) ?? [],
+	);
+
 	const [formError, setFormError] = useState<string | null>(null);
 
 	const createMutation = useCreateService();
@@ -46,6 +66,16 @@ export default function ServiceForm({
 	const isView = mode === "view";
 
 	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+		const formData = new FormData();
+
+		images.forEach((img) => {
+			formData.append("images", img.file);
+		});
+
+		formData.append("name", name);
+		formData.append("description", description);
+		formData.append("price", String(price));
+
 		if (isView) {
 			e.preventDefault();
 			return;
@@ -53,33 +83,17 @@ export default function ServiceForm({
 		e.preventDefault();
 		setFormError(null);
 		if (mode === "create") {
-			createMutation.mutate(
-				{
-					name,
-					description,
-					price: typeof price === "number" ? price : 0,
-				},
-				{
-					onSuccess: () => router.push("/services"),
-					onError: () =>
-						setFormError("Error al crear el servicio. Inténtalo de nuevo."),
-				},
-			);
+			createMutation.mutate(formData, {
+				onSuccess: () => router.push("/services"),
+				onError: () =>
+					setFormError("Error al crear el servicio. Inténtalo de nuevo."),
+			});
 		} else if (mode === "edit") {
-			updateMutation.mutate(
-				{
-					name,
-					description,
-					price: typeof price === "number" ? price : 0,
-				},
-				{
-					onSuccess: () => router.push("/services"),
-					onError: () =>
-						setFormError(
-							"Error al actualizar el servicio. Inténtalo de nuevo.",
-						),
-				},
-			);
+			updateMutation.mutate(formData, {
+				onSuccess: () => router.push("/services"),
+				onError: () =>
+					setFormError("Error al actualizar el servicio. Inténtalo de nuevo."),
+			});
 		}
 	}
 
@@ -138,6 +152,71 @@ export default function ServiceForm({
 					readOnly={isView}
 					disabled={isView}
 				/>
+			</div>
+
+			{/* Imágenes */}
+			<div className="flex flex-col gap-1.5">
+				<label htmlFor="image-upload" className="text-sm font-medium">
+					Cargar imágenes
+				</label>
+				<div className="grid grid-cols-3 gap-3">
+					{/* slots existentes */}
+					{images.map((img) => (
+						<div
+							key={img.id}
+							className="relative aspect-square overflow-hidden rounded-xl border border-dotted border-slate-400"
+						>
+							{/* botón eliminar */}
+							{!isView && (
+								<Button
+									variant="default"
+									type="button"
+									onClick={() => {
+										setImages((prev) => prev.filter((i) => i.id !== img.id));
+									}}
+									className="absolute right-1 top-1 z-10 rounded-full bg-black/60 text-xs text-white hover:bg-black"
+								>
+									✕
+								</Button>
+							)}
+
+							<Image
+								src={img.preview}
+								width={200}
+								height={200}
+								alt="preview"
+								className="h-full w-full object-cover"
+							/>
+						</div>
+					))}
+
+					{/* slot vacío para subir */}
+					<label
+						htmlFor="image-upload"
+						className="flex aspect-square cursor-pointer items-center justify-center rounded-xl border border-dotted border-slate-400 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+					>
+						+
+					</label>
+					<Input
+						id="image-upload"
+						type="file"
+						multiple
+						accept="image/*"
+						className="hidden"
+						disabled={isView}
+						onChange={(e) => {
+							const files = Array.from(e.target.files ?? []);
+
+							const newImages = files.map((file) => ({
+								file,
+								preview: URL.createObjectURL(file),
+								id: crypto.randomUUID(),
+							}));
+
+							setImages((prev) => [...prev, ...newImages]);
+						}}
+					/>
+				</div>
 			</div>
 
 			{/* Error */}

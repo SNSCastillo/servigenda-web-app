@@ -76,11 +76,7 @@ export function useUpdateService(serviceId: string) {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: (data: {
-			name?: string;
-			description?: string;
-			price?: number;
-		}) => updateService(serviceId, data),
+		mutationFn: (data: FormData) => updateService(serviceId, data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ["services"] });
 		},

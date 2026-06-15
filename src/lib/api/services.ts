@@ -20,7 +20,7 @@ export interface Service {
 	name: string;
 	description?: string;
 	price?: number;
-	image?: FileEntity;
+	images?: FileEntity[];
 }
 
 export interface PaginatedServices {
@@ -45,6 +45,7 @@ export interface CreateServicePayload {
 	name: string;
 	description?: string;
 	price?: number;
+	images?: File[];
 }
 
 export type UpdateServicePayload = Partial<CreateServicePayload>;
@@ -68,13 +69,21 @@ export async function getService(id: string): Promise<Service | null> {
 	return data;
 }
 
-export async function createService(service: CreateServicePayload) {
-	const { data } = await api.post<Service>("/services", service);
+export async function createService(service: FormData): Promise<Service> {
+	const { data } = await api.post<Service>("/services", service, {
+		headers: {
+			"Content-Type": "multipart/form-data",
+		},
+	});
 	return data;
 }
 
-export async function updateService(id: string, updates: UpdateServicePayload) {
-	const { data } = await api.put<Service>(`/services/${id}`, updates);
+export async function updateService(id: string, updates: FormData) {
+	const { data } = await api.put<Service>(`/services/${id}`, updates, {
+		headers: {
+			"Content-Type": "multipart/form-data",
+		},
+	});
 	return data;
 }
 

@@ -184,7 +184,7 @@ export default function AppointmentsPage() {
 						{isLoading ? (
 							<TableRow>
 								<TableCell
-									colSpan={5}
+									colSpan={6}
 									className="py-10 text-center text-muted-foreground"
 								>
 									<Loading
@@ -197,7 +197,7 @@ export default function AppointmentsPage() {
 						) : data.length === 0 ? (
 							<TableRow>
 								<TableCell
-									colSpan={5}
+									colSpan={6}
 									className="py-10 text-center text-muted-foreground"
 								>
 									No se encontraron citas
