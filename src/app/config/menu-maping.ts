@@ -2,6 +2,7 @@ import type { IconType } from "react-icons";
 import {
 	HiCalendarDays,
 	HiCog6Tooth,
+	HiMiniTruck,
 	HiShoppingBag,
 	HiSquares2X2,
 	HiUserGroup,
@@ -75,6 +76,14 @@ const menuMapping: MenuItemConfig[] = [
 		icon: IoIosCut,
 		resource: "services",
 		requiredPermissions: ["services:access"],
+	},
+	{
+		name: "Providers",
+		labelKey: "providers",
+		url: "/providers",
+		icon: HiMiniTruck,
+		resource: "providers",
+		requiredPermissions: ["providers:access"],
 	},
 	{
 		name: "Settings",
