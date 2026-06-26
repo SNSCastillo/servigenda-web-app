@@ -11,7 +11,8 @@
 		"home": "Inicio",
 		"about": "Acerca De",
 		"services": "Servicios",
-		"contact": "Contacto"
+		"contact": "Contacto",
+		"providers": "Proveedores"
 	},
 	"dashboardNavigation": {
 		"home": "Inicio",
@@ -21,6 +22,7 @@
 		"inventory": "Inventario",
 		"users": "Usuarios",
 		"services": "Servicios",
+		"providers": "Proveedores",
 		"settings": "Configuración"
 	},
 	"home": {

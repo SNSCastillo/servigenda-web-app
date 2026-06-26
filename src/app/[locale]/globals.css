@@ -6,7 +6,15 @@
 @theme {
 	/* Tipografía */
 	--font-sans: "Inter", sans-serif;
-	--font-display: "Playfair Display", serif;
+	--font-feature-settings: "liga" 1, "calt" 1;
+	--font-display: "Oswald", sans-serif;
+
+	--text-xs: 14px;
+	--text-sm: 16px;
+	--text-base: 18px;
+	--text-lg: 20px;
+	--text-xl: 24px;
+	--text-2xl: 28px;
 
 	/* Paleta de colores profesional */
 	--color-primary: #1a237e; /* Azul profundo */

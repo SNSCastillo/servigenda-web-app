@@ -2,6 +2,7 @@ import type { IconType } from "react-icons";
 import {
 	HiCalendarDays,
 	HiCog6Tooth,
+	HiMiniTruck,
 	HiShoppingBag,
 	HiSquares2X2,
 	HiUserGroup,
@@ -34,7 +35,7 @@ const menuMapping: MenuItemConfig[] = [
 		url: "/sales",
 		icon: HiShoppingBag,
 		resource: "sales",
-		requiredPermissions: ["sales:read"],
+		requiredPermissions: ["sales:access"],
 	},
 	{
 		name: "Appointments",
@@ -42,7 +43,7 @@ const menuMapping: MenuItemConfig[] = [
 		url: "/appointments",
 		icon: HiCalendarDays,
 		resource: "appointments",
-		requiredPermissions: ["appointments:read"],
+		requiredPermissions: ["appointments:access"],
 	},
 	{
 		name: "Clients",
@@ -50,7 +51,7 @@ const menuMapping: MenuItemConfig[] = [
 		url: "/clients",
 		icon: HiUserGroup,
 		resource: "clients",
-		requiredPermissions: ["clients:read"],
+		requiredPermissions: ["clients:access"],
 	},
 	{
 		name: "Inventory",
@@ -58,7 +59,7 @@ const menuMapping: MenuItemConfig[] = [
 		url: "/inventory",
 		icon: HiSquares2X2,
 		resource: "inventory",
-		requiredPermissions: ["inventory:read"],
+		requiredPermissions: ["inventory:access"],
 	},
 	{
 		name: "Users",
@@ -66,7 +67,7 @@ const menuMapping: MenuItemConfig[] = [
 		url: "/users",
 		icon: HiUsers,
 		resource: "users",
-		requiredPermissions: ["users:read"],
+		requiredPermissions: ["users:access"],
 	},
 	{
 		name: "Services",
@@ -74,7 +75,15 @@ const menuMapping: MenuItemConfig[] = [
 		url: "/services",
 		icon: IoIosCut,
 		resource: "services",
-		requiredPermissions: ["services:read"],
+		requiredPermissions: ["services:access"],
+	},
+	{
+		name: "Providers",
+		labelKey: "providers",
+		url: "/providers",
+		icon: HiMiniTruck,
+		resource: "providers",
+		requiredPermissions: ["providers:access"],
 	},
 	{
 		name: "Settings",
@@ -82,7 +91,7 @@ const menuMapping: MenuItemConfig[] = [
 		url: "/settings",
 		icon: HiCog6Tooth,
 		resource: "settings",
-		requiredPermissions: ["settings:read"],
+		requiredPermissions: ["settings:access"],
 	},
 ];
 
