@@ -5,6 +5,7 @@ import {
 	createInventory,
 	getInventory,
 	getInventoryById,
+	getLowStockInventory,
 	type InventoryQuery,
 	type UpdateInventoryPayload,
 	updateInventory,
@@ -39,7 +40,19 @@ export function useInventories(query?: InventoryQuery) {
 	};
 }
 
-// ─── useAllInventories ──────────────────────────────────────────────────────────
+// ─── useLowStockInventories ────────────────────────────────────────────────────
+export function useLowStockInventories(threshold: number) {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["inventory", "low-stock", threshold],
+		queryFn: () => getLowStockInventory(threshold),
+	});
+
+	return {
+		data: data ?? 0,
+		isLoading,
+		error: error ? "Error al cargar los inventarios con bajo stock" : null,
+	};
+}
 
 // ─── useUpdateInventory ────────────────────────────────────────────────────────
 export function useUpdateInventory(id: string) {

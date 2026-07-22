@@ -82,7 +82,7 @@ export default function Home() {
 						<div className="space-y-4">
 							<Text
 								textVariant="heading.h1"
-								className="text-white text-4xl lg:text-5xl xl:text-6xl font-display font-bold"
+								className="text-white lg:text-5xl xl:text-6xl font-display font-bold"
 							>
 								{tLoginPage("welcomeBack")}
 							</Text>
@@ -90,27 +90,21 @@ export default function Home() {
 						</div>
 						<Text
 							textVariant="body.large"
-							className="text-slate-300 text-lg leading-relaxed max-w-lg mx-auto lg:mx-0"
+							className="text-slate-300 leading-relaxed max-w-lg mx-auto lg:mx-0"
 						>
 							{tLoginPage("description")}
-						</Text>
-						<Text
-							textVariant="body.medium"
-							className="text-slate-400 max-w-lg mx-auto lg:mx-0"
-						>
-							{tLoginPage("footerText")}
 						</Text>
 					</section>
 
 					{/* Right Section - Login Form Card */}
 					<section className="order-1 lg:order-2">
-						<div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-8 lg:p-10 border border-slate-200 dark:border-slate-700">
+						<div className="rounded-2xl shadow-2xl p-8 lg:p-10 border border-border">
 							<div className="space-y-6">
 								{/* Form Header */}
 								<div className="text-center space-y-2">
 									<Text
 										textVariant="heading.h3"
-										className="text-slate-900 dark:text-white text-2xl font-bold"
+										className=" text-secondary dark:text-white text-2xl font-bold"
 									>
 										{tLogin("title")}
 									</Text>
@@ -123,7 +117,7 @@ export default function Home() {
 									<div className="space-y-2">
 										<label
 											htmlFor="email"
-											className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+											className="block text-sm font-medium text-secondary dark:text-white"
 										>
 											{tLogin("emailPlaceholder")}
 										</label>
@@ -135,7 +129,7 @@ export default function Home() {
 												id="email"
 												name="email"
 												type="email"
-												className="w-full pl-12 pr-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:border-secondary focus:ring-2 focus:ring-secondary focus:ring-opacity-20 outline-none transition-all duration-200"
+												className="w-full pl-12 pr-4 py-3 rounded-lg border-border bg-white placeholder-slate-400 focus:border-secondary focus:ring-2 focus:ring-secondary focus:ring-opacity-20 outline-none transition-all duration-200"
 												required
 												placeholder={tLogin("emailPlaceholder")}
 												disabled={loading}
@@ -147,7 +141,7 @@ export default function Home() {
 									<div className="space-y-2">
 										<label
 											htmlFor="password"
-											className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+											className="block text-sm font-medium text-secondary dark:text-white"
 										>
 											{tLogin("passwordPlaceholder")}
 										</label>
@@ -159,7 +153,7 @@ export default function Home() {
 												id="password"
 												name="password"
 												type="password"
-												className="w-full pl-12 pr-4 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:border-secondary focus:ring-2 focus:ring-secondary focus:ring-opacity-20 outline-none transition-all duration-200"
+												className="w-full pl-12 pr-4 py-3 rounded-lg border-border bg-white placeholder-slate-400 focus:border-secondary focus:ring-2 focus:ring-secondary focus:ring-opacity-20 outline-none transition-all duration-200"
 												required
 												placeholder={tLogin("passwordPlaceholder")}
 												disabled={loading}

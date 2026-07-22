@@ -4,12 +4,12 @@ import {
 	HiCog6Tooth,
 	HiMiniTruck,
 	HiShoppingBag,
-	HiSquares2X2,
 	HiUserGroup,
 	HiUsers,
 } from "react-icons/hi2";
 import { IoIosCut } from "react-icons/io";
 import { IoHome } from "react-icons/io5";
+import { MdOutlineInventory } from "react-icons/md";
 
 export type MenuItemConfig = {
 	name: string;
@@ -57,7 +57,7 @@ const menuMapping: MenuItemConfig[] = [
 		name: "Inventory",
 		labelKey: "inventory",
 		url: "/inventory",
-		icon: HiSquares2X2,
+		icon: MdOutlineInventory,
 		resource: "inventory",
 		requiredPermissions: ["inventory:access"],
 	},
