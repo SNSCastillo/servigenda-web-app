@@ -99,7 +99,7 @@ export default function ClientsPage() {
 					</div>
 				</div>
 				<Link href="/clients/create">
-					<Button size="sm">
+					<Button>
 						<FiPlus data-icon="inline-start" />
 						Nuevo cliente
 					</Button>

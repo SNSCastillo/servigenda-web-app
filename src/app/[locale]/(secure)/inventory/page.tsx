@@ -105,19 +105,19 @@ export default function InventoryPage() {
 				</div>
 				<div className="flex gap-2">
 					<Link href="/inventory/provider/create">
-						<Button size="sm">
+						<Button>
 							<FiPlus data-icon="inline-start" />
 							Registrar proveedor
 						</Button>
 					</Link>
 					<Link href="/inventory/product/create">
-						<Button size="sm">
+						<Button>
 							<FiPlus data-icon="inline-start" />
 							Registrar producto
 						</Button>
 					</Link>
 					<Link href="/inventory/create">
-						<Button size="sm">
+						<Button>
 							<FiPlus data-icon="inline-start" />
 							Registrar lote
 						</Button>

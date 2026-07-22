@@ -57,6 +57,11 @@ export interface CreateAppointmentPayload {
 
 export type UpdateAppointmentPayload = Partial<CreateAppointmentPayload>;
 
+interface AppointmentCompleted {
+	fecha: string;
+	[serviceName: string]: string | number;
+}
+
 // ─── API call ─────────────────────────────────────────────────────────────────
 
 export async function getAppointments(
@@ -65,6 +70,15 @@ export async function getAppointments(
 	const { data } = await api.get<PaginatedAppointments>("/appointments", {
 		params,
 	});
+	return data;
+}
+
+export async function getAppointmentCompletedWeek(): Promise<
+	AppointmentCompleted[]
+> {
+	const { data } = await api.get<AppointmentCompleted[]>(
+		"/appointments/completed-week",
+	);
 	return data;
 }
 

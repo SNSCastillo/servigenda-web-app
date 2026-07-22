@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	return {
 		title: titles[locale] || titles.es,
 		description: descriptions[locale] || descriptions.es,
+		icons: "/icon/Instatus_dark.svg",
 	};
 }
 
@@ -61,7 +62,7 @@ export default async function RootLayout({ children, params }: Props) {
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 			</head>
-			<body>
+			<body className="font-base">
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<QueryProvider>
 						<ThemeProvider>{children}</ThemeProvider>
