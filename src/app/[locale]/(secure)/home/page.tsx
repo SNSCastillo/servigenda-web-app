@@ -34,20 +34,6 @@ import {
 	useLowStockInventoryQuery,
 } from "@/lib/stores/inventory.store";
 
-const data = [
-	{
-		fecha: "Lun",
-		Corte: 12,
-		Barba: 5,
-	},
-	{
-		fecha: "Mar",
-		Corte: 8,
-		Barba: 3,
-		Manicure: 4,
-	},
-];
-
 export default function HomePage() {
 	const router = useRouter();
 	const { query: queryClients } = useClientsStore();
