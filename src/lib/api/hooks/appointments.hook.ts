@@ -6,6 +6,7 @@ import {
 	createAppointment,
 	deleteAppointment,
 	getAppointment,
+	getAppointmentCompletedWeek,
 	getAppointments,
 	updateAppointment,
 } from "../appointments";
@@ -21,6 +22,24 @@ export function useCreateAppointment() {
 			queryClient.invalidateQueries({ queryKey: ["appointments"] });
 		},
 	});
+}
+
+// --- useAppointmentsCompletedWeek --------------------------------------------
+export function useAppointmentCompletedWeek() {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["appointments"],
+		queryFn: () => getAppointmentCompletedWeek(),
+	});
+
+	if (error) {
+		console.error("useAppointmentCompletedWeek error:", error);
+	}
+
+	return {
+		data: data ?? [],
+		isLoading,
+		error: error ? "Error al cargar las datos" : null,
+	};
 }
 
 // ─── useAppointments ─────────────────────────────────────────────────────────

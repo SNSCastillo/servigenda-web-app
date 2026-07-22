@@ -92,6 +92,13 @@ export async function getInventory(
 	return data;
 }
 
+export async function getLowStockInventory(threshold: number): Promise<number> {
+	const { data } = await api.get<number>("/inventory/low-stock", {
+		params: { threshold },
+	});
+	return data;
+}
+
 export async function getAllInventory(): Promise<Inventory[]> {
 	const { data } = await api.get<Inventory[]>("/inventory/list");
 	return data;

@@ -100,7 +100,7 @@ export default function ServicesPage() {
 					</div>
 				</div>
 				<Link href="/services/create">
-					<Button size="sm">
+					<Button>
 						<FiPlus data-icon="inline-start" />
 						Nuevo servicio
 					</Button>

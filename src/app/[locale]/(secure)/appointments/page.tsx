@@ -126,7 +126,7 @@ export default function AppointmentsPage() {
 					</div>
 				</div>
 				<Link href="/appointments/create">
-					<Button size="sm">
+					<Button>
 						<FiPlus data-icon="inline-start" />
 						Nueva cita
 					</Button>

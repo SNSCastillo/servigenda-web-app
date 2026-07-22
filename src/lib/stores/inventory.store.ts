@@ -14,6 +14,10 @@ interface InventoryUIState {
 	setQuery: (patch: Partial<InventoryQueryState>) => void;
 }
 
+interface LowStockInventoryQueryState {
+	threshold: number;
+}
+
 // ─── Store ────────────────────────────────────────────────────────────────────
 
 export const useInventoryStore = create<InventoryUIState>((set) => ({
@@ -42,3 +46,10 @@ export const useInventoryStore = create<InventoryUIState>((set) => ({
 		}));
 	},
 }));
+
+export const useLowStockInventoryQuery = create<LowStockInventoryQueryState>(
+	(set) => ({
+		threshold: 5,
+		setThreshold: (newThreshold: number) => set({ threshold: newThreshold }),
+	}),
+);

@@ -1,59 +1,208 @@
+/* ==========================================================================
+   Imports
+   ========================================================================== */
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-	/* Tipografía */
-	--font-sans: "Inter", sans-serif;
-	--font-display: "Playfair Display", serif;
+/* ==========================================================================
+   Fonts
+   ========================================================================== */
 
-	/* Paleta de colores profesional */
-	--color-primary: #1a237e; /* Azul profundo */
-	--color-primary-hover: #283593; /* Azul más claro */
-
-	--color-secondary: #ffd700; /* Dorado suave */
-	--color-secondary-hover: #ffc107; /* Dorado más oscuro */
-
-	--color-accent: #64b5f6; /* Azul claro para acentos */
-	--color-accent-hover: #1976d2; /* Azul acento más intenso */
-
-	--color-background: #f5f7fa; /* Gris claro, profesional */
-	--color-background-secondary: #e3e8ee; /* Gris aún más claro */
-	--color-background-dark: #1a237e; /* Azul profundo para dark mode */
-	--color-background-dark-secondary: #283593;
-
-	--color-text-primary: #1a237e; /* Azul profundo */
-	--color-text-secondary: #374151; /* Gris oscuro */
-	--color-text-muted: #b0bec5; /* Gris medio */
-	--color-text-on-dark: #ffffff; /* Blanco para contraste en dark */
-
-	--color-border: #b0bec5; /* Gris medio */
-	--color-border-dark: #283593; /* Azul oscuro */
-
-	--color-success: #059669; /* Verde éxito */
-	--color-error: #dc2626; /* Rojo error */
-	--color-warning: #ffd700; /* Dorado para advertencia */
-	--color-info: #64b5f6; /* Azul claro informativo */
-
-	/* Sombras para profundidad */
-	--shadow-sm: 0 1px 2px 0 rgb(26 35 126 / 0.05);
-	--shadow-md: 0 4px 6px -1px rgb(26 35 126 / 0.1);
-	--shadow-lg: 0 10px 15px -3px rgb(26 35 126 / 0.1);
-	--shadow-xl: 0 20px 25px -5px rgb(26 35 126 / 0.1);
-
-	/* Transiciones */
-	--transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-	--transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-	--transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-
-	/* Animaciones */
-	--animate-fade-in: fade-in 0.3s ease-in-out;
-	--animate-slide-up: slide-up 0.4s ease-out;
-	--animate-slide-down: slide-down 0.4s ease-out;
+@font-face {
+	font-family: "Cascadia Code";
+	font-style: normal;
+	font-weight: 200 700;
+	font-display: swap;
+	src: url("/fonts/CascadiaCodeNF.woff2") format("woff2");
 }
 
-/* Custom Animations */
+/* ==========================================================================
+   Tailwind Theme
+   ========================================================================== */
+
+@theme inline {
+	--font-base: var(--font-base);
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+
+	--color-destructive: var(--destructive);
+
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ==========================================================================
+   Light Theme
+   ========================================================================== */
+
+:root {
+	/* Typography */
+	--font-base: "Cascadia Code";
+
+	/* Radius */
+	--radius: 0.625rem;
+
+	/* Backgrounds */
+	--background: #f7f9fc;
+	--foreground: #0f172a;
+
+	--card: #ffffff;
+	--card-foreground: #0f172a;
+
+	--popover: #ffffff;
+	--popover-foreground: #0f172a;
+
+	/* Brand */
+	--primary: #1d4ed8;
+	--primary-foreground: #ffffff;
+
+	--secondary: #e8f1ff;
+	--secondary-foreground: #1e3a8a;
+
+	--accent: #dbeafe;
+	--accent-foreground: #1e40af;
+
+	/* Neutral */
+	--muted: #f1f5f9;
+	--muted-foreground: #64748b;
+
+	/* States */
+	--destructive: #dc2626;
+	--ring: #2563eb;
+
+	--border: #dbe4f0;
+	--input: #dbe4f0;
+
+	/* Charts */
+	--chart-1: #1d4ed8;
+	--chart-2: #0ea5e9;
+	--chart-3: #10b981;
+	--chart-4: #f59e0b;
+	--chart-5: #ef4444;
+
+	/* Sidebar */
+	--sidebar: #ffffff;
+	--sidebar-foreground: #334155;
+
+	--sidebar-primary: #1d4ed8;
+	--sidebar-primary-foreground: #ffffff;
+
+	--sidebar-accent: #eff6ff;
+	--sidebar-accent-foreground: #1e40af;
+
+	--sidebar-border: #dbe4f0;
+	--sidebar-ring: #2563eb;
+}
+
+/* ==========================================================================
+   Dark Theme
+   ========================================================================== */
+
+.dark {
+	--font-base: "Cascadia Code";
+	/* Backgrounds */
+	--background: #0b1220;
+	--foreground: #f8fafc;
+
+	--card: #111c2d;
+	--card-foreground: #f8fafc;
+
+	--popover: #111c2d;
+	--popover-foreground: #f8fafc;
+
+	/* Brand */
+	--primary: #3b82f6;
+	--primary-foreground: #ffffff;
+
+	--secondary: #172554;
+	--secondary-foreground: #dbeafe;
+
+	--accent: #1e3a8a;
+	--accent-foreground: #eff6ff;
+
+	/* Neutral */
+	--muted: #162032;
+	--muted-foreground: #94a3b8;
+
+	/* States */
+	--destructive: #ef4444;
+	--ring: #60a5fa;
+
+	--border: #263548;
+	--input: #263548;
+
+	/* Charts */
+	--chart-1: #60a5fa;
+	--chart-2: #38bdf8;
+	--chart-3: #34d399;
+	--chart-4: #fbbf24;
+	--chart-5: #f87171;
+
+	/* Sidebar */
+	--sidebar: #101826;
+	--sidebar-foreground: #cbd5e1;
+
+	--sidebar-primary: #3b82f6;
+	--sidebar-primary-foreground: #ffffff;
+
+	--sidebar-accent: #1e3a8a;
+	--sidebar-accent-foreground: #eff6ff;
+
+	--sidebar-border: #263548;
+	--sidebar-ring: #60a5fa;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
 @keyframes fade-in {
 	from {
 		opacity: 0;
@@ -85,184 +234,23 @@
 	}
 }
 
-/* Utility classes for animations */
-.animate-fade-in {
-	animation: fade-in 0.3s ease-in-out;
-}
-
-.animate-slide-up {
-	animation: slide-up 0.4s ease-out;
-}
-
-.animate-slide-down {
-	animation: slide-down 0.4s ease-out;
-}
-
-/* Smooth scrolling */
-@media (prefers-reduced-motion: no-preference) {
-	html {
-		scroll-behavior: smooth;
-	}
-}
-
-/* Respect user's motion preferences (WCAG 2.1 AA) */
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		/* biome-ignore lint/complexity/noImportantStyles: Exception documented in AGENTS.md for this global reduced-motion override */
-		animation-duration: 0.01ms !important;
-		/* biome-ignore lint/complexity/noImportantStyles: Exception documented in AGENTS.md for this global reduced-motion override */
-		animation-iteration-count: 1 !important;
-		/* biome-ignore lint/complexity/noImportantStyles: Exception documented in AGENTS.md for this global reduced-motion override */
-		transition-duration: 0.01ms !important;
-		/* biome-ignore lint/complexity/noImportantStyles: Exception documented in AGENTS.md for this global reduced-motion override */
-		scroll-behavior: auto !important;
-	}
-}
-
-@theme inline {
-	--font-heading: var(--font-mono);
-	--font-mono: var(--font-mono);
-	--color-sidebar-ring: var(--sidebar-ring);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar: var(--sidebar);
-	--color-chart-5: var(--chart-5);
-	--color-chart-4: var(--chart-4);
-	--color-chart-3: var(--chart-3);
-	--color-chart-2: var(--chart-2);
-	--color-chart-1: var(--chart-1);
-	--color-ring: var(--ring);
-	--color-input: var(--input);
-	--color-border: var(--border);
-	--color-destructive: var(--destructive);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-accent: var(--accent);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-muted: var(--muted);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-secondary: var(--secondary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-primary: var(--primary);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-popover: var(--popover);
-	--color-card-foreground: var(--card-foreground);
-	--color-card: var(--card);
-	--color-foreground: var(--foreground);
-	--color-background: var(--background);
-	--radius-sm: calc(var(--radius) * 0.6);
-	--radius-md: calc(var(--radius) * 0.8);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) * 1.4);
-	--radius-2xl: calc(var(--radius) * 1.8);
-	--radius-3xl: calc(var(--radius) * 2.2);
-	--radius-4xl: calc(var(--radius) * 2.6);
-}
-
-:root {
-	--background: #f6f8fb;
-	--app-background-image: none;
-	--app-background-blend-mode: normal;
-	--foreground: #10233f;
-	--card: #ffffff;
-	--card-foreground: #10233f;
-	--popover: #ffffff;
-	--popover-foreground: #10233f;
-	--primary: #003366;
-	--primary-foreground: #f5f9ff;
-	--secondary: #eef4fa;
-	--secondary-foreground: #10233f;
-	--muted: #eef4fa;
-	--muted-foreground: #526277;
-	--accent: #e6f6fb;
-	--accent-foreground: #003366;
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: #d9e2ec;
-	--input: #d9e2ec;
-	--ring: #20c4e8;
-	--chart-1: #003366;
-	--chart-2: #20c4e8;
-	--chart-3: #6ee7b7;
-	--chart-4: #526277;
-	--chart-5: #d9e2ec;
-	--radius: 0.625rem;
-	--sidebar: #ffffff;
-	--sidebar-foreground: #526277;
-	--sidebar-primary: #003366;
-	--sidebar-primary-foreground: #f5f9ff;
-	--sidebar-accent: #eef4fa;
-	--sidebar-accent-foreground: #003366;
-	--sidebar-border: #d9e2ec;
-	--sidebar-ring: #20c4e8;
-}
-
-.dark {
-	--background: #07162d;
-	--app-background-image:
-		linear-gradient(45deg, #1a1a1a 0%, #003366 100%),
-		repeating-linear-gradient(
-			45deg,
-			rgba(32, 196, 232, 0.1) 0px,
-			rgba(32, 196, 232, 0.1) 20px,
-			rgba(110, 231, 183, 0.08) 20px,
-			rgba(110, 231, 183, 0.08) 40px
-		),
-		radial-gradient(
-			circle at 50% 50%,
-			rgba(32, 196, 232, 0.22) 0%,
-			rgba(76, 201, 240, 0.06) 100%
-		);
-	--app-background-blend-mode: normal, overlay, overlay;
-	--foreground: #f5f9ff;
-	--card: #0e223f;
-	--card-foreground: #f5f9ff;
-	--popover: #0e223f;
-	--popover-foreground: #f5f9ff;
-	--primary: #003366;
-	--primary-foreground: #f5f9ff;
-	--secondary: #153257;
-	--secondary-foreground: #f5f9ff;
-	--muted: #102844;
-	--muted-foreground: #b6c6d8;
-	--accent: #153257;
-	--accent-foreground: #f5f9ff;
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: #24486e;
-	--input: #24486e;
-	--ring: #20c4e8;
-	--chart-1: #20c4e8;
-	--chart-2: #003366;
-	--chart-3: #6ee7b7;
-	--chart-4: #b6c6d8;
-	--chart-5: #24486e;
-	--sidebar: #0a1c36;
-	--sidebar-foreground: #b6c6d8;
-	--sidebar-primary: #20c4e8;
-	--sidebar-primary-foreground: #07162d;
-	--sidebar-accent: #153257;
-	--sidebar-accent-foreground: #f5f9ff;
-	--sidebar-border: #24486e;
-	--sidebar-ring: #20c4e8;
-}
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
 	}
+
 	body {
 		@apply bg-background text-foreground;
-		background-image: var(--app-background-image);
-		background-blend-mode: var(--app-background-blend-mode);
-		background-repeat: no-repeat;
-		background-size: cover;
-		background-attachment: fixed;
 	}
-	html {
-		@apply font-mono;
+
+	code,
+	pre,
+	kbd {
+		font-family: "Cascadia Code", monospace;
+		font-variant-ligatures: contextual;
 	}
 }

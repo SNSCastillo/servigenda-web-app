@@ -17,11 +17,14 @@ const intlMiddleware = createIntlMiddleware(routing);
 // 1. Especificar rutas protegidas y públicas
 const protectedRoutes = [
 	"/home",
-	"/sales",
 	"/appointments",
 	"/clients",
+	"/sales",
+	"/inventory",
+	"/providers",
 	"/services",
 	"/settings",
+	"/users",
 ];
 
 const publicRoutes = ["/"];
