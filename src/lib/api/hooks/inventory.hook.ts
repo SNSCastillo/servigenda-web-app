@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
 	createInventory,
+	getAllInventory,
 	getInventory,
 	getInventoryById,
 	getLowStockInventory,
@@ -78,5 +79,18 @@ export function useInventory(id: string) {
 		data,
 		isLoading,
 		error: error ? "Error al cargar el inventario" : null,
+	};
+}
+
+export function useAllInventory() {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["inventory"],
+		queryFn: () => getAllInventory(),
+	});
+
+	return {
+		data,
+		isLoading,
+		error: error ? "Error al cargar lista de inventario" : null,
 	};
 }

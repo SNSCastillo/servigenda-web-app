@@ -98,7 +98,7 @@ export default function InventoryPage() {
 							placeholder="Buscar producto…"
 							value={search ?? ""}
 							onChange={(e) => handleSearch(e.target.value)}
-							className="pl-7"
+							className="pl-8 rounded-md"
 							aria-label="Buscar productos por nombre"
 						/>
 					</div>
@@ -133,95 +133,98 @@ export default function InventoryPage() {
 			)}
 
 			{/* Table */}
-			<div className="rounded-none border border-border">
+			<div>
 				<Table className="">
-					<TableHeader>
+					<TableHeader className="bg-secondary rounded-b-md">
 						<TableRow>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("productName")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Producto
 									{getSortIcon("productName")}
-								</button>
+								</Button>
 							</TableHead>
-
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("quantity")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Cantidad
 									{getSortIcon("quantity")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("purchasePrice")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Precio de compra
 									{getSortIcon("purchasePrice")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead className="w-65">
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("salePrice")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Precio de venta
 									{getSortIcon("salePrice")}
-								</button>
+								</Button>
 							</TableHead>
-
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("providerName")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Proveedor
 									{getSortIcon("providerName")}
-								</button>
+								</Button>
 							</TableHead>
-
 							<TableHead className="w-65">
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("movementType")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Tipo de movimiento
 									{getSortIcon("movementType")}
-								</button>
+								</Button>
 							</TableHead>
-
 							<TableHead className="w-65">
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("receivedAt")}
 									className="flex font-medium hover:text-foreground"
 								>
 									Registrado el
 									{getSortIcon("receivedAt")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("createdAt")}
 									className="flex font-medium hover:text-foreground"
 								>
 									Creado el
 									{getSortIcon("createdAt")}
-								</button>
+								</Button>
 							</TableHead>
-
 							<TableHead className="text-right">Acciones</TableHead>
 						</TableRow>
 					</TableHeader>
@@ -278,7 +281,7 @@ export default function InventoryPage() {
 										<Link href={`/inventory/${lote.id}/view`}>
 											<Button
 												variant="ghost"
-												size="icon-sm"
+												size="icon"
 												aria-label={`Ver inventario ${lote.id}`}
 											>
 												<FiEye />
@@ -287,7 +290,7 @@ export default function InventoryPage() {
 										<Link href={`/inventory/${lote.id}/edit`}>
 											<Button
 												variant="ghost"
-												size="icon-sm"
+												size="icon"
 												aria-label={`Editar lote ${lote.id}`}
 											>
 												<FiEdit2 />

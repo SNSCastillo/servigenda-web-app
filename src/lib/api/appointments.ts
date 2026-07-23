@@ -55,6 +55,11 @@ export interface CreateAppointmentPayload {
 	clientId?: string;
 }
 
+export interface Earnings {
+	month: string;
+	earnings: number;
+}
+
 export type UpdateAppointmentPayload = Partial<CreateAppointmentPayload>;
 
 interface AppointmentCompleted {
@@ -79,6 +84,11 @@ export async function getAppointmentCompletedWeek(): Promise<
 	const { data } = await api.get<AppointmentCompleted[]>(
 		"/appointments/completed-week",
 	);
+	return data;
+}
+
+export async function getEarningsForYear(): Promise<Earnings[]> {
+	const { data } = await api.get<Earnings[]>("/appointments/year-earnings");
 	return data;
 }
 
