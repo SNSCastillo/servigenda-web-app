@@ -104,6 +104,7 @@ export function ProductForm({
 					value={name}
 					onChange={(e) => setName(e.target.value)}
 					required
+					className="rounded-md"
 				/>
 			</div>
 
@@ -117,6 +118,7 @@ export function ProductForm({
 					type="text"
 					value={description}
 					onChange={(e) => setDescription(e.target.value)}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -130,6 +132,7 @@ export function ProductForm({
 					type="number"
 					value={lastPurchasePrice}
 					onChange={(e) => setLastPurchasePrice(Number(e.target.value))}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -143,6 +146,7 @@ export function ProductForm({
 					type="number"
 					value={lastSalePrice}
 					onChange={(e) => setLastSalePrice(Number(e.target.value))}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -156,6 +160,7 @@ export function ProductForm({
 					type="number"
 					value={stock}
 					onChange={(e) => setStock(Number(e.target.value))}
+					className="rounded-md"
 				/>
 			</div>
 

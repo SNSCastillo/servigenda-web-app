@@ -115,6 +115,7 @@ export default function ServiceForm({
 					required
 					readOnly={isView}
 					disabled={isView}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -129,6 +130,7 @@ export default function ServiceForm({
 					onChange={isView ? undefined : (e) => setDescription(e.target.value)}
 					readOnly={isView}
 					disabled={isView}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -151,6 +153,7 @@ export default function ServiceForm({
 					}
 					readOnly={isView}
 					disabled={isView}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -202,7 +205,6 @@ export default function ServiceForm({
 						type="file"
 						multiple
 						accept="image/*"
-						className="hidden"
 						disabled={isView}
 						onChange={(e) => {
 							const files = Array.from(e.target.files ?? []);
@@ -215,6 +217,7 @@ export default function ServiceForm({
 
 							setImages((prev) => [...prev, ...newImages]);
 						}}
+						className="hidden rounded-md"
 					/>
 				</div>
 			</div>

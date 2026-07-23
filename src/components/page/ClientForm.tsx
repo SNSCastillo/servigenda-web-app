@@ -95,6 +95,7 @@ export default function ClientForm({
 					required
 					readOnly={isView}
 					disabled={isPending || isView}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -110,6 +111,7 @@ export default function ClientForm({
 					onChange={isView ? undefined : (e) => setTelephone(e.target.value)}
 					readOnly={isView}
 					disabled={isPending || isView}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -125,6 +127,7 @@ export default function ClientForm({
 					onChange={isView ? undefined : (e) => setEmail(e.target.value)}
 					readOnly={isView}
 					disabled={isPending || isView}
+					className="rounded-md"
 				/>
 			</div>
 

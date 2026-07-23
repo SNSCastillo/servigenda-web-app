@@ -156,6 +156,7 @@ export default function AppointmentForm({
 					disabled={isPending || isView}
 					aria-required="true"
 					readOnly={isView}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -170,6 +171,7 @@ export default function AppointmentForm({
 						value={STATUS_OPTIONS.find((o) => o.value === status)?.label ?? ""}
 						readOnly
 						disabled
+						className="rounded-md"
 					/>
 				) : (
 					<Select
@@ -177,13 +179,13 @@ export default function AppointmentForm({
 						onValueChange={(v) => setStatus(v as AppointmentStatus)}
 						disabled={isPending}
 					>
-						<SelectTrigger className="w-full">
+						<SelectTrigger className="w-full rounded-md">
 							<SelectValue>
 								{STATUS_OPTIONS.find((o) => o.value === status)?.label ??
 									"Seleccionar estado"}
 							</SelectValue>
 						</SelectTrigger>
-						<SelectContent>
+						<SelectContent className="rounded-md">
 							<SelectGroup>
 								<SelectLabel>Estado</SelectLabel>
 								{STATUS_OPTIONS.map((opt) => (
@@ -212,6 +214,7 @@ export default function AppointmentForm({
 						}
 						readOnly
 						disabled
+						className="rounded-md"
 					/>
 				) : (
 					<Select
@@ -219,7 +222,7 @@ export default function AppointmentForm({
 						onValueChange={(v) => setClientId(v ?? "")}
 						disabled={isPending || clientsLoading}
 					>
-						<SelectTrigger className="w-full">
+						<SelectTrigger className="w-full rounded-md">
 							<SelectValue placeholder="Seleccionar cliente">
 								{clientId
 									? (allClients.find((c) => c.id === clientId)?.name ??
@@ -227,7 +230,7 @@ export default function AppointmentForm({
 									: "Seleccionar cliente"}
 							</SelectValue>
 						</SelectTrigger>
-						<SelectContent>
+						<SelectContent className="rounded-md">
 							<SelectGroup>
 								<SelectLabel>Clientes</SelectLabel>
 								{clientsLoading ? (

@@ -93,7 +93,7 @@ export default function ClientsPage() {
 							placeholder="Buscar clientes …"
 							value={search ?? ""}
 							onChange={(e) => handleSearch(e.target.value)}
-							className="pl-7"
+							className="pl-8 rounded-md"
 							aria-label="Buscar clientes por nombre"
 						/>
 					</div>
@@ -114,49 +114,53 @@ export default function ClientsPage() {
 			)}
 
 			{/* Table */}
-			<div className="rounded-none border border-border">
+			<div>
 				<Table>
-					<TableHeader>
+					<TableHeader className="bg-secondary rounded-b-md">
 						<TableRow>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("name")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Nombre
 									{getSortIcon("name")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("email")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Correo electrónico
 									{getSortIcon("email")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead className="text-right">
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("telephone")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Teléfono
 									{getSortIcon("telephone")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead className="w-65">
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("createdAt")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Creado el
 									{getSortIcon("createdAt")}
-								</button>
+								</Button>
 							</TableHead>
 
 							<TableHead className="text-right">Acciones</TableHead>
@@ -201,7 +205,7 @@ export default function ClientsPage() {
 										<Link href={`/clients/${client.id}/view`}>
 											<Button
 												variant="ghost"
-												size="icon-sm"
+												size="icon"
 												aria-label={`Ver cliente ${client.id}`}
 											>
 												<FiEye />
@@ -210,15 +214,15 @@ export default function ClientsPage() {
 										<Link href={`/clients/${client.id}/edit`}>
 											<Button
 												variant="ghost"
-												size="icon-sm"
+												size="icon"
 												aria-label={`Editar cliente ${client.id}`}
 											>
 												<FiEdit2 />
 											</Button>
 										</Link>
 										<Button
-											variant="ghost"
-											size="icon-sm"
+											variant="destructive"
+											size="icon"
 											aria-label={`Eliminar cliente ${client.id}`}
 											onClick={() => handleDelete(client.id)}
 											disabled={deleteMutation.isPending}

@@ -5,7 +5,9 @@ import { HiUserGroup } from "react-icons/hi";
 import { HiCalendarDays } from "react-icons/hi2";
 import { MdOutlineInventory } from "react-icons/md";
 import { PiEmpty } from "react-icons/pi";
-import AreaChartExample from "@/components/layout/AreaChat";
+import AreaChartExample from "@/components/graph/AreaChat";
+import EarningsChart from "@/components/graph/EarningsChart";
+import PieChartDefault from "@/components/graph/PieChart";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,9 +23,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
 	useAppointmentCompletedWeek,
 	useAppointments,
+	useEarningsForYear,
 } from "@/lib/api/hooks/appointments.hook";
 import { useClients } from "@/lib/api/hooks/clients.hook";
 import {
+	useAllInventory,
 	useInventories,
 	useLowStockInventories,
 } from "@/lib/api/hooks/inventory.hook";
@@ -55,17 +59,45 @@ export default function HomePage() {
 	const { data: lowInventory, isLoading: isLoadingLowInventory } =
 		useLowStockInventories(threshold);
 
-	console.log("Lo que trae para la gráfica", appointmentsCompleted);
+	const { data: allInventory, isLoading: isLoaginglInventory } =
+		useAllInventory();
+
+	const { data: earningsForYear, isLoading: isLoadingEarningsForYear } =
+		useEarningsForYear();
+
+	const chartData = (allInventory ?? []).reduce(
+		(acc, movement) => {
+			if (movement.movementType === "ENTRY") {
+				acc[0].value += movement.quantity;
+			} else {
+				acc[1].value += movement.quantity;
+			}
+
+			return acc;
+		},
+		[
+			{
+				name: "Entradas",
+				value: 0,
+				fill: "#22c55e",
+			},
+			{
+				name: "Salidas",
+				value: 0,
+				fill: "#ef4444",
+			},
+		],
+	);
 
 	return (
 		<div className="flex flex-col gap-4 p-4">
 			{/*Header*/}
 
-			<div className="flex items-end justify-between gap-3">Dashboard</div>
+			{/* <div className="flex items-end justify-between gap-3">Dashboard</div> */}
 			{/*Content*/}
-			<div className="rounded-none border border-border">
+			<div className="mb-4">
 				<div className="grid grid-cols-4 gap-2">
-					<Card>
+					<Card className="rounded-md justify-between">
 						{isLoadingAppointments ? (
 							<div className="p-4">
 								<Skeleton className="h-4 w-full mb-2" />
@@ -76,7 +108,7 @@ export default function HomePage() {
 							<Fragment>
 								<CardHeader>
 									<CardAction>
-										<Badge variant="secondary">
+										<Badge variant="secondary" className="rounded-full">
 											<HiCalendarDays />
 										</Badge>
 									</CardAction>
@@ -94,7 +126,7 @@ export default function HomePage() {
 							</Fragment>
 						)}
 					</Card>
-					<Card>
+					<Card className="rounded-md justify-between">
 						{isLoadingClients ? (
 							<div className="p-4">
 								<Skeleton className="h-4 w-full mb-2" />
@@ -105,7 +137,7 @@ export default function HomePage() {
 							<Fragment>
 								<CardHeader>
 									<CardAction>
-										<Badge variant="secondary">
+										<Badge variant="secondary" className="rounded-full">
 											<HiUserGroup />
 										</Badge>
 									</CardAction>
@@ -123,7 +155,7 @@ export default function HomePage() {
 							</Fragment>
 						)}
 					</Card>
-					<Card>
+					<Card className="rounded-md justify-between">
 						{isLoadingInventory ? (
 							<div className="p-4">
 								<Skeleton className="h-4 w-full mb-2" />
@@ -134,7 +166,7 @@ export default function HomePage() {
 							<Fragment>
 								<CardHeader>
 									<CardAction>
-										<Badge variant="secondary">
+										<Badge variant="secondary" className="rounded-full">
 											<MdOutlineInventory />
 										</Badge>
 									</CardAction>
@@ -152,7 +184,7 @@ export default function HomePage() {
 							</Fragment>
 						)}
 					</Card>
-					<Card>
+					<Card className="rounded-md justify-between">
 						{isLoadingLowInventory ? (
 							<div className="p-4">
 								<Skeleton className="h-4 w-full mb-2" />
@@ -163,7 +195,7 @@ export default function HomePage() {
 							<Fragment>
 								<CardHeader>
 									<CardAction>
-										<Badge variant="secondary">
+										<Badge variant="secondary" className="rounded-full">
 											<PiEmpty />
 										</Badge>
 									</CardAction>
@@ -190,9 +222,14 @@ export default function HomePage() {
 				</div>
 			</div>
 			<Separator className="my-4" />
-			{!isLoadingAppointmentsCompleted && (
-				<AreaChartExample data={appointmentsCompleted} />
-			)}
+			<div className="flex justify-between items-center">
+				{!isLoadingAppointmentsCompleted && (
+					<AreaChartExample data={appointmentsCompleted} />
+				)}
+				{!isLoaginglInventory && <PieChartDefault data={chartData} />}
+			</div>
+			<Separator className="my-4" />
+			{!isLoadingEarningsForYear && <EarningsChart data={earningsForYear} />}
 		</div>
 	);
 }

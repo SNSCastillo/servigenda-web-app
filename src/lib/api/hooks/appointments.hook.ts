@@ -8,6 +8,7 @@ import {
 	getAppointment,
 	getAppointmentCompletedWeek,
 	getAppointments,
+	getEarningsForYear,
 	updateAppointment,
 } from "../appointments";
 
@@ -27,12 +28,29 @@ export function useCreateAppointment() {
 // --- useAppointmentsCompletedWeek --------------------------------------------
 export function useAppointmentCompletedWeek() {
 	const { data, isLoading, error } = useQuery({
-		queryKey: ["appointments"],
+		queryKey: ["/appointments/completed-week"],
 		queryFn: () => getAppointmentCompletedWeek(),
 	});
 
 	if (error) {
 		console.error("useAppointmentCompletedWeek error:", error);
+	}
+
+	return {
+		data: data ?? [],
+		isLoading,
+		error: error ? "Error al cargar las datos" : null,
+	};
+}
+
+export function useEarningsForYear() {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["/appointments/year-earnings"],
+		queryFn: () => getEarningsForYear(),
+	});
+
+	if (error) {
+		console.error("year-earnings error:", error);
 	}
 
 	return {

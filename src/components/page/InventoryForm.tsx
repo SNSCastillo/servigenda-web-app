@@ -167,6 +167,7 @@ export default function InventoryForm({
 						}
 						readOnly
 						disabled
+						className="rounded-md"
 					/>
 				) : (
 					<Select
@@ -174,7 +175,7 @@ export default function InventoryForm({
 						onValueChange={(v) => setProductId(v ?? "")}
 						disabled={isPending || productsLoading || mode === "edit"}
 					>
-						<SelectTrigger className="w-full">
+						<SelectTrigger className="w-full rounded-md">
 							<SelectValue placeholder="Seleccionar producto">
 								{productId
 									? (allProducts.find((p) => p.id === productId)?.name ??
@@ -182,7 +183,7 @@ export default function InventoryForm({
 									: "Seleccionar producto"}
 							</SelectValue>
 						</SelectTrigger>
-						<SelectContent>
+						<SelectContent className="rounded-md">
 							<SelectGroup>
 								<SelectLabel>Productos</SelectLabel>
 								{productsLoading ? (
@@ -221,6 +222,7 @@ export default function InventoryForm({
 						}
 						readOnly
 						disabled
+						className="rounded-md"
 					/>
 				) : (
 					<Select
@@ -228,7 +230,7 @@ export default function InventoryForm({
 						onValueChange={(v) => setProviderId(v ?? "")}
 						disabled={isPending || providersLoading || mode === "edit"}
 					>
-						<SelectTrigger className="w-full">
+						<SelectTrigger className="w-full rounded-md">
 							<SelectValue placeholder="Seleccionar proveedor">
 								{providerId
 									? (allProviders.find((p) => p.id === providerId)?.name ??
@@ -236,7 +238,7 @@ export default function InventoryForm({
 									: "Seleccionar proveedor"}
 							</SelectValue>
 						</SelectTrigger>
-						<SelectContent>
+						<SelectContent className="rounded-md">
 							<SelectGroup>
 								<SelectLabel>Proveedores</SelectLabel>
 								{providersLoading ? (
@@ -276,6 +278,7 @@ export default function InventoryForm({
 						}
 						readOnly
 						disabled
+						className="rounded-md"
 					/>
 				) : (
 					<Select
@@ -285,7 +288,7 @@ export default function InventoryForm({
 						}
 						disabled={isPending || mode === "edit"}
 					>
-						<SelectTrigger className="w-full">
+						<SelectTrigger className="w-full rounded-md">
 							<SelectValue placeholder="Seleccionar tipo de movimiento">
 								{movementType
 									? (allMovementTypes.find((m) => m.id === movementType)
@@ -293,7 +296,7 @@ export default function InventoryForm({
 									: "Seleccionar tipo de movimiento"}
 							</SelectValue>
 						</SelectTrigger>
-						<SelectContent>
+						<SelectContent className="rounded-md">
 							<SelectGroup>
 								<SelectLabel>Tipos de movimiento</SelectLabel>
 								{(allMovementTypes || []).map((m) => (
@@ -322,6 +325,7 @@ export default function InventoryForm({
 					}
 					readOnly={isView}
 					disabled={isPending || isView}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -341,6 +345,7 @@ export default function InventoryForm({
 					}
 					readOnly={isView}
 					disabled={isPending || isView}
+					className="rounded-md"
 				/>
 			</div>
 
@@ -358,6 +363,7 @@ export default function InventoryForm({
 					onChange={isView ? undefined : (e) => setSalePrice(e.target.value)}
 					readOnly={isView}
 					disabled={isPending || isView}
+					className="rounded-md"
 				/>
 			</div>
 
