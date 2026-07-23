@@ -61,6 +61,7 @@ const AreaChartExample = ({
 			responsive
 			data={normalizedData}
 			margin={{ top: 10, right: 0, left: 0, bottom: 0 }}
+			title="Citas confirmadas en la semana actual"
 		>
 			<CartesianGrid strokeDasharray="3 3" />
 

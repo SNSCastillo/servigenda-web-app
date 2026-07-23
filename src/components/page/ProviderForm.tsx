@@ -87,6 +87,7 @@ export function ProviderForm({
 					value={name}
 					onChange={(e) => setName(e.target.value)}
 					required
+					className="rounded-md"
 				/>
 			</div>
 
@@ -100,6 +101,7 @@ export function ProviderForm({
 					type="text"
 					value={description}
 					onChange={(e) => setDescription(e.target.value)}
+					className="rounded-md"
 				/>
 			</div>
 

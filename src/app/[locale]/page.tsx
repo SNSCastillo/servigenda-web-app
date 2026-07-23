@@ -5,6 +5,7 @@ import { useState } from "react";
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import Dismissing from "@/components/ui/alerts/dismissing";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Loading } from "@/components/ui/loading";
 import { Text } from "@/components/ui/text";
 import { ALERT_TYPES } from "@/constant/constant";
@@ -78,7 +79,7 @@ export default function Home() {
 			<main className="w-full max-w-6xl mx-auto">
 				<div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 					{/* Left Section - Welcome Message */}
-					<section className="space-y-6 text-center lg:text-left order-2 lg:order-1">
+					<section className="space-y-6 text-center lg:text-left order-1 lg:order-1">
 						<div className="space-y-4">
 							<Text
 								textVariant="heading.h1"
@@ -97,7 +98,7 @@ export default function Home() {
 					</section>
 
 					{/* Right Section - Login Form Card */}
-					<section className="order-1 lg:order-2">
+					<section className="order-2 lg:order-2">
 						<div className="rounded-2xl shadow-2xl p-8 lg:p-10 border border-border">
 							<div className="space-y-6">
 								{/* Form Header */}
@@ -125,11 +126,11 @@ export default function Home() {
 											<div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
 												<FaEnvelope className="w-5 h-5" />
 											</div>
-											<input
+											<Input
 												id="email"
 												name="email"
 												type="email"
-												className="w-full pl-12 pr-4 py-3 rounded-lg border-border bg-white placeholder-slate-400 focus:border-secondary focus:ring-2 focus:ring-secondary focus:ring-opacity-20 outline-none transition-all duration-200"
+												className="w-full pl-12 pr-4 py-6 text-white rounded-md border-border focus:border-secondary focus:ring-2 focus:ring-secondary transition-all duration-200"
 												required
 												placeholder={tLogin("emailPlaceholder")}
 												disabled={loading}
@@ -149,11 +150,11 @@ export default function Home() {
 											<div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
 												<FaLock className="w-5 h-5" />
 											</div>
-											<input
+											<Input
 												id="password"
 												name="password"
 												type="password"
-												className="w-full pl-12 pr-4 py-3 rounded-lg border-border bg-white placeholder-slate-400 focus:border-secondary focus:ring-2 focus:ring-secondary focus:ring-opacity-20 outline-none transition-all duration-200"
+												className="w-full pl-12 pr-4 py-6 text-white rounded-md border-border placeholder-slate-400 focus:border-secondary focus:ring-2 focus:ring-secondary focus:ring-opacity-20 transition-all duration-200"
 												required
 												placeholder={tLogin("passwordPlaceholder")}
 												disabled={loading}

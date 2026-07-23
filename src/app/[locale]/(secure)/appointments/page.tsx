@@ -46,11 +46,11 @@ const STATUS_LABEL: Record<AppointmentStatus, string> = {
 
 const STATUS_VARIANT: Record<
 	AppointmentStatus,
-	"default" | "secondary" | "outline" | "destructive"
+	"default" | "secondary" | "green" | "destructive"
 > = {
 	pending: "secondary",
 	confirmed: "default",
-	completed: "outline",
+	completed: "green",
 	cancelled: "destructive",
 };
 
@@ -120,7 +120,7 @@ export default function AppointmentsPage() {
 							placeholder="Buscar por servicio…"
 							value={search ?? ""}
 							onChange={(e) => handleSearch(e.target.value)}
-							className="pl-8"
+							className="pl-8 rounded-md"
 							aria-label="Buscar citas"
 						/>
 					</div>
@@ -141,41 +141,44 @@ export default function AppointmentsPage() {
 			)}
 
 			{/* Table */}
-			<div className="rounded-none border border-border">
+			<div>
 				<Table>
-					<TableHeader>
+					<TableHeader className="bg-secondary rounded-b-md">
 						<TableRow>
 							<TableHead>Servicio</TableHead>
 							<TableHead>Cliente</TableHead>
 							<TableHead className="w-65">
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("appointmentDate")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Fecha de cita
 									{getSortIcon("appointmentDate")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("createdAt")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Creado el
 									{getSortIcon("createdAt")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("status")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Estado
 									{getSortIcon("status")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead className="text-right">Acciones</TableHead>
 						</TableRow>
@@ -206,13 +209,13 @@ export default function AppointmentsPage() {
 						) : (
 							(data || []).map((appt) => (
 								<TableRow key={appt.id}>
-									<TableCell className="text-muted-foreground text-sm">
+									<TableCell className="text-muted-foreground">
 										{(appt.services || []).map((s) => s.name).join(", ") || "-"}
 									</TableCell>
-									<TableCell className="text-muted-foreground text-sm">
+									<TableCell className="text-muted-foreground">
 										{appt?.client?.id ? (
 											<Link
-												className="text-blue-950"
+												className="text-primary"
 												href={`/clients/${appt?.client?.id}/edit`}
 											>
 												{appt?.client?.name || "-"}
@@ -241,7 +244,7 @@ export default function AppointmentsPage() {
 										<Link href={`/appointments/${appt.id}/view`}>
 											<Button
 												variant="ghost"
-												size="icon-sm"
+												size="icon"
 												aria-label={`Ver cita ${appt.id}`}
 											>
 												<FiEye />
@@ -250,15 +253,15 @@ export default function AppointmentsPage() {
 										<Link href={`/appointments/${appt.id}/edit`}>
 											<Button
 												variant="ghost"
-												size="icon-sm"
+												size="icon"
 												aria-label={`Editar cita ${appt.id}`}
 											>
 												<FiEdit2 />
 											</Button>
 										</Link>
 										<Button
-											variant="ghost"
-											size="icon-sm"
+											variant="destructive"
+											size="icon"
 											aria-label={`Eliminar cita ${appt.id}`}
 											onClick={() => handleDelete(appt.id)}
 											disabled={deleteMutation.isPending}

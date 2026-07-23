@@ -94,7 +94,7 @@ export default function ServicesPage() {
 							placeholder="Buscar por servicio…"
 							value={search ?? ""}
 							onChange={(e) => handleSearch(e.target.value)}
-							className="pl-7"
+							className="pl-8 rounded-md"
 							aria-label="Buscar servicios por nombre"
 						/>
 					</div>
@@ -115,49 +115,53 @@ export default function ServicesPage() {
 			)}
 
 			{/* Table */}
-			<div className="rounded-none border border-border">
+			<div>
 				<Table>
-					<TableHeader>
+					<TableHeader className="bg-secondary rounded-b-md">
 						<TableRow>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("name")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Nombre
 									{getSortIcon("name")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("description")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Descripción
 									{getSortIcon("description")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead>
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("price")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Precio
 									{getSortIcon("price")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead className="w-65">
-								<button
+								<Button
 									type="button"
+									variant="naked"
 									onClick={() => handleSort("createdAt")}
 									className="flex items-center font-medium hover:text-foreground"
 								>
 									Creado el
 									{getSortIcon("createdAt")}
-								</button>
+								</Button>
 							</TableHead>
 							<TableHead className="w-65">Imagen</TableHead>
 							<TableHead className="text-right">Acciones</TableHead>
@@ -227,7 +231,7 @@ export default function ServicesPage() {
 										<Link href={`/services/${service.id}/view`}>
 											<Button
 												variant="ghost"
-												size="icon-sm"
+												size="icon"
 												aria-label={`Ver servicio ${service.id}`}
 											>
 												<FiEye />
@@ -236,15 +240,15 @@ export default function ServicesPage() {
 										<Link href={`/services/${service.id}/edit`}>
 											<Button
 												variant="ghost"
-												size="icon-sm"
+												size="icon"
 												aria-label={`Editar servicio ${service.id}`}
 											>
 												<FiEdit2 />
 											</Button>
 										</Link>
 										<Button
-											variant="ghost"
-											size="icon-sm"
+											variant="destructive"
+											size="icon"
 											aria-label={`Eliminar servicio ${service.id}`}
 											onClick={() => handleDelete(service.id)}
 											disabled={deleteMutation.isPending}
