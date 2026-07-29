@@ -52,7 +52,7 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 						>
 							{user?.avatarUrl ? (
 								<Image
-									src={user?.avatarUrl || "/img/logo.png"}
+									src={user?.avatarUrl}
 									alt={user?.email || "User Avatar"}
 									width={30}
 									height={30}

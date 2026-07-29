@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useThemeStore } from "@/lib/stores/theme.store";
+import { useThemeStore } from "@/lib/stores/utils/theme.store";
 import { cn } from "@/lib/utils";
 
 interface ThemeToggleProps {

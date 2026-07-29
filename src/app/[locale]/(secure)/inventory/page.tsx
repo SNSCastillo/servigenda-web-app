@@ -259,7 +259,7 @@ export default function InventoryPage() {
 									<TableCell>{lote.purchasePrice || "-"}</TableCell>
 									<TableCell>{lote.salePrice || "-"}</TableCell>
 									<TableCell>{lote?.provider?.name || "-"}</TableCell>
-									<TableCell className="">
+									<TableCell>
 										<Badge variant={MOVEMENT_TYPE_VARIANT[lote.movementType]}>
 											{MOVEMENT_TYPE_LABEL[lote.movementType]}
 										</Badge>

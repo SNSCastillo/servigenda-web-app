@@ -13,7 +13,7 @@ export default function AuthProvider({
 	const { setUser, setRoles, setIsLoading } = useUserStore();
 
 	const { data, isPending } = useQuery({
-		queryKey: ["auth-status"],
+		queryKey: ["status"],
 		queryFn: getAuthStatus,
 		staleTime: 30_000,
 	});

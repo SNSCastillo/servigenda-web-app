@@ -4,7 +4,9 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import "./globals.css";
+import NotificationContainer from "@/components/providers/NotificationContainer";
 import QueryProvider from "@/components/providers/QueryProvider";
+import SocketProvider from "@/components/providers/SocketProvider";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 
 type Props = {
@@ -65,7 +67,12 @@ export default async function RootLayout({ children, params }: Props) {
 			<body className="font-base">
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<QueryProvider>
-						<ThemeProvider>{children}</ThemeProvider>
+						<ThemeProvider>
+							<SocketProvider>
+								<NotificationContainer />
+								{children}
+							</SocketProvider>
+						</ThemeProvider>
 					</QueryProvider>
 				</NextIntlClientProvider>
 			</body>
