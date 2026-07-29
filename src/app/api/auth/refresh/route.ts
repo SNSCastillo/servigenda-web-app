@@ -1,5 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 
+/**
+ * @deprecated
+ */
 export async function POST(request: NextRequest) {
 	const { refresh_token } = await request.json();
 
@@ -8,7 +11,6 @@ export async function POST(request: NextRequest) {
 	}
 
 	try {
-		// Solicitar nuevo access token al backend
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/refresh`,
 			{

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useThemeStore } from "@/lib/stores/theme.store";
+import { useThemeStore } from "@/lib/stores/utils/theme.store";
 
 export default function ThemeProvider({
 	children,

@@ -52,56 +52,70 @@ export async function loginAction(formData: FormData) {
 		};
 	}
 
-	const response = await axios.post(
-		`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/login`,
-		{
-			userName: email,
-			password,
-		},
-		{
-			headers: {
-				"Content-Type": "application/json",
+	try {
+		const response = await axios.post(
+			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/login`,
+			{
+				userName: email,
+				password,
 			},
-		},
-	);
+			{
+				headers: {
+					"Content-Type": "application/json",
+				},
+			},
+		);
 
-	if (response.status !== 201) {
+		if (response.status !== 201) {
+			return {
+				success: false,
+				error: response.data?.error || "Invalid credentials",
+			};
+		}
+
+		const data = response.data;
+		const {
+			access_token,
+			refresh_token,
+			access_expires_at,
+			refresh_expires_at,
+			user,
+		} = data;
+
+		// Guardar tokens en cookies httpOnly (más seguro)
+		const cookieStore = await cookies();
+		cookieStore.set("access_token", access_token, {
+			httpOnly: true,
+			secure: process.env.NODE_ENV === "production",
+			sameSite: "lax",
+			maxAge: access_expires_at, // 15 min
+		});
+
+		cookieStore.set("refresh_token", refresh_token, {
+			httpOnly: true,
+			secure: process.env.NODE_ENV === "production",
+			sameSite: "lax",
+			maxAge: refresh_expires_at, // 7 días
+		});
+
+		cookieStore.set("user", JSON.stringify(user), {
+			httpOnly: true,
+			secure: process.env.NODE_ENV === "production",
+			sameSite: "lax",
+			maxAge: 60 * 60 * 24 * 7, // 7 días
+		});
+
+		return {
+			success: true,
+			data: { user },
+		};
+	} catch (e) {
+		console.error("Error", e);
 		return {
 			success: false,
-			error: response.data?.error || "Invalid credentials",
+			error: "Invalid credentials",
 		};
 	}
-
-	const data = response.data;
-	const { access_token, refresh_token, user } = data;
-
-	// Guardar tokens en cookies httpOnly (más seguro)
-	const cookieStore = await cookies();
-	cookieStore.set("access_token", access_token, {
-		httpOnly: true,
-		secure: process.env.NODE_ENV === "production",
-		sameSite: "lax",
-		maxAge: 60 * 60 * 24 * 7, // 7 días
-	});
-
-	cookieStore.set("refresh_token", refresh_token, {
-		httpOnly: true,
-		secure: process.env.NODE_ENV === "production",
-		sameSite: "lax",
-		maxAge: 60 * 60 * 24 * 30, // 30 días
-	});
-
-	cookieStore.set("user", JSON.stringify(user), {
-		httpOnly: true,
-		secure: process.env.NODE_ENV === "production",
-		sameSite: "lax",
-		maxAge: 60 * 60 * 24 * 30, // 30 días
-	});
-
-	return {
-		success: true,
-		data: { user },
-	};
 }
 
 export async function logoutAction() {
@@ -124,23 +138,24 @@ export async function logoutAction() {
 }
 
 export async function getAuthStatus() {
-	const cookieStore = await cookies();
-	const access_token = cookieStore.get("access_token")?.value;
-	const user = cookieStore.get("user")?.value;
-
-	if (!access_token || !user) {
-		return {
-			isAuth: false,
-			user: null,
-		};
-	}
-
 	try {
+		const cookieStore = await cookies();
+		const access_token = cookieStore.get("access_token")?.value;
+		const user = cookieStore.get("user")?.value;
+
+		if (!access_token || !user) {
+			return {
+				isAuth: false,
+				user: null,
+			};
+		}
+
 		return {
 			isAuth: true,
 			user: JSON.parse(user),
 		};
-	} catch {
+	} catch (error) {
+		console.error("Error al obtener el estado de autenticación:", error);
 		return {
 			isAuth: false,
 			user: null,
@@ -150,6 +165,7 @@ export async function getAuthStatus() {
 
 export async function refreshTokenAction() {
 	try {
+		console.debug("Solicitando un access token con el refresh token");
 		const cookieStore = await cookies();
 		const refresh_token = cookieStore.get("refresh_token")?.value;
 
@@ -174,13 +190,13 @@ export async function refreshTokenAction() {
 		}
 
 		const data = response.data;
-		const { access_token } = data;
+		const { access_token, access_expires_at } = data;
 
 		cookieStore.set("access_token", access_token, {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === "production",
 			sameSite: "lax",
-			maxAge: 60 * 60 * 24 * 7, // 7 días
+			maxAge: access_expires_at, // 7 días
 		});
 
 		return {

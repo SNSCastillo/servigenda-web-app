@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-//import { MdOutlineAlternateEmail } from "react-icons/md";
 import { RiLogoutCircleLine } from "react-icons/ri";
 import menuMapping from "@/app/config/menu-maping";
 import {
@@ -67,6 +66,8 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 					alt="BarberApp Logo"
 					width={150}
 					height={20}
+					style={{ width: "auto", height: "auto" }}
+					loading="eager"
 					className="dark:invert"
 				/>
 			</SidebarHeader>
@@ -104,27 +105,6 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				</SidebarMenu>
-				{/* <SidebarMenu>
-					<SidebarMenuItem>
-						<SidebarMenuButton
-							tooltip={user?.email}
-							className="text-sidebar-foreground/75 hover:cursor-pointer"
-						>
-							{user?.avatarUrl ? (
-								<Image
-									src={user?.avatarUrl || "/img/logo.png"}
-									alt={user?.email || "User Avatar"}
-									width={20}
-									height={20}
-									className="rounded-full object-cover"
-								/>
-							) : (
-								<MdOutlineAlternateEmail />
-							)}
-							{user?.email || "Cargando..."}
-						</SidebarMenuButton>
-					</SidebarMenuItem>
-				</SidebarMenu> */}
 			</SidebarFooter>
 		</Sidebar>
 	);

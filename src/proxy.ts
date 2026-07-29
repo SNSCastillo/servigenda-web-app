@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { canAccessRoute } from "@/app/config/menu-maping";
 import { routing } from "./i18n/routing";
+import { getAuthStatus, refreshTokenAction } from "./lib/auth";
 
 /**
  * Next.js Proxy para verificación optimista de autenticación
@@ -57,21 +58,27 @@ function extractPermissionsFromToken(token: string): string[] {
 export async function proxy(request: NextRequest) {
 	const pathname = request.nextUrl.pathname; // Ejemplo: "/appointments"
 
-	// 2. Verificar si la ruta actual es protegida
+	// 1. Verificar si la ruta actual es protegida
 	const isProtectedRoute = protectedRoutes.some((route) =>
 		pathname.includes(route),
 	);
 
-	// 3. Obtener la sesión de la cookie
+	// 2. Obtener la sesión de la cookie
 	const cookieStore = await cookies();
 	const access_token = cookieStore.get("access_token")?.value;
 
-	// 4. Redirigir a / si el usuario no está autenticado en ruta protegida
+	// 3. Redirigir a / si el usuario no está autenticado en ruta protegida
 	if (isProtectedRoute && !access_token) {
 		return NextResponse.redirect(new URL("/", request.url));
 	}
 
 	if (isProtectedRoute && access_token) {
+		// 4. Verificar que el token no esta caducado y si esta caducado se solicita otro con el refresh token
+		const status = await getAuthStatus();
+		if (!status.isAuth) {
+			await refreshTokenAction();
+		}
+		// 5. Si tiene el token activo se verifican los permisos y si tiene acceso a los pathnames
 		const permissions = extractPermissionsFromToken(access_token);
 		const hasRouteAccess = canAccessRoute(pathname, permissions);
 
@@ -80,7 +87,7 @@ export async function proxy(request: NextRequest) {
 		}
 	}
 
-	// 5. Redirigir a /home si el usuario está autenticado en ruta pública
+	// 6. Redirigir a /home si el usuario está autenticado en ruta pública
 	if (
 		publicRoutes.includes(pathname) &&
 		access_token &&

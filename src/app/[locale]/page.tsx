@@ -3,23 +3,21 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { FaEnvelope, FaLock } from "react-icons/fa";
-import Dismissing from "@/components/ui/alerts/dismissing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loading } from "@/components/ui/loading";
 import { Text } from "@/components/ui/text";
 import { ALERT_TYPES } from "@/constant/constant";
-import type { AlertType } from "@/constant/types";
 import { loginAction } from "@/lib/auth";
+import { useNotificationStore } from "@/lib/stores/utils/socket.store";
 
 export default function Home() {
 	const tLogin = useTranslations("loginForm");
 	const tCommon = useTranslations("common");
 	const tLoginPage = useTranslations("login");
 
-	const [alertMessage, setAlertMessage] = useState<string | null>(null);
-	const [alertType, setAlertType] = useState<AlertType>(ALERT_TYPES.SUCCESS);
 	const [loading, setLoading] = useState(false);
+	const { addNotification } = useNotificationStore();
 
 	const submitLoginForm = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -30,20 +28,29 @@ export default function Home() {
 			const result = await loginAction(formData);
 
 			if (!result.success) {
-				setAlertMessage(result?.error);
-				setAlertType(ALERT_TYPES.ERROR);
+				addNotification({
+					id: crypto.randomUUID(),
+					message: result.error,
+					type: ALERT_TYPES.ERROR,
+				});
 				setLoading(false);
 				return;
 			}
 
-			setAlertMessage("Login successful!");
-			setAlertType(ALERT_TYPES.SUCCESS);
+			addNotification({
+				id: crypto.randomUUID(),
+				message: "Login successful!",
+				type: ALERT_TYPES.SUCCESS,
+			});
 
 			window.location.href = "/home";
 		} catch (error) {
 			console.error("An error occurred during login:", error);
-			setAlertMessage("An error occurred. Please try again.");
-			setAlertType(ALERT_TYPES.ERROR);
+			addNotification({
+				id: crypto.randomUUID(),
+				message: "An error occurred. Please try again.",
+				type: ALERT_TYPES.ERROR,
+			});
 			setLoading(false);
 		}
 	};
@@ -68,13 +75,6 @@ export default function Home() {
 				backgroundBlendMode: "normal, overlay, overlay",
 			}}
 		>
-			{/* Alert positioned fixed */}
-			{alertMessage && (
-				<div className="fixed top-4 right-4 z-50 animate-fade-in">
-					<Dismissing text={alertMessage} type={alertType} />
-				</div>
-			)}
-
 			{/* Main Content - Responsive Card */}
 			<main className="w-full max-w-6xl mx-auto">
 				<div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
