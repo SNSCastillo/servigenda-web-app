@@ -150,6 +150,22 @@ export async function getAuthStatus() {
 			};
 		}
 
+		const response = await axios.get(
+			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/status`,
+			{
+				headers: {
+					"Content-Type": "application/json",
+				},
+			},
+		);
+
+		if (response.status !== 2000) {
+			return {
+				isAuth: true,
+				user: JSON.parse(user),
+			};
+		}
+
 		return {
 			isAuth: true,
 			user: JSON.parse(user),
