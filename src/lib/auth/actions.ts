@@ -159,10 +159,10 @@ export async function getAuthStatus() {
 			},
 		);
 
-		if (response.status !== 2000) {
+		if (response.status !== 200) {
 			return {
-				isAuth: true,
-				user: JSON.parse(user),
+				isAuth: false,
+				user: null,
 			};
 		}
 
