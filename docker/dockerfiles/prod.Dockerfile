@@ -1,5 +1,5 @@
 # Etapa 1: Dependencias
-FROM node:24-bookworm-slim AS deps
+FROM node:24-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -9,7 +9,7 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile --ignore-scripts \
     && pnpm rebuild @parcel/watcher @swc/core esbuild
 # Etapa 2: Build
-FROM node:24-bookworm-slim AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 
 RUN corepack enable pnpm
@@ -37,7 +37,7 @@ COPY . .
 RUN NODE_OPTIONS="--max-old-space-size=4096" pnpm build
 
 # Etapa 3: Runtime (aprovecha output: "standalone" de next.config.ts)
-FROM node:24-bookworm-slim AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 
 RUN addgroup --system --gid 1001 nodejs && \

@@ -48,12 +48,14 @@ export default function EarningsChart({
 				/>
 
 				<Tooltip
-					formatter={(value: number) =>
-						new Intl.NumberFormat("es-MX", {
+					formatter={(value) => {
+						if (typeof value !== "number") return value ?? "";
+
+						return new Intl.NumberFormat("es-MX", {
 							style: "currency",
 							currency: "MXN",
-						}).format(value)
-					}
+						}).format(value);
+					}}
 				/>
 
 				<Bar
