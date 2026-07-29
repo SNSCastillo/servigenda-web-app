@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { IoIosCloseCircle } from "react-icons/io";
 import type { AlertType } from "@/constant";
 import { cn } from "@/lib/utils";
 import { Button } from "../button";
 
 interface DismissingProps {
+	notificationKey: string;
 	text: string;
 	type?: AlertType;
+	removeNotification: (id: string) => void;
 }
 
 const bgColors: Record<AlertType, string> = {
@@ -18,20 +21,23 @@ const bgColors: Record<AlertType, string> = {
 	ninguno: "bg-gray-100 text-gray-800",
 };
 
-const Dismissing = ({ text, type = "success" }: DismissingProps) => {
-	const [visible, setVisible] = useState(true);
-
+const Dismissing = ({
+	notificationKey,
+	text,
+	type = "success",
+	removeNotification,
+}: DismissingProps) => {
 	useEffect(() => {
-		if (!visible) return;
-		const timer = setTimeout(() => setVisible(false), 5000);
-		return () => clearTimeout(timer);
-	}, [visible]);
+		const timer = setTimeout(() => {
+			removeNotification(notificationKey);
+		}, 5000);
 
-	if (!visible) return null;
+		return () => clearTimeout(timer);
+	}, [notificationKey, removeNotification]);
 
 	return (
 		<div
-			className={`fixed top-6 right-6 z-50 flex items-center p-4 mb-4 text-sm rounded-md shadow-lg ${bgColors[type]}`}
+			className={`fixed top-6 right-6 z-50 flex items-center p-4 mb-4 text-sm rounded-md shadow-lg animate-slide-up ${bgColors[type]}`}
 			role="alert"
 		>
 			<svg
@@ -57,30 +63,16 @@ const Dismissing = ({ text, type = "success" }: DismissingProps) => {
 			</div>
 			<Button
 				icon_close={true}
+				variant="naked"
+				size="icon"
 				className={cn(
-					"cursor-pointer hover:bg-opacity-30 inline-flex items-center justify-center h-8 w-8",
+					"cursor-pointer hover:bg-opacity-30 inline-flex items-center justify-center",
 					bgColors[type],
 				)}
-				onClick={() => setVisible(false)}
+				onClick={() => removeNotification(notificationKey)}
 			>
 				<span className="sr-only">Close</span>
-				<svg
-					className="w-4 h-4"
-					aria-hidden="true"
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					fill="none"
-					viewBox="0 0 24 24"
-				>
-					<path
-						stroke="currentColor"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						strokeWidth="2"
-						d="M6 18 17.94 6M18 18 6.06 6"
-					/>
-				</svg>
+				<IoIosCloseCircle />
 			</Button>
 		</div>
 	);

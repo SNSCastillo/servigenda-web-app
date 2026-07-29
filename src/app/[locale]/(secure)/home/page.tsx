@@ -223,13 +223,21 @@ export default function HomePage() {
 			</div>
 			<Separator className="my-4" />
 			<div className="flex justify-between items-center">
-				{!isLoadingAppointmentsCompleted && (
-					<AreaChartExample data={appointmentsCompleted} />
-				)}
-				{!isLoaginglInventory && <PieChartDefault data={chartData} />}
+				{!isLoadingAppointmentsCompleted &&
+					appointmentsCompleted.length > 0 && (
+						<AreaChartExample data={appointmentsCompleted} />
+					)}
+				{!isLoaginglInventory &&
+					chartData.length > 0 &&
+					chartData.filter((c) => c.value > 0).length > 0 && (
+						<PieChartDefault data={chartData} />
+					)}
 			</div>
-			<Separator className="my-4" />
-			{!isLoadingEarningsForYear && <EarningsChart data={earningsForYear} />}
+			{!isLoadingEarningsForYear &&
+				earningsForYear.length > 0 &&
+				earningsForYear.filter((e) => e.earnings > 0).length > 0 && (
+					<EarningsChart data={earningsForYear} />
+				)}
 		</div>
 	);
 }
