@@ -83,8 +83,8 @@ export default function InventoryPage() {
 	return (
 		<div className="flex flex-col gap-4 p-4">
 			{/* Toolbar */}
-			<div className="flex items-end justify-between gap-3">
-				<div className="flex gap-2">
+			<div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+				<div className="flex flex-col gap-2 sm:flex-row sm:items-center">
 					<Text textVariant="heading.h3" className="items-center">
 						Inventario
 					</Text>
@@ -103,7 +103,7 @@ export default function InventoryPage() {
 						/>
 					</div>
 				</div>
-				<div className="flex gap-2">
+				<div className="flex flex-wrap gap-2">
 					<Link href="/inventory/provider/create">
 						<Button>
 							<FiPlus data-icon="inline-start" />

@@ -222,7 +222,7 @@ export default function HomePage() {
 				</div>
 			</div>
 			<Separator className="my-4" />
-			<div className="flex justify-between items-center">
+			<div>
 				{!isLoadingAppointmentsCompleted &&
 					appointmentsCompleted.length > 0 && (
 						<AreaChartExample data={appointmentsCompleted} />
