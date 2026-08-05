@@ -36,18 +36,16 @@ export default async function SecureLayout({ children }: Props) {
 			<TooltipProvider>
 				<SidebarProvider>
 					<AppSidebar visibleUrls={visibleMenuUrls} />
-					<SidebarInset className="h-svh flex-col">
+					<SidebarInset className="flex  min-h-screen flex-col">
 						<Header>
 							<SidebarTrigger />
 						</Header>
-						<div className="flex min-h-0 flex-1 flex-col">
-							<div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-								<div className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-									{children}
-								</div>
+						<main className="flex-1 min-w-0 overflow-y-auto">
+							<div className="mx-auto w-full max-w-7xl px-4 py-4">
+								{children}
 							</div>
-							<Footer />
-						</div>
+						</main>
+						<Footer />
 					</SidebarInset>
 				</SidebarProvider>
 			</TooltipProvider>

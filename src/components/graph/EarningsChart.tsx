@@ -7,6 +7,7 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
+import { Text } from "../ui/text";
 
 type EarningsData = {
 	month: string;
@@ -23,48 +24,53 @@ export default function EarningsChart({
 	isAnimationActive = true,
 }: EarningsChartProps) {
 	return (
-		<ResponsiveContainer
-			title="Ganancias durante el año"
-			width="100%"
-			height={350}
-		>
-			<BarChart
-				data={data}
-				margin={{ top: 20, right: 20, left: 20, bottom: 5 }}
+		<div className="bg-secondary rounded-md">
+			<Text textVariant="accent.primary" className="p-4">
+				Ganancias durante el año
+			</Text>
+			<ResponsiveContainer
+				title="Ganancias durante el año"
+				width="100%"
+				height={350}
 			>
-				<CartesianGrid strokeDasharray="3 3" />
+				<BarChart
+					data={data}
+					margin={{ top: 20, right: 20, left: 20, bottom: 5 }}
+				>
+					<CartesianGrid strokeDasharray="3 3" />
 
-				<XAxis
-					dataKey="month"
-					tickFormatter={(value: string) => value.slice(0, 3)}
-				/>
+					<XAxis
+						dataKey="month"
+						tickFormatter={(value: string) => value.slice(0, 3)}
+					/>
 
-				<YAxis
-					tickFormatter={(value) =>
-						new Intl.NumberFormat("es-MX", {
-							notation: "compact",
-						}).format(value)
-					}
-				/>
+					<YAxis
+						tickFormatter={(value) =>
+							new Intl.NumberFormat("es-MX", {
+								notation: "compact",
+							}).format(value)
+						}
+					/>
 
-				<Tooltip
-					formatter={(value) => {
-						if (typeof value !== "number") return value ?? "";
+					<Tooltip
+						formatter={(value) => {
+							if (typeof value !== "number") return value ?? "";
 
-						return new Intl.NumberFormat("es-MX", {
-							style: "currency",
-							currency: "MXN",
-						}).format(value);
-					}}
-				/>
+							return new Intl.NumberFormat("es-MX", {
+								style: "currency",
+								currency: "MXN",
+							}).format(value);
+						}}
+					/>
 
-				<Bar
-					dataKey="earnings"
-					fill="#2563eb"
-					radius={[8, 8, 0, 0]}
-					isAnimationActive={isAnimationActive}
-				/>
-			</BarChart>
-		</ResponsiveContainer>
+					<Bar
+						dataKey="earnings"
+						fill="#2563eb"
+						radius={[8, 8, 0, 0]}
+						isAnimationActive={isAnimationActive}
+					/>
+				</BarChart>
+			</ResponsiveContainer>
+		</div>
 	);
 }

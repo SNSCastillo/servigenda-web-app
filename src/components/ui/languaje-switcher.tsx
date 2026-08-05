@@ -9,51 +9,67 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { Link } from "@/i18n/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 
 type LanguageSwitcherProps = {
 	className?: string;
 };
 
 const languages = [
-	{ code: "es", flag: "🇪🇸" },
-	{ code: "en", flag: "🇺🇸" },
+	{ code: "es", flag: "🇪🇸", label: "Español" },
+	{ code: "en", flag: "🇺🇸", label: "English" },
 ] as const;
-
-const LANGUAGE_SWITCHER_TRIGGER_ID = "language-switcher-trigger";
 
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
 	const locale = useLocale();
-	const current = languages.find((l) => l.code === locale);
+	const router = useRouter();
+	const pathname = usePathname();
+
+	const current =
+		languages.find((lang) => lang.code === locale) ?? languages[0];
+
+	const handleLocaleChange = (value: string | null) => {
+		if (!value) return;
+
+		router.replace(pathname, {
+			locale: value as "es" | "en",
+		});
+	};
 
 	return (
-		<Select value={locale} onValueChange={() => {}}>
+		<Select value={locale} onValueChange={handleLocaleChange}>
 			<SelectTrigger
-				id={LANGUAGE_SWITCHER_TRIGGER_ID}
-				className={className}
 				aria-label="Cambiar idioma"
+				className={`
+          h-10 w-full justify-start gap-2 rounded-md border-0 bg-transparent
+          px-3 text-sm text-sidebar-foreground/85
+          transition hover:bg-sidebar-accent hover:text-sidebar-foreground
+          ${className ?? ""}
+        `}
 			>
-				<FaGlobe className="w-4 h-4" />
-				<SelectValue>
-					<span className="text-base select-none" aria-hidden="true">
-						{current?.flag}
+				<FaGlobe className="size-4 shrink-0" />
+				<span className="flex items-center gap-2">
+					<span aria-hidden="true" className="text-base">
+						{current.flag}
 					</span>
-					<span className="ml-1 text-xs">{current?.code.toUpperCase()}</span>
-				</SelectValue>
+					<span className="text-xs font-medium uppercase">{current.code}</span>
+				</span>
+				<SelectValue />
 			</SelectTrigger>
-			<SelectContent align="end">
+
+			<SelectContent align="end" className="min-w-[150px]">
 				{languages.map((lang) => (
 					<SelectItem
-						value={lang.code}
 						key={lang.code}
-						className="hover:bg-primary/10"
+						value={lang.code}
+						className="cursor-pointer"
 					>
-						<Link locale={lang.code} href="/">
-							<span className="text-lg select-none" aria-hidden="true">
+						<span className="flex items-center gap-2">
+							<span aria-hidden="true" className="text-base">
 								{lang.flag}
 							</span>
-							<span className="ml-2">{lang.code.toUpperCase()}</span>
-						</Link>
+							<span>{lang.label}</span>
+						</span>
 					</SelectItem>
 				))}
 			</SelectContent>
