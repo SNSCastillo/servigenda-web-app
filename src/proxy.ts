@@ -43,24 +43,30 @@ export async function proxy(request: NextRequest) {
 
 	// 2. Obtener la sesión de la cookie
 	const access_token = request.cookies.get("access_token")?.value;
+	const refresh_token = request.cookies.get("refresh_token")?.value;
 
 	// 3. Validamos que que tenga access token si es una ruta protegida
-	if (isProtectedRoute && !access_token) {
+	if (isProtectedRoute && !access_token && !refresh_token) {
 		return NextResponse.redirect(new URL("/", request.url));
 	}
 
 	if (isProtectedRoute) {
 		// 4. Verificar que el token no esta caducado y si esta caducado se solicita otro con el refresh token
 		const status = await getAuthStatus();
+		let token = access_token;
 		if (!status.isAuth) {
-			const response = await refreshTokenAction();
+			const response = await refreshTokenAction(refresh_token);
 			if (!response.success) {
 				return NextResponse.redirect(new URL("/", request.url));
 			}
+			token = response.access_token;
+		}
+		if (!token) {
+			return NextResponse.redirect(new URL("/", request.url));
 		}
 
 		// 5. Si tiene el token activo se verifican los permisos y si tiene acceso a los pathnames
-		const codesPermissions = await getCodesFromToken();
+		const codesPermissions = await getCodesFromToken(token);
 
 		if (!codesPermissions.success) {
 			return NextResponse.redirect(new URL("/", request.url));

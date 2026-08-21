@@ -5,7 +5,7 @@ import { HiUserGroup } from "react-icons/hi";
 import { HiCalendarDays } from "react-icons/hi2";
 import { MdOutlineInventory } from "react-icons/md";
 import { PiEmpty } from "react-icons/pi";
-import AreaChartExample from "@/components/graph/AreaChat";
+import AreaChartDefault from "@/components/graph/AreaChat";
 import EarningsChart from "@/components/graph/EarningsChart";
 import PieChartDefault from "@/components/graph/PieChart";
 import { Badge } from "@/components/ui/badge";
@@ -225,7 +225,7 @@ export default function HomePage() {
 			<div>
 				{!isLoadingAppointmentsCompleted &&
 					appointmentsCompleted.length > 0 && (
-						<AreaChartExample data={appointmentsCompleted} />
+						<AreaChartDefault data={appointmentsCompleted} />
 					)}
 				{!isLoaginglInventory &&
 					chartData.length > 0 &&

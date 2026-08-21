@@ -3,6 +3,53 @@
 import axios from "axios";
 import { cookies } from "next/headers";
 
+const ACCESS_TOKEN_COOKIE = "access_token";
+const REFRESH_TOKEN_COOKIE = "refresh_token";
+const USER_COOKIE = "user";
+const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
+
+type AuthUser = {
+	id: string;
+	email: string;
+	username: string;
+	isVerified: boolean;
+	avatar: string;
+	roles?: Array<{ id: string; level: number; name: string; isActive: boolean }>;
+};
+
+type LoginResponse = {
+	access_token: string;
+	refresh_token: string;
+	access_expires_at: number;
+	refresh_expires_at: number;
+	user: AuthUser;
+};
+
+type RefreshResponse = {
+	access_token: string;
+	access_expires_at: number;
+};
+
+function getCookieOptions(maxAge: number) {
+	return {
+		httpOnly: true,
+		secure: process.env.NODE_ENV === "production",
+		sameSite: "lax" as const,
+		maxAge,
+	};
+}
+
+async function clearSessionCookies() {
+	const cookieStore = await cookies();
+	cookieStore.delete(ACCESS_TOKEN_COOKIE);
+	cookieStore.delete(REFRESH_TOKEN_COOKIE);
+	cookieStore.delete(USER_COOKIE);
+}
+
+function isUnauthorizedError(error: unknown): boolean {
+	return axios.isAxiosError(error) && error.response?.status === 401;
+}
+
 /**
  * Server Actions para autenticación
  * - Se ejecutan en el servidor
@@ -73,7 +120,7 @@ export async function loginAction(formData: FormData) {
 			};
 		}
 
-		const data = response.data;
+		const data = response.data as LoginResponse;
 		const {
 			access_token,
 			refresh_token,
@@ -84,26 +131,23 @@ export async function loginAction(formData: FormData) {
 
 		// Guardar tokens en cookies httpOnly (más seguro)
 		const cookieStore = await cookies();
-		cookieStore.set("access_token", access_token, {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			maxAge: access_expires_at, // 15 min
-		});
+		cookieStore.set(
+			ACCESS_TOKEN_COOKIE,
+			access_token,
+			getCookieOptions(access_expires_at),
+		);
 
-		cookieStore.set("refresh_token", refresh_token, {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			maxAge: refresh_expires_at, // 7 días
-		});
+		cookieStore.set(
+			REFRESH_TOKEN_COOKIE,
+			refresh_token,
+			getCookieOptions(refresh_expires_at),
+		);
 
-		cookieStore.set("user", JSON.stringify(user), {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			maxAge: 60 * 60 * 24 * 7, // 7 días
-		});
+		cookieStore.set(
+			USER_COOKIE,
+			JSON.stringify(user),
+			getCookieOptions(SESSION_MAX_AGE),
+		);
 
 		return {
 			success: true,
@@ -120,76 +164,71 @@ export async function loginAction(formData: FormData) {
 
 export async function logoutAction() {
 	const cookieStore = await cookies();
-	const refresh_token = cookieStore.get("refresh_token")?.value;
+	const refresh_token = cookieStore.get(REFRESH_TOKEN_COOKIE)?.value;
 
-	if (refresh_token) {
-		// Informar al backend sobre el logout
-		await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
-			refresh_token,
-		});
+	try {
+		if (refresh_token) {
+			await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
+				refresh_token,
+			});
+		}
+	} finally {
+		await clearSessionCookies();
 	}
-
-	// Eliminar todas las cookies
-	cookieStore.delete("access_token");
-	cookieStore.delete("refresh_token");
-	cookieStore.delete("user");
 
 	return { success: true };
 }
 
-export async function getAuthStatus() {
-	try {
-		const cookieStore = await cookies();
-		const access_token = cookieStore.get("access_token")?.value;
-		const user = cookieStore.get("user")?.value;
-
-		if (!access_token || !user) {
-			return {
-				isAuth: false,
-				user: null,
-			};
-		}
-
-		const response = await axios.get(
-			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/status`,
-			{
-				headers: {
-					"Content-Type": "application/json",
-					Authorization: `Bearer ${access_token}`,
-				},
+async function validateAccessToken(accessToken: string) {
+	return axios.get<AuthUser>(
+		`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/status`,
+		{
+			headers: {
+				Authorization: `Bearer ${accessToken}`,
 			},
-		);
+		},
+	);
+}
 
-		if (response.status !== 200) {
-			return {
-				isAuth: false,
-				user: null,
-			};
-		}
+async function readSessionCookies() {
+	const cookieStore = await cookies();
+
+	return {
+		accessToken: cookieStore.get(ACCESS_TOKEN_COOKIE)?.value,
+		refreshToken: cookieStore.get(REFRESH_TOKEN_COOKIE)?.value,
+		user: cookieStore.get(USER_COOKIE)?.value,
+	};
+}
+
+export async function getAuthStatus() {
+	const session = await readSessionCookies();
+
+	if (!session.accessToken || !session.user) {
+		return { isAuth: false, user: null };
+	}
+
+	try {
+		await validateAccessToken(session.accessToken);
 
 		return {
 			isAuth: true,
-			user: JSON.parse(user),
+			user: JSON.parse(session.user) as AuthUser,
 		};
 	} catch (error) {
-		console.error("Error al obtener el estado de autenticación:", error);
-		return {
-			isAuth: false,
-			user: null,
-		};
+		if (!isUnauthorizedError(error)) {
+			console.error("Error al validar la sesión:", error);
+		}
+
+		return { isAuth: false, user: null };
 	}
 }
 
-export async function refreshTokenAction() {
+export async function refreshTokenAction(refresh_token?: string) {
 	try {
 		console.debug("Solicitando un access token con el refresh token");
-		const cookieStore = await cookies();
-		const refresh_token = cookieStore.get("refresh_token")?.value;
-
 		if (!refresh_token) {
 			throw new Error("No refresh token available");
 		}
-
 		const response = await axios.post(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/refresh`,
 			{
@@ -203,25 +242,31 @@ export async function refreshTokenAction() {
 		);
 
 		if (response.status !== 201) {
-			throw new Error("Failed to refresh token");
+			return {
+				success: false,
+				error: "Failed to refresh token",
+			};
 		}
 
-		const data = response.data;
+		const data = response.data as RefreshResponse;
 		const { access_token, access_expires_at } = data;
+		const cookieStore = await cookies();
 
-		cookieStore.set("access_token", access_token, {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			maxAge: access_expires_at, // 7 días
-		});
+		cookieStore.set(
+			ACCESS_TOKEN_COOKIE,
+			access_token,
+			getCookieOptions(access_expires_at),
+		);
 
 		return {
 			success: true,
 			access_token,
 		};
 	} catch (error) {
-		console.error("Refresh token error:", error);
+		if (!isUnauthorizedError(error)) {
+			console.error("Refresh token error:", error);
+		}
+		await clearSessionCookies();
 		return {
 			success: false,
 			error: "Failed to refresh token",
@@ -233,50 +278,25 @@ export async function refreshTokenAction() {
  * Extrae los códigos (permisos) almacenados en el access_token
  * @returns Objeto con success, codes (array de strings) o error
  */
-export async function getCodesFromToken(): Promise<{
+export async function getCodesFromToken(accessToken: string): Promise<{
 	success: boolean;
 	codes?: string[];
 	error?: string;
 }> {
-	try {
-		const cookieStore = await cookies();
-		const access_token = cookieStore.get("access_token")?.value;
+	const payload = extractJWTSecondPart(accessToken);
 
-		if (!access_token) {
-			return {
-				success: false,
-				error: "No access token found",
-			};
-		}
-
-		const payload = extractJWTSecondPart(access_token);
-
-		if (!payload) {
-			return {
-				success: false,
-				error: "Invalid token format",
-			};
-		}
-
-		// Extraer los códigos del payload
-		const codes = payload.permissions as string[] | undefined;
-
-		if (!codes || !Array.isArray(codes)) {
-			return {
-				success: true,
-				codes: [],
-			};
-		}
-
-		return {
-			success: true,
-			codes,
-		};
-	} catch (error) {
-		console.error("Error extracting codes from token:", error);
+	if (!payload) {
 		return {
 			success: false,
-			error: "Failed to extract codes from token",
+			error: "Invalid token format",
 		};
 	}
+
+	const codes = payload.permissions;
+	return {
+		success: true,
+		codes: Array.isArray(codes)
+			? codes.filter((code): code is string => typeof code === "string")
+			: [],
+	};
 }

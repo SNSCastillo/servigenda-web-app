@@ -56,25 +56,7 @@ export default function Home() {
 	};
 
 	return (
-		<div
-			className="min-h-screen flex items-center justify-center w-full relative p-4"
-			style={{
-				background: `linear-gradient(45deg, #1a1a1a 0%, #003366 100%),
-        repeating-linear-gradient(
-          45deg,
-          rgba(0, 255, 255, 0.1) 0px,
-          rgba(0, 255, 255, 0.1) 20px,
-          rgba(0, 255, 0, 0.1) 20px,
-          rgba(0, 255, 0, 0.1) 40px
-        ),
-        radial-gradient(
-          circle at 50% 50%,
-          rgba(32, 196, 232, 0.3) 0%,
-          rgba(76, 201, 240, 0.1) 100%
-        )`,
-				backgroundBlendMode: "normal, overlay, overlay",
-			}}
-		>
+		<div className="min-h-screen flex items-center justify-center w-full relative p-4">
 			{/* Main Content - Responsive Card */}
 			<main className="w-full max-w-6xl mx-auto">
 				<div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">

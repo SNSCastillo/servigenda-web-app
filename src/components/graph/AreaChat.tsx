@@ -27,7 +27,7 @@ const colors = [
 	"#00C49F",
 ];
 
-const AreaChartExample = ({
+const AreaChartDefault = ({
 	data,
 	isAnimationActive = true,
 }: AreaChartExampleProps) => {
@@ -92,4 +92,4 @@ const AreaChartExample = ({
 	);
 };
 
-export default AreaChartExample;
+export default AreaChartDefault;

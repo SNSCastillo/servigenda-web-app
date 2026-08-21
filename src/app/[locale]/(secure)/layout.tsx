@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { getMenuItemsByPermissions } from "@/app/config/menu-maping";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -10,7 +12,7 @@ import {
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { getCodesFromToken } from "@/lib/auth";
+import { getAuthStatus, getCodesFromToken } from "@/lib/auth";
 
 type Props = {
 	children: ReactNode;
@@ -23,7 +25,19 @@ type Props = {
  * - Solo provee contexto de permisos
  */
 export default async function SecureLayout({ children }: Props) {
-	const permissionResult = await getCodesFromToken();
+	const authStatus = await getAuthStatus();
+	if (!authStatus.isAuth) {
+		redirect("/");
+	}
+
+	const cookieStore = await cookies();
+	const accessToken = cookieStore.get("access_token")?.value;
+
+	if (!accessToken) {
+		redirect("/");
+	}
+
+	const permissionResult = await getCodesFromToken(accessToken);
 	const permissions = permissionResult.success
 		? (permissionResult.codes ?? [])
 		: [];

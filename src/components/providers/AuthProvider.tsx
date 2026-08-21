@@ -27,7 +27,7 @@ export default function AuthProvider({
 			const userData = data.user;
 			setUser({
 				id: userData.id,
-				name: userData?.name || userData.username,
+				name: userData.username,
 				email: userData.email,
 				avatarUrl: userData.avatar || "",
 			});
