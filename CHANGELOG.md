@@ -1,5 +1,11 @@
 # frontend-barber
 
+## 0.2.0
+
+### Minor Changes
+
+- e062d76: feat(auth): mejorar la gestión de autenticación y permisos, incluyendo validación de tokens y manejo de cookies
+
 ## 0.1.1
 
 ### Patch Changes
