@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Link, usePathname } from "@/i18n/navigation";
 import { logoutAction } from "@/lib/auth";
+import { LanguageSwitcher } from "./ui/languaje-switcher";
 
 type AppSidebarProps = {
 	visibleUrls?: string[];
@@ -94,6 +95,9 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 			</SidebarContent>
 			<SidebarFooter className="border-t border-sidebar-border/70 bg-sidebar/90">
 				<SidebarMenu>
+					<SidebarMenuItem>
+						<LanguageSwitcher className="w-full" />
+					</SidebarMenuItem>
 					<SidebarMenuItem>
 						<SidebarMenuButton
 							tooltip="Cerrar sesión"

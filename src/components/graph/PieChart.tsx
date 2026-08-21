@@ -1,4 +1,5 @@
 import { Cell, Pie, PieChart, Tooltip } from "recharts";
+import { Text } from "../ui/text";
 
 type PieData = {
 	name: string;
@@ -14,23 +15,28 @@ export default function PieChartDefault({
 	isAnimationActive?: boolean;
 }) {
 	return (
-		<PieChart
-			title="Entrada y salida en el inventario"
-			width={400}
-			height={400}
-		>
-			<Pie
-				data={data}
-				dataKey="value"
-				nameKey="name"
-				isAnimationActive={isAnimationActive}
+		<div className="bg-secondary rounded-md">
+			<Text textVariant="accent.primary" className="p-4">
+				Entrada y salida en el inventario
+			</Text>
+			<PieChart
+				title="Entrada y salida en el inventario"
+				width={400}
+				height={400}
 			>
-				{data.map((item) => (
-					<Cell key={item.name} fill={item.fill} />
-				))}
-			</Pie>
+				<Pie
+					data={data}
+					dataKey="value"
+					nameKey="name"
+					isAnimationActive={isAnimationActive}
+				>
+					{data.map((item) => (
+						<Cell key={item.name} fill={item.fill} />
+					))}
+				</Pie>
 
-			<Tooltip />
-		</PieChart>
+				<Tooltip />
+			</PieChart>
+		</div>
 	);
 }

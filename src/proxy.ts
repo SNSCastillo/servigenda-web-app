@@ -1,10 +1,13 @@
-import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { canAccessRoute } from "@/app/config/menu-maping";
 import { routing } from "./i18n/routing";
-import { getAuthStatus, refreshTokenAction } from "./lib/auth";
+import {
+	getAuthStatus,
+	getCodesFromToken,
+	refreshTokenAction,
+} from "./lib/auth";
 
 /**
  * Next.js Proxy para verificación optimista de autenticación
@@ -30,31 +33,6 @@ const protectedRoutes = [
 
 const publicRoutes = ["/"];
 
-function extractPermissionsFromToken(token: string): string[] {
-	try {
-		const parts = token.split(".");
-		if (parts.length !== 3) {
-			return [];
-		}
-
-		let payload = parts[1];
-		payload = payload.replace(/-/g, "+").replace(/_/g, "/");
-		while (payload.length % 4 !== 0) {
-			payload += "=";
-		}
-
-		const decodedPayload = JSON.parse(atob(payload)) as {
-			permissions?: string[];
-		};
-
-		return Array.isArray(decodedPayload.permissions)
-			? decodedPayload.permissions
-			: [];
-	} catch {
-		return [];
-	}
-}
-
 export async function proxy(request: NextRequest) {
 	const pathname = request.nextUrl.pathname; // Ejemplo: "/appointments"
 
@@ -64,23 +42,37 @@ export async function proxy(request: NextRequest) {
 	);
 
 	// 2. Obtener la sesión de la cookie
-	const cookieStore = await cookies();
-	const access_token = cookieStore.get("access_token")?.value;
+	const access_token = request.cookies.get("access_token")?.value;
+	const refresh_token = request.cookies.get("refresh_token")?.value;
 
-	// 3. Redirigir a / si el usuario no está autenticado en ruta protegida
-	if (isProtectedRoute && !access_token) {
+	// 3. Validamos que que tenga access token si es una ruta protegida
+	if (isProtectedRoute && !access_token && !refresh_token) {
 		return NextResponse.redirect(new URL("/", request.url));
 	}
 
-	if (isProtectedRoute && access_token) {
+	if (isProtectedRoute) {
 		// 4. Verificar que el token no esta caducado y si esta caducado se solicita otro con el refresh token
 		const status = await getAuthStatus();
+		let token = access_token;
 		if (!status.isAuth) {
-			await refreshTokenAction();
+			const response = await refreshTokenAction(refresh_token);
+			if (!response.success) {
+				return NextResponse.redirect(new URL("/", request.url));
+			}
+			token = response.access_token;
 		}
+		if (!token) {
+			return NextResponse.redirect(new URL("/", request.url));
+		}
+
 		// 5. Si tiene el token activo se verifican los permisos y si tiene acceso a los pathnames
-		const permissions = extractPermissionsFromToken(access_token);
-		const hasRouteAccess = canAccessRoute(pathname, permissions);
+		const codesPermissions = await getCodesFromToken(token);
+
+		if (!codesPermissions.success) {
+			return NextResponse.redirect(new URL("/", request.url));
+		}
+
+		const hasRouteAccess = canAccessRoute(pathname, codesPermissions.codes);
 
 		if (!hasRouteAccess) {
 			return NextResponse.redirect(new URL("/home", request.url));
@@ -88,7 +80,7 @@ export async function proxy(request: NextRequest) {
 	}
 
 	// 6. Redirigir a /home si el usuario está autenticado en ruta pública
-	if (
+	else if (
 		publicRoutes.includes(pathname) &&
 		access_token &&
 		!pathname.includes("/home")
@@ -96,7 +88,7 @@ export async function proxy(request: NextRequest) {
 		return NextResponse.redirect(new URL("/home", request.url));
 	}
 
-	// 6. Aplicar middleware de internacionalización
+	// 7. Aplicar middleware de internacionalización
 	return intlMiddleware(request);
 }
 

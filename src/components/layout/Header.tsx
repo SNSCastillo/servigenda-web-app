@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
-import { FaBars, FaCog, FaTimes, FaUser } from "react-icons/fa";
+import { FaBars, FaCog, FaTimes } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
-//import { LanguageSwitcher } from "@/components/ui/languaje-switcher";
 import { useUserStore } from "@/lib/stores/user.store";
 import { ThemeToggle } from "../ui/theme-toggle";
+import UserAvatar from "../ui/user/avatar";
 
 /**
  * Header profesional para BarberApp
@@ -41,26 +40,22 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 						>
 							<FaCog className="w-5 h-5" />
 						</Button>
+						{/*Profile*/}
 						<Button
 							variant="naked"
 							icon_close={true}
 							aria-label="User profile"
 							size="icon"
 							onClick={() => {
-								console.debug("User profile clicked");
+								console.debug("User avatar clicked");
 							}}
 						>
-							{user?.avatarUrl ? (
-								<Image
-									src={user?.avatarUrl}
-									alt={user?.email || "User Avatar"}
-									width={30}
-									height={30}
-									className="rounded-full object-cover"
-								/>
-							) : (
-								<FaUser className="w-5 h-5" />
-							)}
+							<UserAvatar
+								url={user?.avatarUrl}
+								email={user?.email}
+								width={30}
+								height={30}
+							/>
 						</Button>
 					</div>
 

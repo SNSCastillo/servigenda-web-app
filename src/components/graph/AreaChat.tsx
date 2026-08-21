@@ -6,6 +6,7 @@ import {
 	XAxis,
 	YAxis,
 } from "recharts";
+import { Text } from "../ui/text";
 
 interface AreaChartData {
 	fecha: string;
@@ -26,7 +27,7 @@ const colors = [
 	"#00C49F",
 ];
 
-const AreaChartExample = ({
+const AreaChartDefault = ({
 	data,
 	isAnimationActive = true,
 }: AreaChartExampleProps) => {
@@ -51,39 +52,44 @@ const AreaChartExample = ({
 	});
 
 	return (
-		<AreaChart
-			style={{
-				width: "100%",
-				maxWidth: "700px",
-				maxHeight: "70vh",
-				aspectRatio: 1.618,
-			}}
-			responsive
-			data={normalizedData}
-			margin={{ top: 10, right: 0, left: 0, bottom: 0 }}
-			title="Citas confirmadas en la semana actual"
-		>
-			<CartesianGrid strokeDasharray="3 3" />
+		<div className="bg-secondary">
+			<Text textVariant="accent.primary" className="p-4">
+				Citas confirmadas en la semana actual
+			</Text>
+			<AreaChart
+				style={{
+					width: "100%",
+					maxWidth: "700px",
+					maxHeight: "70vh",
+					aspectRatio: 1.618,
+				}}
+				responsive
+				data={normalizedData}
+				margin={{ top: 10, right: 0, left: 0, bottom: 0 }}
+				title="Citas confirmadas en la semana actual"
+			>
+				<CartesianGrid strokeDasharray="3 3" />
 
-			<XAxis dataKey="fecha" />
+				<XAxis dataKey="fecha" />
 
-			<YAxis width="auto" />
+				<YAxis width="auto" />
 
-			<Tooltip />
+				<Tooltip />
 
-			{services.map((service, index) => (
-				<Area
-					key={service}
-					type="monotone"
-					dataKey={service}
-					stroke={colors[index % colors.length]}
-					fillOpacity={1}
-					fill={colors[index % colors.length]}
-					isAnimationActive={isAnimationActive}
-				/>
-			))}
-		</AreaChart>
+				{services.map((service, index) => (
+					<Area
+						key={service}
+						type="monotone"
+						dataKey={service}
+						stroke={colors[index % colors.length]}
+						fillOpacity={1}
+						fill={colors[index % colors.length]}
+						isAnimationActive={isAnimationActive}
+					/>
+				))}
+			</AreaChart>
+		</div>
 	);
 };
 
-export default AreaChartExample;
+export default AreaChartDefault;
