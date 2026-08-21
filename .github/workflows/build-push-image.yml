@@ -1,11 +1,6 @@
 name: Compilar y publicar imágenes Docker en GHCR
 
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - 'v*'
   workflow_dispatch: {}
 
 permissions:
@@ -16,10 +11,6 @@ jobs:
   build-and-push-prod:
     name: Generar y publicar imagen de producción
     runs-on: ubuntu-latest
-    if: >
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) ||
-      github.event_name == 'workflow_dispatch'
 
     steps:
       - name: 📥 Descargar el código del repositorio
