@@ -1,11 +1,9 @@
 import { create } from "zustand";
+import type { Order } from "@/constant";
 import type {
 	AppointmentOrderBy,
 	AppointmentsQuery,
 } from "../api/appointments";
-import type { Order } from "../api/types";
-
-// ─── State shape (UI only) ────────────────────────────────────────────────────
 
 type AppointmentsQueryState = Required<
 	Pick<AppointmentsQuery, "page" | "limit" | "order" | "orderBy">
@@ -17,13 +15,11 @@ interface AppointmentsUIState {
 	setQuery: (patch: Partial<AppointmentsQueryState>) => void;
 }
 
-// ─── Store ────────────────────────────────────────────────────────────────────
-
 export const useAppointmentsStore = create<AppointmentsUIState>((set) => ({
 	query: {
 		page: 1,
 		limit: 10,
-		order: "ASC" as Order,
+		order: "DESC" as Order,
 		orderBy: "createdAt" as AppointmentOrderBy,
 		search: undefined,
 		status: undefined,
@@ -31,7 +27,6 @@ export const useAppointmentsStore = create<AppointmentsUIState>((set) => ({
 	},
 
 	setQuery(patch) {
-		// Reset to page 1 when any filter/sort changes (except page itself)
 		const isPageChange = "page" in patch;
 		set((s) => ({
 			query: {

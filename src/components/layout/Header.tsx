@@ -24,13 +24,9 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 			<nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				<div className="flex items-center justify-between h-16">
 					{children}
-					{/* Logo */}
 
 					{/* Desktop Navigation */}
-
-					{/* User Actions */}
 					<div className="hidden md:flex items-center gap-4">
-						{/* 	<LanguageSwitcher /> */}
 						<ThemeToggle />
 						<Button
 							variant="naked"
@@ -40,7 +36,6 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 						>
 							<FaCog className="w-5 h-5" />
 						</Button>
-						{/*Profile*/}
 						<Button
 							variant="naked"
 							icon_close={true}

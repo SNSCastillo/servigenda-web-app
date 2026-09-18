@@ -24,8 +24,6 @@ import {
 	SelectValue,
 } from "../ui/select";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 interface AppointmentFormProps {
 	mode: "create" | "edit" | "view";
 	appointmentId?: string;
@@ -37,8 +35,6 @@ interface AppointmentFormProps {
 	};
 }
 
-// ─── Constants ────────────────────────────────────────────────────────────────
-
 const STATUS_OPTIONS: { value: AppointmentStatus; label: string }[] = [
 	{ value: "pending", label: "Pendiente" },
 	{ value: "confirmed", label: "Confirmada" },
@@ -46,15 +42,11 @@ const STATUS_OPTIONS: { value: AppointmentStatus; label: string }[] = [
 	{ value: "cancelled", label: "Cancelada" },
 ];
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
 function toDatetimeLocal(iso: string): string {
 	const d = new Date(iso);
 	const pad = (n: number) => String(n).padStart(2, "0");
 	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function AppointmentForm({
 	mode,

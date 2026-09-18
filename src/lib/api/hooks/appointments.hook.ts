@@ -12,8 +12,6 @@ import {
 	updateAppointment,
 } from "../appointments";
 
-// ─── useCreateAppointment ────────────────────────────────────────────────────
-
 export function useCreateAppointment() {
 	const queryClient = useQueryClient();
 
@@ -25,7 +23,6 @@ export function useCreateAppointment() {
 	});
 }
 
-// --- useAppointmentsCompletedWeek --------------------------------------------
 export function useAppointmentCompletedWeek() {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["/appointments/completed-week"],
@@ -60,8 +57,6 @@ export function useEarningsForYear() {
 	};
 }
 
-// ─── useAppointments ─────────────────────────────────────────────────────────
-
 export function useAppointments(query: AppointmentsQuery) {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["appointments", query],
@@ -80,8 +75,6 @@ export function useAppointments(query: AppointmentsQuery) {
 	};
 }
 
-// ─── useAppointment ──────────────────────────────────────────────────────────
-
 export function useAppointment(id: string) {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["appointment", id],
@@ -96,8 +89,6 @@ export function useAppointment(id: string) {
 	};
 }
 
-// ─── useUpdateAppointment ────────────────────────────────────────────────────
-
 export function useUpdateAppointment(id: string) {
 	const queryClient = useQueryClient();
 
@@ -110,8 +101,6 @@ export function useUpdateAppointment(id: string) {
 		},
 	});
 }
-
-// ─── useDeleteAppointment ────────────────────────────────────────────────────
 
 export function useDeleteAppointment() {
 	const queryClient = useQueryClient();

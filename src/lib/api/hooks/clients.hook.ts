@@ -11,8 +11,6 @@ import {
 	updateClient,
 } from "../clients";
 
-// ─── useCreateClient ─────────────────────────────────────────────────────────
-
 export function useCreateClient() {
 	const queryClient = useQueryClient();
 
@@ -24,7 +22,6 @@ export function useCreateClient() {
 	});
 }
 
-// ─── useClients ─────────────────────────────────────────────────────────────
 export function useClients(query?: ClientsQuery) {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["clients", query],
@@ -39,8 +36,6 @@ export function useClients(query?: ClientsQuery) {
 	};
 }
 
-// ─── useAllClients ──────────────────────────────────────────────────────────
-
 export function useAllClients() {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["clients", "all"],
@@ -53,8 +48,6 @@ export function useAllClients() {
 		error: error ? "Error al cargar los servicios" : null,
 	};
 }
-
-// ─── useClient ──────────────────────────────────────────────────────────────
 
 export function useClient(id: string) {
 	const { data, isLoading, error } = useQuery({
@@ -69,8 +62,6 @@ export function useClient(id: string) {
 	};
 }
 
-// ─── useDeleteClient ─────────────────────────────────────────────────────────
-
 export function useDeleteClient() {
 	const queryClient = useQueryClient();
 
@@ -81,8 +72,6 @@ export function useDeleteClient() {
 		},
 	});
 }
-
-// ─── useUpdateClient ────────────────────────────────────────────────────────
 
 export function useUpdateClient(clientId: string) {
 	const queryClient = useQueryClient();

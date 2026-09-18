@@ -2,20 +2,12 @@
 
 import axios from "axios";
 import { cookies } from "next/headers";
+import type { AuthUser, DataReturn } from "@/constant";
 
 const ACCESS_TOKEN_COOKIE = "access_token";
 const REFRESH_TOKEN_COOKIE = "refresh_token";
 const USER_COOKIE = "user";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
-
-type AuthUser = {
-	id: string;
-	email: string;
-	username: string;
-	isVerified: boolean;
-	avatar: string;
-	roles?: Array<{ id: string; level: number; name: string; isActive: boolean }>;
-};
 
 type LoginResponse = {
 	access_token: string;
@@ -58,8 +50,6 @@ function isUnauthorizedError(error: unknown): boolean {
  */
 
 /**
- * Extrae y decodifica SOLO el payload (segunda parte) de un JWT sin verificar la firma
- * Nota: Un JWT tiene 3 partes (header.payload.signature), esta función solo decodifica el payload
  * @param token - JWT token completo
  * @returns Objeto con el payload decodificado, o null si falla
  */
@@ -71,11 +61,8 @@ function extractJWTSecondPart(token: string): Record<string, unknown> | null {
 			return null;
 		}
 
-		// Decodificar el payload (segunda parte) usando base64url
 		let payload = parts[1];
-		// Convertir base64url a base64 estándar
 		payload = payload.replace(/-/g, "+").replace(/_/g, "/");
-		// Agregar padding si es necesario
 		while (payload.length % 4 !== 0) {
 			payload += "=";
 		}
@@ -88,7 +75,7 @@ function extractJWTSecondPart(token: string): Record<string, unknown> | null {
 	}
 }
 
-export async function loginAction(formData: FormData) {
+export async function loginAction(formData: FormData): Promise<DataReturn> {
 	const email = formData.get("email") as string;
 	const password = formData.get("password") as string;
 
@@ -129,7 +116,6 @@ export async function loginAction(formData: FormData) {
 			user,
 		} = data;
 
-		// Guardar tokens en cookies httpOnly (más seguro)
 		const cookieStore = await cookies();
 		cookieStore.set(
 			ACCESS_TOKEN_COOKIE,

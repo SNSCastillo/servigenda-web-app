@@ -1,8 +1,6 @@
+import type { Order } from "@/constant";
 import api from "./axios";
 import type { Client } from "./clients";
-import type { Order } from "./types";
-
-// ─── Types ────────────────────────────────────────────────────────────────────
 
 export type AppointmentStatus =
 	| "pending"
@@ -66,8 +64,6 @@ interface AppointmentCompleted {
 	fecha: string;
 	[serviceName: string]: string | number;
 }
-
-// ─── API call ─────────────────────────────────────────────────────────────────
 
 export async function getAppointments(
 	params: AppointmentsQuery,

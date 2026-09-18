@@ -41,12 +41,10 @@ export function generateStaticParams() {
 export default async function RootLayout({ children, params }: Props) {
 	const { locale } = await params;
 
-	// Validar locale
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
 
-	// Cargar diccionarios
 	let messages = {};
 	try {
 		messages = (await import(`@dictionaries/${locale}.json`)).default;
@@ -54,9 +52,6 @@ export default async function RootLayout({ children, params }: Props) {
 		console.error(`Error loading dictionary for ${locale}:`, error);
 		messages = (await import("@dictionaries/es.json")).default;
 	}
-
-	// Solo estamos compartiendo el layout, no hay lógica adicional aquí
-	// Esto quiere decir que en todas las páginas bajo /[locale] se aplicará este layout, incluyendo la provisión de contexto para internacionalización y tema.
 
 	return (
 		<html lang={locale} suppressHydrationWarning>

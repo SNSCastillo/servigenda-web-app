@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Order } from "../api/types";
+import type { Order } from "@/constant";
 import type { UsersOrderBy, UsersQuery } from "../api/users";
 
 type UsersQueryState = Required<
@@ -12,13 +12,11 @@ interface UsersUIState {
 	setQuery: (patch: Partial<UsersQueryState>) => void;
 }
 
-// ─── Store ────────────────────────────────────────────────────────────────────
-
 export const useUsersStore = create<UsersUIState>((set) => ({
 	query: {
 		page: 1,
 		limit: 10,
-		order: "ASC" as Order,
+		order: "DESC" as Order,
 		orderBy: "createdAt" as UsersOrderBy,
 		search: undefined,
 		username: undefined,

@@ -23,8 +23,6 @@ import {
 	SelectValue,
 } from "../ui/select";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 interface InventoryFormProps {
 	mode: "create" | "edit" | "view";
 	inventoryId?: string;
@@ -37,8 +35,6 @@ interface InventoryFormProps {
 		salePrice?: number;
 	};
 }
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function InventoryForm({
 	mode,

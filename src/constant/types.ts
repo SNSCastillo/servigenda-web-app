@@ -1,32 +1,29 @@
-export type LoginSuccess = {
-	status: 200;
-	data: {
-		access_token: string;
-		refresh_token: string;
-		// Si más adelante agregamos más campos que devuelva el backend en éxito, Ejemplo:
-		// user: {
-		// 	id: string;
-	};
+export type AuthUser = {
+	id: string;
+	email: string;
+	username: string;
+	isVerified: boolean;
+	avatar: string;
+	roles?: Array<{ id: string; level: number; name: string; isActive: boolean }>;
 };
 
-export type LoginError = {
-	status: number; // diferente de 200
-	request: unknown;
+export interface LoginSuccess {
+	success: boolean;
 	data: {
-		message: string;
-		// Si más adelante agregamos más campos que devuelva el backend en error, Ejemplo:
-		// code?: string;
-		// errors?: string[];
+		user: AuthUser;
 	};
-};
+}
 
-export type LoginResponse = LoginSuccess | LoginError;
+export interface LoginError {
+	success: boolean;
+	error: string;
+}
+
+export type DataReturn = LoginSuccess | LoginError;
+
+export type Order = "ASC" | "DESC";
 
 export type AlertType = "success" | "error" | "info" | "warning" | "ninguno";
-
-export type TypeButton = "button" | "submit" | "reset";
-
-export type TypeColorIcon = "blue" | "red" | "green" | "yellow" | "gray";
 
 export type FlatTextVariant =
 	| "heading.h1"

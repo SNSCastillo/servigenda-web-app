@@ -1,5 +1,5 @@
+import type { Order } from "@/constant";
 import api from "./axios";
-import type { Order } from "./types";
 
 export interface Profile {
 	firstName: string;
@@ -54,8 +54,6 @@ export interface PaginatedUsers {
 	page: number;
 	limit: number;
 }
-
-// ─── API calls ────────────────────────────────────────────────────────────────
 
 export async function getUsers(params?: UsersQuery): Promise<PaginatedUsers> {
 	const { data } = await api.get<PaginatedUsers>("/users", { params });

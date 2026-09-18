@@ -13,8 +13,10 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { ALERT_TYPES } from "@/constant";
 import { Link, usePathname } from "@/i18n/navigation";
 import { logoutAction } from "@/lib/auth";
+import { useNotificationStore } from "@/lib/stores/utils/socket.store";
 import { LanguageSwitcher } from "./ui/languaje-switcher";
 
 type AppSidebarProps = {
@@ -37,6 +39,8 @@ async function cerrar() {
 export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 	const tNavigation = useTranslations("dashboardNavigation");
 	const pathname = usePathname();
+	const { addNotification } = useNotificationStore();
+
 	const items = visibleUrls?.length
 		? menuMapping.filter((item) => visibleUrls.includes(item.url))
 		: menuMapping;
@@ -56,6 +60,12 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 			console.error("Error al cerrar la sesión");
 			return;
 		}
+		addNotification({
+			id: crypto.randomUUID(),
+			message: "Sesión cerrada correctamente",
+			type: ALERT_TYPES.SUCCESS,
+		});
+
 		console.debug("Sesión cerrada exitosamente");
 	};
 
