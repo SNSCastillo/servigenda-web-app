@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { FaBars, FaCog, FaTimes } from "react-icons/fa";
+import { FaCog } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/lib/stores/user.store";
 import { ThemeToggle } from "../ui/theme-toggle";
@@ -15,8 +14,6 @@ import UserAvatar from "../ui/user/avatar";
  * - Focus states accesibles
  */
 export default function Header({ children }: { children?: React.ReactNode }) {
-	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
 	const user = useUserStore((s) => s.user);
 
 	return (
@@ -51,23 +48,6 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 								width={30}
 								height={30}
 							/>
-						</Button>
-					</div>
-
-					{/* Mobile Menu Button */}
-					<div className="md:hidden">
-						<Button
-							variant="ghost"
-							icon_close={false}
-							onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-							aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-							className="!min-h-[44px] !min-w-[44px]"
-						>
-							{mobileMenuOpen ? (
-								<FaTimes className="w-6 h-6" />
-							) : (
-								<FaBars className="w-6 h-6" />
-							)}
 						</Button>
 					</div>
 				</div>

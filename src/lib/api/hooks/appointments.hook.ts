@@ -12,20 +12,33 @@ import {
 	updateAppointment,
 } from "../appointments";
 
+const appointmentsQueryKeys = {
+	list: (query?: AppointmentsQuery) => ["appointments", "list", query ?? null],
+	completedWeek: ["appointments", "completed-week"],
+	earningsYear: ["appointments", "year-earnings"],
+	detail: (id: string) => ["appointments", "detail", id],
+} as const;
+
 export function useCreateAppointment() {
 	const queryClient = useQueryClient();
 
 	return useMutation({
 		mutationFn: createAppointment,
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ["appointments"] });
+			queryClient.invalidateQueries({ queryKey: appointmentsQueryKeys.list() });
+			queryClient.invalidateQueries({
+				queryKey: appointmentsQueryKeys.completedWeek,
+			});
+			queryClient.invalidateQueries({
+				queryKey: appointmentsQueryKeys.earningsYear,
+			});
 		},
 	});
 }
 
 export function useAppointmentCompletedWeek() {
 	const { data, isLoading, error } = useQuery({
-		queryKey: ["/appointments/completed-week"],
+		queryKey: appointmentsQueryKeys.completedWeek,
 		queryFn: () => getAppointmentCompletedWeek(),
 	});
 
@@ -42,7 +55,7 @@ export function useAppointmentCompletedWeek() {
 
 export function useEarningsForYear() {
 	const { data, isLoading, error } = useQuery({
-		queryKey: ["/appointments/year-earnings"],
+		queryKey: appointmentsQueryKeys.earningsYear,
 		queryFn: () => getEarningsForYear(),
 	});
 
@@ -59,7 +72,7 @@ export function useEarningsForYear() {
 
 export function useAppointments(query: AppointmentsQuery) {
 	const { data, isLoading, error } = useQuery({
-		queryKey: ["appointments", query],
+		queryKey: appointmentsQueryKeys.list(query),
 		queryFn: () => getAppointments(query),
 	});
 
@@ -77,7 +90,7 @@ export function useAppointments(query: AppointmentsQuery) {
 
 export function useAppointment(id: string) {
 	const { data, isLoading, error } = useQuery({
-		queryKey: ["appointment", id],
+		queryKey: appointmentsQueryKeys.detail(id),
 		queryFn: () => getAppointment(id),
 		enabled: !!id,
 	});
@@ -96,8 +109,16 @@ export function useUpdateAppointment(id: string) {
 		mutationFn: (updates: Parameters<typeof updateAppointment>[1]) =>
 			updateAppointment(id, updates),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ["appointments"] });
-			queryClient.invalidateQueries({ queryKey: ["appointment", id] });
+			queryClient.invalidateQueries({ queryKey: appointmentsQueryKeys.list() });
+			queryClient.invalidateQueries({
+				queryKey: appointmentsQueryKeys.completedWeek,
+			});
+			queryClient.invalidateQueries({
+				queryKey: appointmentsQueryKeys.earningsYear,
+			});
+			queryClient.invalidateQueries({
+				queryKey: appointmentsQueryKeys.detail(id),
+			});
 		},
 	});
 }
@@ -108,7 +129,13 @@ export function useDeleteAppointment() {
 	return useMutation({
 		mutationFn: deleteAppointment,
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ["appointments"] });
+			queryClient.invalidateQueries({ queryKey: appointmentsQueryKeys.list() });
+			queryClient.invalidateQueries({
+				queryKey: appointmentsQueryKeys.completedWeek,
+			});
+			queryClient.invalidateQueries({
+				queryKey: appointmentsQueryKeys.earningsYear,
+			});
 		},
 	});
 }

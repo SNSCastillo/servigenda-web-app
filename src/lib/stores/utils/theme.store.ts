@@ -1,11 +1,7 @@
 import { create } from "zustand";
 
 const getInitialTheme = () => {
-	if (typeof window === "undefined") return "light";
-
-	return window.matchMedia("(prefers-color-scheme: dark)").matches
-		? "dark"
-		: "light";
+	return "dark";
 };
 
 interface ThemeStore {

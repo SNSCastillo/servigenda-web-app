@@ -1,13 +1,17 @@
 "use server";
 
-import axios from "axios";
 import { cookies } from "next/headers";
 import type { AuthUser, DataReturn } from "@/constant";
+import { api, isApiError } from "@/lib/api/axios";
 
 const ACCESS_TOKEN_COOKIE = "access_token";
 const REFRESH_TOKEN_COOKIE = "refresh_token";
 const USER_COOKIE = "user";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
+
+type ErrorResponse = {
+	error?: string;
+};
 
 type LoginResponse = {
 	access_token: string;
@@ -39,7 +43,7 @@ async function clearSessionCookies() {
 }
 
 function isUnauthorizedError(error: unknown): boolean {
-	return axios.isAxiosError(error) && error.response?.status === 401;
+	return isApiError(error) && error.response?.status === 401;
 }
 
 /**
@@ -87,7 +91,7 @@ export async function loginAction(formData: FormData): Promise<DataReturn> {
 	}
 
 	try {
-		const response = await axios.post(
+		const response = await api.post<LoginResponse | ErrorResponse>(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/login`,
 			{
 				userName: email,
@@ -101,9 +105,14 @@ export async function loginAction(formData: FormData): Promise<DataReturn> {
 		);
 
 		if (response.status !== 201) {
+			const errorMessage =
+				"error" in response.data && typeof response.data.error === "string"
+					? response.data.error
+					: "Invalid credentials";
+
 			return {
 				success: false,
-				error: response.data?.error || "Invalid credentials",
+				error: errorMessage,
 			};
 		}
 
@@ -154,7 +163,7 @@ export async function logoutAction() {
 
 	try {
 		if (refresh_token) {
-			await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
+			await api.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
 				refresh_token,
 			});
 		}
@@ -166,7 +175,7 @@ export async function logoutAction() {
 }
 
 async function validateAccessToken(accessToken: string) {
-	return axios.get<AuthUser>(
+	return api.get<AuthUser>(
 		`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/status`,
 		{
 			headers: {
@@ -215,7 +224,7 @@ export async function refreshTokenAction(refresh_token?: string) {
 		if (!refresh_token) {
 			throw new Error("No refresh token available");
 		}
-		const response = await axios.post(
+		const response = await api.post<RefreshResponse | ErrorResponse>(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/refresh`,
 			{
 				refresh_token,

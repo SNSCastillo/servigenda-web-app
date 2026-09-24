@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import "./globals.css";
+import ClientErrorReporter from "@/components/providers/ClientErrorReporter";
 import NotificationContainer from "@/components/providers/NotificationContainer";
 import QueryProvider from "@/components/providers/QueryProvider";
 import SocketProvider from "@/components/providers/SocketProvider";
@@ -60,6 +61,7 @@ export default async function RootLayout({ children, params }: Props) {
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 			</head>
 			<body className="font-base">
+				<ClientErrorReporter />
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<QueryProvider>
 						<ThemeProvider>

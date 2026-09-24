@@ -16,8 +16,8 @@ type LanguageSwitcherProps = {
 };
 
 const languages = [
-	{ code: "es", flag: "🇪🇸", label: "Español" },
-	{ code: "en", flag: "🇺🇸", label: "English" },
+	{ code: "es", label: "Español" },
+	{ code: "en", label: "English" },
 ] as const;
 
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
@@ -41,33 +41,26 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
 			<SelectTrigger
 				aria-label="Cambiar idioma"
 				className={`
-          h-10 w-full justify-start gap-2 rounded-md border-0 bg-transparent
-          px-3 text-sm text-sidebar-foreground/85
-          transition hover:bg-sidebar-accent hover:text-sidebar-foreground
+          h-10 w-full justify-start gap-2 border-0 text-sidebar-foreground/85 hover:cursor-pointer
+          px-2 text-sm
+          transition
           ${className ?? ""}
         `}
 			>
 				<FaGlobe className="size-4 shrink-0" />
 				<span className="flex items-center gap-2">
-					<span aria-hidden="true" className="text-base">
-						{current.flag}
-					</span>
-					<span className="text-xs font-medium uppercase">{current.code}</span>
+					<span className="text-xs font-medium">{current.label}</span>
 				</span>
 				<SelectValue />
 			</SelectTrigger>
-
-			<SelectContent align="end" className="min-w-[150px]">
+			<SelectContent align="end" className="min-w-[150px] rounded-md">
 				{languages.map((lang) => (
 					<SelectItem
 						key={lang.code}
 						value={lang.code}
-						className="cursor-pointer"
+						className="cursor-pointer rounded-md"
 					>
 						<span className="flex items-center gap-2">
-							<span aria-hidden="true" className="text-base">
-								{lang.flag}
-							</span>
 							<span>{lang.label}</span>
 						</span>
 					</SelectItem>
