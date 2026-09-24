@@ -12,8 +12,6 @@ import {
 	updateInventory,
 } from "../inventory";
 
-// ─── useCreateInventory ────────────────────────────────────────────────────────
-
 export function useCreateInventory() {
 	const queryClient = useQueryClient();
 
@@ -24,8 +22,6 @@ export function useCreateInventory() {
 		},
 	});
 }
-
-// ─── useInventories ──────────────────────────────────────────────────────────────
 
 export function useInventories(query?: InventoryQuery) {
 	const { data, isLoading, error } = useQuery({
@@ -41,7 +37,6 @@ export function useInventories(query?: InventoryQuery) {
 	};
 }
 
-// ─── useLowStockInventories ────────────────────────────────────────────────────
 export function useLowStockInventories(threshold: number) {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["inventory", "low-stock", threshold],
@@ -55,7 +50,6 @@ export function useLowStockInventories(threshold: number) {
 	};
 }
 
-// ─── useUpdateInventory ────────────────────────────────────────────────────────
 export function useUpdateInventory(id: string) {
 	const queryClient = useQueryClient();
 
@@ -66,8 +60,6 @@ export function useUpdateInventory(id: string) {
 		},
 	});
 }
-
-// ─── useInventory ──────────────────────────────────────────────────────────────
 
 export function useInventory(id: string) {
 	const { data, isLoading, error } = useQuery({

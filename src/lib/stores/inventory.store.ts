@@ -1,8 +1,6 @@
 import { create } from "zustand";
+import type { Order } from "@/constant";
 import type { InventoryOrderBy, InventoryQuery } from "../api/inventory";
-import type { Order } from "../api/types";
-
-// ─── State shape (UI only) ────────────────────────────────────────────────────
 
 type InventoryQueryState = Required<
 	Pick<InventoryQuery, "page" | "limit" | "order" | "orderBy">
@@ -18,13 +16,11 @@ interface LowStockInventoryQueryState {
 	threshold: number;
 }
 
-// ─── Store ────────────────────────────────────────────────────────────────────
-
 export const useInventoryStore = create<InventoryUIState>((set) => ({
 	query: {
 		page: 1,
 		limit: 10,
-		order: "ASC" as Order,
+		order: "DESC" as Order,
 		orderBy: "createdAt" as InventoryOrderBy,
 		search: undefined,
 		productName: undefined,

@@ -12,8 +12,6 @@ import {
 } from "@/lib/api/hooks/services.hook";
 import { Textarea } from "../ui/textarea";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 interface ServiceFormProps {
 	mode: "create" | "edit" | "view";
 	serviceId?: string;
@@ -28,8 +26,6 @@ interface ServiceFormProps {
 		}[];
 	};
 }
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function ServiceForm({
 	mode,

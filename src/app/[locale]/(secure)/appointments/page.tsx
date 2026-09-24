@@ -35,8 +35,6 @@ import {
 } from "@/lib/api/hooks/appointments.hook";
 import { useAppointmentsStore } from "@/lib/stores/appointments.store";
 
-// ─── Constants ────────────────────────────────────────────────────────────────
-
 const STATUS_LABEL: Record<AppointmentStatus, string> = {
 	pending: "Pendiente",
 	confirmed: "Confirmada",
@@ -53,8 +51,6 @@ const STATUS_VARIANT: Record<
 	completed: "green",
 	cancelled: "destructive",
 };
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function AppointmentsPage() {
 	const { query, setQuery } = useAppointmentsStore();

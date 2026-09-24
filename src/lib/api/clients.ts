@@ -1,7 +1,5 @@
+import type { Order } from "@/constant";
 import api from "./axios";
-import type { Order } from "./types";
-
-// ─── Types ────────────────────────────────────────────────────────────────────
 
 export type ClientsOrderBy = "createdAt" | "name" | "email" | "telephone";
 
@@ -42,8 +40,6 @@ export interface CreateClientPayload {
 
 export type UpdateClientPayload = Partial<CreateClientPayload>;
 export type ClientOptional = Partial<Client>;
-
-// ─── API calls ────────────────────────────────────────────────────────────────
 
 export async function getClients(
 	params?: ClientsQuery,

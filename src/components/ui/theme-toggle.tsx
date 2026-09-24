@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useThemeStore } from "@/lib/stores/utils/theme.store";
 import { cn } from "@/lib/utils";
@@ -11,28 +10,21 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
 	const { theme, setTheme } = useThemeStore();
-	const [isMounted, setIsMounted] = useState(false);
-
-	useEffect(() => {
-		setIsMounted(true);
-	}, []);
 
 	const toggleTheme = () => {
 		setTheme(theme === "light" ? "dark" : "light");
 	};
-
-	const resolvedTheme = isMounted ? theme : "light";
 
 	return (
 		<Button
 			variant="naked"
 			onClick={toggleTheme}
 			className={cn(
-				"relative h-12 w-12 overflow-hidden p-0 transition-colors duration-300",
+				"relative h-4 w-4 overflow-hidden p-0 transition-colors duration-300",
 				"text-muted-foreground",
 				className,
 			)}
-			aria-label={`Cambiar a modo ${resolvedTheme === "light" ? "oscuro" : "claro"}`}
+			aria-label={`Cambiar a modo ${theme === "light" ? "oscuro" : "claro"}`}
 		>
 			{/* Icono de Sol */}
 			<svg
@@ -40,8 +32,8 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 					"absolute inset-0 m-auto h-6 w-6 transition-transform duration-300",
 					"text-primary",
 					{
-						"rotate-90 scale-0": resolvedTheme === "dark",
-						"rotate-0 scale-100": resolvedTheme === "light",
+						"rotate-90 scale-0": theme === "dark",
+						"rotate-0 scale-100": theme === "light",
 					},
 				)}
 				fill="none"
@@ -59,8 +51,8 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 					"absolute inset-0 m-auto h-6 w-6 transition-transform duration-300",
 					"text-ring",
 					{
-						"-rotate-90 scale-0": resolvedTheme === "light",
-						"rotate-0 scale-100": resolvedTheme === "dark",
+						"-rotate-90 scale-0": theme === "light",
+						"rotate-0 scale-100": theme === "dark",
 					},
 				)}
 				fill="none"

@@ -11,8 +11,6 @@ import {
 	updateService,
 } from "../services";
 
-// ─── useCreateService ────────────────────────────────────────────────────────
-
 export function useCreateService() {
 	const queryClient = useQueryClient();
 
@@ -23,8 +21,6 @@ export function useCreateService() {
 		},
 	});
 }
-
-// ─── useServices ─────────────────────────────────────────────────────────────
 
 export function useServices(query?: ServicesQuery) {
 	const { data, isLoading, error } = useQuery({
@@ -40,8 +36,6 @@ export function useServices(query?: ServicesQuery) {
 	};
 }
 
-// ─── useService ──────────────────────────────────────────────────────────────
-
 export function useService(id: string) {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["services", id],
@@ -54,8 +48,6 @@ export function useService(id: string) {
 		error: error ? "Error al cargar el servicio" : null,
 	};
 }
-
-// ─── useAllServices ──────────────────────────────────────────────────────────
 
 export function useAllServices() {
 	const { data, isLoading, error } = useQuery({
@@ -70,8 +62,6 @@ export function useAllServices() {
 	};
 }
 
-// ─── useUpdateService ────────────────────────────────────────────────────────
-
 export function useUpdateService(serviceId: string) {
 	const queryClient = useQueryClient();
 
@@ -82,8 +72,6 @@ export function useUpdateService(serviceId: string) {
 		},
 	});
 }
-
-// ─── useDeleteService ─────────────────────────────────────────────────────────
 
 export function useDeleteService() {
 	const queryClient = useQueryClient();

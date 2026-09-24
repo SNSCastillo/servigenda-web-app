@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { FaCog } from "react-icons/fa";
 import { RiLogoutCircleLine } from "react-icons/ri";
 import menuMapping from "@/app/config/menu-maping";
 import {
@@ -12,10 +13,14 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
+	useSidebar,
 } from "@/components/ui/sidebar";
+import { ALERT_TYPES } from "@/constant";
 import { Link, usePathname } from "@/i18n/navigation";
 import { logoutAction } from "@/lib/auth";
+import { useNotificationStore } from "@/lib/stores/utils/socket.store";
 import { LanguageSwitcher } from "./ui/languaje-switcher";
+import { ThemeToggle } from "./ui/theme-toggle";
 
 type AppSidebarProps = {
 	visibleUrls?: string[];
@@ -37,6 +42,9 @@ async function cerrar() {
 export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 	const tNavigation = useTranslations("dashboardNavigation");
 	const pathname = usePathname();
+	const { addNotification } = useNotificationStore();
+	const { isMobile } = useSidebar();
+
 	const items = visibleUrls?.length
 		? menuMapping.filter((item) => visibleUrls.includes(item.url))
 		: menuMapping;
@@ -56,6 +64,12 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 			console.error("Error al cerrar la sesión");
 			return;
 		}
+		addNotification({
+			id: crypto.randomUUID(),
+			message: "Sesión cerrada correctamente",
+			type: ALERT_TYPES.SUCCESS,
+		});
+
 		console.debug("Sesión cerrada exitosamente");
 	};
 
@@ -95,6 +109,32 @@ export function AppSidebar({ visibleUrls }: AppSidebarProps) {
 			</SidebarContent>
 			<SidebarFooter className="border-t border-sidebar-border/70 bg-sidebar/90">
 				<SidebarMenu>
+					{isMobile && (
+						<>
+							<SidebarMenuItem>
+								<SidebarMenuButton
+									tooltip="Configuración"
+									className="text-sidebar-foreground/85 hover:cursor-pointer"
+									onClick={() => {}}
+								>
+									<FaCog className="size-4" />
+									<span>Configuración</span>
+								</SidebarMenuButton>
+							</SidebarMenuItem>
+
+							<SidebarMenuItem>
+								<SidebarMenuButton
+									tooltip="Configuración"
+									className="text-sidebar-foreground/85 hover:cursor-pointer justify-start"
+									onClick={() => {}}
+								>
+									<ThemeToggle />
+									<span>Cambiar tema</span>
+								</SidebarMenuButton>
+							</SidebarMenuItem>
+						</>
+					)}
+
 					<SidebarMenuItem>
 						<LanguageSwitcher className="w-full" />
 					</SidebarMenuItem>

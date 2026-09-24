@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
 import "./globals.css";
+import ClientErrorReporter from "@/components/providers/ClientErrorReporter";
 import NotificationContainer from "@/components/providers/NotificationContainer";
 import QueryProvider from "@/components/providers/QueryProvider";
 import SocketProvider from "@/components/providers/SocketProvider";
@@ -41,12 +42,10 @@ export function generateStaticParams() {
 export default async function RootLayout({ children, params }: Props) {
 	const { locale } = await params;
 
-	// Validar locale
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
 
-	// Cargar diccionarios
 	let messages = {};
 	try {
 		messages = (await import(`@dictionaries/${locale}.json`)).default;
@@ -55,9 +54,6 @@ export default async function RootLayout({ children, params }: Props) {
 		messages = (await import("@dictionaries/es.json")).default;
 	}
 
-	// Solo estamos compartiendo el layout, no hay lógica adicional aquí
-	// Esto quiere decir que en todas las páginas bajo /[locale] se aplicará este layout, incluyendo la provisión de contexto para internacionalización y tema.
-
 	return (
 		<html lang={locale} suppressHydrationWarning>
 			<head>
@@ -65,6 +61,7 @@ export default async function RootLayout({ children, params }: Props) {
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 			</head>
 			<body className="font-base">
+				<ClientErrorReporter />
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<QueryProvider>
 						<ThemeProvider>

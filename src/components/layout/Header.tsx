@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { FaBars, FaCog, FaTimes } from "react-icons/fa";
+import { FaCog } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/lib/stores/user.store";
 import { ThemeToggle } from "../ui/theme-toggle";
@@ -15,8 +14,6 @@ import UserAvatar from "../ui/user/avatar";
  * - Focus states accesibles
  */
 export default function Header({ children }: { children?: React.ReactNode }) {
-	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
 	const user = useUserStore((s) => s.user);
 
 	return (
@@ -24,13 +21,9 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 			<nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				<div className="flex items-center justify-between h-16">
 					{children}
-					{/* Logo */}
 
 					{/* Desktop Navigation */}
-
-					{/* User Actions */}
 					<div className="hidden md:flex items-center gap-4">
-						{/* 	<LanguageSwitcher /> */}
 						<ThemeToggle />
 						<Button
 							variant="naked"
@@ -40,7 +33,6 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 						>
 							<FaCog className="w-5 h-5" />
 						</Button>
-						{/*Profile*/}
 						<Button
 							variant="naked"
 							icon_close={true}
@@ -56,23 +48,6 @@ export default function Header({ children }: { children?: React.ReactNode }) {
 								width={30}
 								height={30}
 							/>
-						</Button>
-					</div>
-
-					{/* Mobile Menu Button */}
-					<div className="md:hidden">
-						<Button
-							variant="ghost"
-							icon_close={false}
-							onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-							aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-							className="!min-h-[44px] !min-w-[44px]"
-						>
-							{mobileMenuOpen ? (
-								<FaTimes className="w-6 h-6" />
-							) : (
-								<FaBars className="w-6 h-6" />
-							)}
 						</Button>
 					</div>
 				</div>

@@ -1,9 +1,6 @@
 import { create } from "zustand";
+import type { Order } from "@/constant";
 import type { ClientsOrderBy, ClientsQuery } from "../api/clients";
-
-import type { Order } from "../api/types";
-
-// ─── State shape (UI only) ────────────────────────────────────────────────────
 
 type ClientsQueryState = Required<
 	Pick<ClientsQuery, "page" | "limit" | "order" | "orderBy">
@@ -15,13 +12,11 @@ interface ClientsUIState {
 	setQuery: (patch: Partial<ClientsQueryState>) => void;
 }
 
-// ─── Store ────────────────────────────────────────────────────────────────────
-
 export const useClientsStore = create<ClientsUIState>((set) => ({
 	query: {
 		page: 1,
 		limit: 10,
-		order: "ASC" as Order,
+		order: "DESC" as Order,
 		orderBy: "createdAt" as ClientsOrderBy,
 		search: undefined,
 		name: undefined,

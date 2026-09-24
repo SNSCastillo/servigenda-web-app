@@ -1,20 +1,16 @@
 "use server";
 
-import axios from "axios";
 import { cookies } from "next/headers";
+import type { AuthUser, DataReturn } from "@/constant";
+import { api, isApiError } from "@/lib/api/axios";
 
 const ACCESS_TOKEN_COOKIE = "access_token";
 const REFRESH_TOKEN_COOKIE = "refresh_token";
 const USER_COOKIE = "user";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 
-type AuthUser = {
-	id: string;
-	email: string;
-	username: string;
-	isVerified: boolean;
-	avatar: string;
-	roles?: Array<{ id: string; level: number; name: string; isActive: boolean }>;
+type ErrorResponse = {
+	error?: string;
 };
 
 type LoginResponse = {
@@ -47,7 +43,7 @@ async function clearSessionCookies() {
 }
 
 function isUnauthorizedError(error: unknown): boolean {
-	return axios.isAxiosError(error) && error.response?.status === 401;
+	return isApiError(error) && error.response?.status === 401;
 }
 
 /**
@@ -58,8 +54,6 @@ function isUnauthorizedError(error: unknown): boolean {
  */
 
 /**
- * Extrae y decodifica SOLO el payload (segunda parte) de un JWT sin verificar la firma
- * Nota: Un JWT tiene 3 partes (header.payload.signature), esta función solo decodifica el payload
  * @param token - JWT token completo
  * @returns Objeto con el payload decodificado, o null si falla
  */
@@ -71,11 +65,8 @@ function extractJWTSecondPart(token: string): Record<string, unknown> | null {
 			return null;
 		}
 
-		// Decodificar el payload (segunda parte) usando base64url
 		let payload = parts[1];
-		// Convertir base64url a base64 estándar
 		payload = payload.replace(/-/g, "+").replace(/_/g, "/");
-		// Agregar padding si es necesario
 		while (payload.length % 4 !== 0) {
 			payload += "=";
 		}
@@ -88,7 +79,7 @@ function extractJWTSecondPart(token: string): Record<string, unknown> | null {
 	}
 }
 
-export async function loginAction(formData: FormData) {
+export async function loginAction(formData: FormData): Promise<DataReturn> {
 	const email = formData.get("email") as string;
 	const password = formData.get("password") as string;
 
@@ -100,7 +91,7 @@ export async function loginAction(formData: FormData) {
 	}
 
 	try {
-		const response = await axios.post(
+		const response = await api.post<LoginResponse | ErrorResponse>(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/login`,
 			{
 				userName: email,
@@ -114,9 +105,14 @@ export async function loginAction(formData: FormData) {
 		);
 
 		if (response.status !== 201) {
+			const errorMessage =
+				"error" in response.data && typeof response.data.error === "string"
+					? response.data.error
+					: "Invalid credentials";
+
 			return {
 				success: false,
-				error: response.data?.error || "Invalid credentials",
+				error: errorMessage,
 			};
 		}
 
@@ -129,7 +125,6 @@ export async function loginAction(formData: FormData) {
 			user,
 		} = data;
 
-		// Guardar tokens en cookies httpOnly (más seguro)
 		const cookieStore = await cookies();
 		cookieStore.set(
 			ACCESS_TOKEN_COOKIE,
@@ -168,7 +163,7 @@ export async function logoutAction() {
 
 	try {
 		if (refresh_token) {
-			await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
+			await api.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/logout`, {
 				refresh_token,
 			});
 		}
@@ -180,7 +175,7 @@ export async function logoutAction() {
 }
 
 async function validateAccessToken(accessToken: string) {
-	return axios.get<AuthUser>(
+	return api.get<AuthUser>(
 		`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/status`,
 		{
 			headers: {
@@ -229,7 +224,7 @@ export async function refreshTokenAction(refresh_token?: string) {
 		if (!refresh_token) {
 			throw new Error("No refresh token available");
 		}
-		const response = await axios.post(
+		const response = await api.post<RefreshResponse | ErrorResponse>(
 			`${process.env.NEXT_PUBLIC_API_BASE_URL}auth/refresh`,
 			{
 				refresh_token,

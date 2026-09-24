@@ -1,5 +1,5 @@
+import type { Order } from "@/constant";
 import api from "./axios";
-import type { Order } from "./types";
 
 export type MOVEMENT_TYPE = "ENTRY" | "EXIT";
 

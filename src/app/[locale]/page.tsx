@@ -30,7 +30,7 @@ export default function Home() {
 			if (!result.success) {
 				addNotification({
 					id: crypto.randomUUID(),
-					message: result.error,
+					message: "Error al iniciar sesión",
 					type: ALERT_TYPES.ERROR,
 				});
 				setLoading(false);
@@ -39,7 +39,7 @@ export default function Home() {
 
 			addNotification({
 				id: crypto.randomUUID(),
-				message: "Login successful!",
+				message: "Sesión iniciado correctamente",
 				type: ALERT_TYPES.SUCCESS,
 			});
 
@@ -48,7 +48,7 @@ export default function Home() {
 			console.error("An error occurred during login:", error);
 			addNotification({
 				id: crypto.randomUUID(),
-				message: "An error occurred. Please try again.",
+				message: "Ocurrió un error. Intente de nuevo.",
 				type: ALERT_TYPES.ERROR,
 			});
 			setLoading(false);

@@ -7,4 +7,4 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
-echo "✅ Tests pasaron correctamente."
+echo "✅ Tests pasaron correctamente. Subiendo cambios..."

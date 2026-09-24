@@ -204,7 +204,6 @@ export default function ServicesPage() {
 									</TableCell>
 									<TableCell>
 										{service.images && service.images.length > 0 ? (
-											// Ponemos en circulos uno encima del otro solo para previzualizar, de que hay mas de dos imágenes, si se quiere ver el resto se puede entrar al detalle del servicio
 											<div className="flex -space-x-2">
 												{service.images.slice(0, 2).map((img, i) => (
 													<Image

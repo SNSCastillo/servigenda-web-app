@@ -1,13 +1,28 @@
-// ─── useAllProviders ──────────────────────────────────────────────────────────
-
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
 	createProvider,
+	deleteProvider,
 	getAllProviders,
 	getProvider,
+	getProviders,
+	type ProviderQuery,
 	type UpdateProviderPayload,
 	updateProvider,
 } from "../providers";
+
+export function useProviders(query?: ProviderQuery) {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["providers", query],
+		queryFn: () => getProviders(query),
+	});
+
+	return {
+		data: data?.data ?? [],
+		total: data?.total ?? 0,
+		isLoading,
+		error: error ? "Error al cargar los proveedores" : null,
+	};
+}
 
 export function useAllProviders() {
 	const { data, isLoading, error } = useQuery({
@@ -22,7 +37,6 @@ export function useAllProviders() {
 	};
 }
 
-// ─── useProvider ─────────────────────────────────────────────────────────────
 export function useProvider(id: string) {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["provider", id],
@@ -36,19 +50,28 @@ export function useProvider(id: string) {
 	};
 }
 
-// ─── useCreateProvider ────────────────────────────────────────────────────────
 export function useCreateProvider() {
 	const queryClient = useQueryClient();
 
 	return useMutation({
 		mutationFn: createProvider,
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ["provider"] });
+			queryClient.invalidateQueries({ queryKey: ["providers"] });
 		},
 	});
 }
 
-// ─── useUpdateProvider ────────────────────────────────────────────────────────
+export function useDeleteProvider() {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: deleteProvider,
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ["providers"] });
+		},
+	});
+}
+
 export function useUpdateProvider(providerId: string) {
 	const queryClient = useQueryClient();
 
@@ -56,7 +79,7 @@ export function useUpdateProvider(providerId: string) {
 		mutationFn: (data: UpdateProviderPayload) =>
 			updateProvider(providerId, data),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ["provider"] });
+			queryClient.invalidateQueries({ queryKey: ["provider", "providers"] });
 		},
 	});
 }

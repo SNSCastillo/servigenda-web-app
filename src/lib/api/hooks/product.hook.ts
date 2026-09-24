@@ -1,5 +1,3 @@
-// ─── useAllClients ──────────────────────────────────────────────────────────
-
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
 	createProduct,
@@ -8,8 +6,6 @@ import {
 	type UpdateProductPayload,
 	updateProduct,
 } from "../products";
-
-// ─── useCreateProduct ─────────────────────────────────────────────────────────
 
 export function useCreateProduct() {
 	const queryClient = useQueryClient();
@@ -22,8 +18,6 @@ export function useCreateProduct() {
 	});
 }
 
-// ─── useUpdateProduct ────────────────────────────────────────────────────────
-
 export function useUpdateProduct(productId: string) {
 	const queryClient = useQueryClient();
 
@@ -35,7 +29,6 @@ export function useUpdateProduct(productId: string) {
 	});
 }
 
-// ─── useAllProducts ─────────────────────────────────────────────────────────
 export function useAllProducts() {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["products", "all"],
@@ -49,7 +42,6 @@ export function useAllProducts() {
 	};
 }
 
-// ─── useProduct ─────────────────────────────────────────────────────────────
 export function useProduct(id: string) {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["product", id],

@@ -7,13 +7,15 @@ type PieData = {
 	fill?: string;
 };
 
+interface PieChartProps {
+	data: PieData[];
+	isAnimationActive?: boolean;
+}
+
 export default function PieChartDefault({
 	data,
 	isAnimationActive = true,
-}: {
-	data: PieData[];
-	isAnimationActive?: boolean;
-}) {
+}: PieChartProps) {
 	return (
 		<div className="bg-secondary rounded-md">
 			<Text textVariant="accent.primary" className="p-4">

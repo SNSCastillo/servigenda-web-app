@@ -1,6 +1,9 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
+# ==========================================
+# 1. EJECUTAR BIOME CHECK
+# ==========================================
 echo "🔍 Ejecutando Biome check (lint + format)..."
 pnpm run check
 
@@ -9,6 +12,31 @@ if [ $? -ne 0 ]; then
   echo "💡 Ejecuta 'pnpm check' para ver los errores."
   exit 1
 fi
-
 echo "✅ Biome check pasó correctamente."
+
+# ==========================================
+# 2. EJECUTAR BUILD (EJEMPLO)
+# ==========================================
+
+echo "🏗️ Ejecutando build..."
+pnpm run build
+
+if [ $? -ne 0 ]; then
+  echo "❌ Build falló. Commit cancelado."
+  echo "💡 Ejecuta 'pnpm build' para ver los errores."
+  exit 1
+fi
+echo "✅ Build pasó correctamente."
+
+# ==========================================
+# 2. EJECUTAR PRUEBAS (EJEMPLO)
+# ==========================================
+echo "🧪 Ejecutando pruebas unitarias..."
+pnpm test
+
+if [ $? -ne 0 ]; then
+  echo "❌ Las pruebas fallaron. Commit cancelado."
+  exit 1
+fi
+echo "✅ Todas las pruebas pasaron."
 

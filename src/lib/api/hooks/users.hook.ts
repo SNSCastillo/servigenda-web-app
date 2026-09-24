@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getUsers, type UsersQuery } from "../users";
 
-// ─── useClients ─────────────────────────────────────────────────────────────
 export function useUsers(query?: UsersQuery) {
 	const { data, isLoading, error } = useQuery({
 		queryKey: ["users", query],

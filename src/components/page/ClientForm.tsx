@@ -7,8 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useCreateClient, useUpdateClient } from "@/lib/api/hooks/clients.hook";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 interface ClientFormProps {
 	mode: "create" | "edit" | "view";
 	clientId?: string;
@@ -18,8 +16,6 @@ interface ClientFormProps {
 		telephone?: string;
 	};
 }
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function ClientForm({
 	mode,

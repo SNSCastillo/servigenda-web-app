@@ -1,7 +1,5 @@
+import type { Order } from "@/constant";
 import api from "./axios";
-import type { Order } from "./types";
-
-// ─── Types ────────────────────────────────────────────────────────────────────
 
 export type ServiceOrderBy = "createdAt" | "name" | "description" | "price";
 
@@ -49,8 +47,6 @@ export interface CreateServicePayload {
 }
 
 export type UpdateServicePayload = Partial<CreateServicePayload>;
-
-// ─── API calls ────────────────────────────────────────────────────────────────
 
 export async function getServices(
 	params?: ServicesQuery,

@@ -15,7 +15,6 @@ export default function SocketProvider({
 	const addNotification = useNotificationStore(
 		(state) => state.addNotification,
 	);
-	//const { addNotification } = useNotificationStore();
 
 	useEffect(() => {
 		const socket = io(process.env.NEXT_PUBLIC_WEBSOCKET_URL);
