@@ -2,9 +2,9 @@ export type AuthUser = {
 	id: string;
 	email: string;
 	username: string;
-	isVerified: boolean;
 	avatar: string;
-	roles?: Array<{ id: string; level: number; name: string; isActive: boolean }>;
+	isVerified: boolean;
+	permissions?: string[];
 };
 
 export interface LoginSuccess {

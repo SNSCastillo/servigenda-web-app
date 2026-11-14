@@ -87,6 +87,7 @@ describe("auth actions", () => {
 					username: "test",
 					isVerified: true,
 					avatar: "",
+					permissions: ["sales:access"],
 				},
 			},
 		});
@@ -114,6 +115,18 @@ describe("auth actions", () => {
 			"refresh-token",
 			expect.objectContaining({ maxAge: 604800 }),
 		);
+		expect(mockCookieStore.set).toHaveBeenCalledWith(
+			"user",
+			JSON.stringify({
+				id: "u1",
+				email: "test@example.com",
+				username: "test",
+				isVerified: true,
+				avatar: "",
+				permissions: ["sales:access"],
+			}),
+			expect.objectContaining({ maxAge: 3600 }),
+		);
 		expect(result).toEqual({
 			success: true,
 			data: {
@@ -123,6 +136,7 @@ describe("auth actions", () => {
 					username: "test",
 					isVerified: true,
 					avatar: "",
+					permissions: ["sales:access"],
 				},
 			},
 		});
@@ -168,6 +182,43 @@ describe("auth actions", () => {
 		expect(mockCookieStore.delete).toHaveBeenCalledWith("access_token");
 		expect(mockCookieStore.delete).toHaveBeenCalledWith("refresh_token");
 		expect(mockCookieStore.delete).toHaveBeenCalledWith("user");
+	});
+
+	it("actualiza el access token y el usuario al renovar la sesión", async () => {
+		const user = {
+			id: "u1",
+			email: "test@example.com",
+			username: "test",
+			isVerified: true,
+			avatar: "",
+			permissions: ["sales:access"],
+		};
+
+		mockAxiosRequest.mockResolvedValue({
+			status: 201,
+			statusText: "Created",
+			headers: {},
+			data: {
+				access_token: "new-access-token",
+				access_expires_at: 900,
+				user,
+			},
+		});
+
+		await expect(refreshTokenAction("refresh-token-123")).resolves.toEqual({
+			success: true,
+			message: "Token refreshed successfully",
+		});
+		expect(mockCookieStore.set).toHaveBeenCalledWith(
+			"access_token",
+			"new-access-token",
+			expect.objectContaining({ maxAge: 900 }),
+		);
+		expect(mockCookieStore.set).toHaveBeenCalledWith(
+			"user",
+			JSON.stringify(user),
+			expect.objectContaining({ maxAge: 900 }),
+		);
 	});
 
 	it("retorna error y limpia cookies si el refresh token falla con 401", async () => {

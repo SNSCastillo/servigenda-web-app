@@ -3,11 +3,7 @@ import { NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { canAccessRoute } from "@/app/config/menu-maping";
 import { routing } from "./i18n/routing";
-import {
-	getAuthStatus,
-	getCodesFromToken,
-	refreshTokenAction,
-} from "./lib/auth";
+import { getAuthStatus, refreshTokenAction } from "./lib/auth";
 
 /**
  * Next.js Proxy para verificación de autenticación
@@ -45,26 +41,22 @@ export async function proxy(request: NextRequest) {
 		if (!access_token && !refresh_token) {
 			return NextResponse.redirect(new URL("/", request.url));
 		}
-		const status = await getAuthStatus();
-		let token = access_token;
+		let status = await getAuthStatus();
 		if (!status.isAuth) {
 			const response = await refreshTokenAction(refresh_token);
 			if (!response.success) {
 				return NextResponse.redirect(new URL("/", request.url));
 			}
-			token = response.access_token;
+			status = await getAuthStatus();
 		}
-		if (!token) {
+		if (!status.isAuth || !status.user) {
 			return NextResponse.redirect(new URL("/", request.url));
 		}
 
-		const codesPermissions = await getCodesFromToken(token);
-
-		if (!codesPermissions.success) {
-			return NextResponse.redirect(new URL("/", request.url));
-		}
-
-		const hasRouteAccess = canAccessRoute(pathname, codesPermissions.codes);
+		const hasRouteAccess = canAccessRoute(
+			pathname,
+			status.user.permissions ?? [],
+		);
 
 		if (!hasRouteAccess) {
 			return NextResponse.redirect(new URL("/home", request.url));

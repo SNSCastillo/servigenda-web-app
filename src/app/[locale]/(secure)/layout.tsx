@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { getMenuItemsByPermissions } from "@/app/config/menu-maping";
@@ -12,7 +11,7 @@ import {
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { getAuthStatus, getCodesFromToken } from "@/lib/auth";
+import { getAuthStatus } from "@/lib/auth";
 
 type Props = {
 	children: ReactNode;
@@ -26,20 +25,12 @@ type Props = {
  */
 export default async function SecureLayout({ children }: Props) {
 	const authStatus = await getAuthStatus();
-	if (!authStatus.isAuth) {
+	if (!authStatus.isAuth || !authStatus.user) {
 		redirect("/");
 	}
 
-	const cookieStore = await cookies();
-	const accessToken = cookieStore.get("access_token")?.value;
-
-	if (!accessToken) {
-		redirect("/");
-	}
-
-	const permissionResult = await getCodesFromToken(accessToken);
-	const permissions = permissionResult.success
-		? (permissionResult.codes ?? [])
+	const permissions = authStatus.user?.permissions?.length
+		? (authStatus.user?.permissions ?? [])
 		: [];
 	const visibleMenuUrls = getMenuItemsByPermissions(permissions).map(
 		(item) => item.url,
