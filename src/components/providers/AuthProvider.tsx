@@ -10,7 +10,7 @@ export default function AuthProvider({
 }: {
 	children: React.ReactNode;
 }) {
-	const { setUser, setRoles, setIsLoading } = useUserStore();
+	const { setUser, setIsLoading } = useUserStore();
 
 	const { data, isPending } = useQuery({
 		queryKey: ["status"],
@@ -31,12 +31,10 @@ export default function AuthProvider({
 				email: userData.email,
 				avatarUrl: userData.avatar || "",
 			});
-			setRoles(Array.isArray(userData.roles) ? userData.roles : []);
 		} else {
 			setUser(null);
-			setRoles([]);
 		}
-	}, [data, isPending, setUser, setRoles, setIsLoading]);
+	}, [data, isPending, setUser, setIsLoading]);
 
 	return <>{children}</>;
 }

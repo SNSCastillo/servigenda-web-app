@@ -7,7 +7,6 @@ import { api, isApiError } from "@/lib/api/axios";
 const ACCESS_TOKEN_COOKIE = "access_token";
 const REFRESH_TOKEN_COOKIE = "refresh_token";
 const USER_COOKIE = "user";
-const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 
 type ErrorResponse = {
 	error?: string;
@@ -24,6 +23,7 @@ type LoginResponse = {
 type RefreshResponse = {
 	access_token: string;
 	access_expires_at: number;
+	user: AuthUser;
 };
 
 function getCookieOptions(maxAge: number) {
@@ -32,6 +32,16 @@ function getCookieOptions(maxAge: number) {
 		secure: process.env.NODE_ENV === "production",
 		sameSite: "lax" as const,
 		maxAge,
+	};
+}
+
+async function readSessionCookies() {
+	const cookieStore = await cookies();
+
+	return {
+		accessToken: cookieStore.get(ACCESS_TOKEN_COOKIE)?.value,
+		refreshToken: cookieStore.get(REFRESH_TOKEN_COOKIE)?.value,
+		user: cookieStore.get(USER_COOKIE)?.value,
 	};
 }
 
@@ -52,32 +62,6 @@ function isUnauthorizedError(error: unknown): boolean {
  * - Más seguras que client-side
  * - No exponen API keys en el cliente
  */
-
-/**
- * @param token - JWT token completo
- * @returns Objeto con el payload decodificado, o null si falla
- */
-function extractJWTSecondPart(token: string): Record<string, unknown> | null {
-	try {
-		const parts = token.split(".");
-		if (parts.length !== 3) {
-			console.error("Invalid JWT format");
-			return null;
-		}
-
-		let payload = parts[1];
-		payload = payload.replace(/-/g, "+").replace(/_/g, "/");
-		while (payload.length % 4 !== 0) {
-			payload += "=";
-		}
-
-		const decodedPayload = Buffer.from(payload, "base64").toString("utf-8");
-		return JSON.parse(decodedPayload);
-	} catch (error) {
-		console.error("Error decoding JWT:", error);
-		return null;
-	}
-}
 
 export async function loginAction(formData: FormData): Promise<DataReturn> {
 	const email = formData.get("email") as string;
@@ -116,14 +100,13 @@ export async function loginAction(formData: FormData): Promise<DataReturn> {
 			};
 		}
 
-		const data = response.data as LoginResponse;
 		const {
 			access_token,
 			refresh_token,
 			access_expires_at,
 			refresh_expires_at,
 			user,
-		} = data;
+		} = response.data as LoginResponse;
 
 		const cookieStore = await cookies();
 		cookieStore.set(
@@ -137,7 +120,7 @@ export async function loginAction(formData: FormData): Promise<DataReturn> {
 			refresh_token,
 			getCookieOptions(refresh_expires_at),
 		);
-
+		const SESSION_MAX_AGE = access_expires_at;
 		cookieStore.set(
 			USER_COOKIE,
 			JSON.stringify(user),
@@ -183,16 +166,6 @@ async function validateAccessToken(accessToken: string) {
 			},
 		},
 	);
-}
-
-async function readSessionCookies() {
-	const cookieStore = await cookies();
-
-	return {
-		accessToken: cookieStore.get(ACCESS_TOKEN_COOKIE)?.value,
-		refreshToken: cookieStore.get(REFRESH_TOKEN_COOKIE)?.value,
-		user: cookieStore.get(USER_COOKIE)?.value,
-	};
 }
 
 export async function getAuthStatus() {
@@ -243,8 +216,8 @@ export async function refreshTokenAction(refresh_token?: string) {
 			};
 		}
 
-		const data = response.data as RefreshResponse;
-		const { access_token, access_expires_at } = data;
+		const { access_token, access_expires_at, user } =
+			response.data as RefreshResponse;
 		const cookieStore = await cookies();
 
 		cookieStore.set(
@@ -252,10 +225,15 @@ export async function refreshTokenAction(refresh_token?: string) {
 			access_token,
 			getCookieOptions(access_expires_at),
 		);
+		cookieStore.set(
+			USER_COOKIE,
+			JSON.stringify(user),
+			getCookieOptions(access_expires_at),
+		);
 
 		return {
 			success: true,
-			access_token,
+			message: "Token refreshed successfully",
 		};
 	} catch (error) {
 		if (!isUnauthorizedError(error)) {
@@ -267,31 +245,4 @@ export async function refreshTokenAction(refresh_token?: string) {
 			error: "Failed to refresh token",
 		};
 	}
-}
-
-/**
- * Extrae los códigos (permisos) almacenados en el access_token
- * @returns Objeto con success, codes (array de strings) o error
- */
-export async function getCodesFromToken(accessToken: string): Promise<{
-	success: boolean;
-	codes?: string[];
-	error?: string;
-}> {
-	const payload = extractJWTSecondPart(accessToken);
-
-	if (!payload) {
-		return {
-			success: false,
-			error: "Invalid token format",
-		};
-	}
-
-	const codes = payload.permissions;
-	return {
-		success: true,
-		codes: Array.isArray(codes)
-			? codes.filter((code): code is string => typeof code === "string")
-			: [],
-	};
 }
