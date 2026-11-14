@@ -1,5 +1,12 @@
 # frontend-barber
 
+## 0.2.1
+
+### Patch Changes
+
+- 973b0e3: feat(auth): mejorar la gestión de permisos de usuario y de sesiones
+- 699d56c: mejora de las notificaciones al usuario y eliminación de comentarios innecesarios
+
 ## 0.2.0
 
 ### Minor Changes
